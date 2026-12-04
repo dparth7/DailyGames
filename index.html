@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOTD Scoreboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍺</text></svg>">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root{
+  --color-fg:#1f1e1b;--color-fg-muted:#6b6862;--color-panel:#ffffff;--color-border-line:#e6e3dc;--page-bg:#f7f5f0;
+  --cds-text-secondary:#6b6862;--cds-surface-popover:#ffffff;--cds-border:#e0ddd5;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.10);
+  --cds-chart-axis:#c9c5bc;--cds-chart-grid:#ece9e2;--cds-chart-muted:#b4b0a7;
+  --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-xl:32px;--cds-pad-lg:16px;--cds-radius:10px;
+  --cds-font-size-title:30px;--cds-font-size-heading:17px;--cds-font-size-body:14px;--cds-font-size-caption:12.5px;--cds-font-weight-medium:600;
+  --font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-anthropic-serif:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --color-fg:#ecebe8;--color-fg-muted:#a29f98;--color-panel:#26251f;--color-border-line:#3a3933;--page-bg:#1b1a16;
+  --cds-text-secondary:#a29f98;--cds-surface-popover:#2e2d27;--cds-border:#45443d;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.4);
+  --cds-chart-axis:#55534c;--cds-chart-grid:#33322c;--cds-chart-muted:#6b6862;
+}}
+html,body{margin:0;background:var(--page-bg)}
+.site{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+.dash-select{font:inherit;font-size:14px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 10px;max-width:100%}
+.dash-skeleton{color:var(--color-fg-muted)}
+.w-updated{color:var(--color-fg-muted);font-size:12.5px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="site">
+<script>
+// Minimal stand-in for the Claude dashboard runtime: loads the CSV, runs calcs, fills drawings.
+window.dash = (() => {
+  const store = {scores: {status: 'loading', data: []}};
+  const calcs = [];
+  const draws = new Map();
+  const mounted = new Set();
+  const colors = ['#d97757', '#4f7cac', '#6a9a5b', '#b5838d', '#c9a227', '#7d6bb0', '#3f9c9c', '#a0522d', '#8c8c8c', '#d46a9f'];
+  const run = (name) => {
+    const spec = draws.get(name);
+    if (!spec) return;
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      try {
+        if (typeof spec === 'function') spec(el);
+        else {
+          if (spec.mount && !mounted.has(name)) { spec.mount(el); mounted.add(name); }
+          spec.update(el);
+        }
+      } catch (e) { console.error('draw ' + name, e); }
+    });
+  };
+  return {
+    colors,
+    data: (id) => store[id] || {status: 'missing', data: []},
+    calc: (id, spec) => { calcs.push([id, spec]); store[id] = {status: 'loading', data: null}; },
+    draw: (name, spec) => { if (spec !== undefined) { draws.set(name, spec); run(name); } else run(name); },
+    _load: (rows) => {
+      store.scores = {status: 'ok', data: rows};
+      for (const [id, spec] of calcs) {
+        try { store[id] = {status: 'ok', data: spec.fn(...spec.inputs.map((i) => store[i].data))}; }
+        catch (e) { console.error('calc ' + id, e); store[id] = {status: 'error', data: null}; }
+      }
+      draws.forEach((_, n) => run(n));
+    },
+    _fail: () => { store.scores = {status: 'error', data: []}; for (const [id] of calcs) store[id] = {status: 'error', data: null}; draws.forEach((_, n) => run(n)); },
+    _redrawAll: () => draws.forEach((_, n) => run(n)),
+  };
+})();
+</script>
+<style>
+.w-page{display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.w-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.w-lede{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);line-height:1.5}
+.w-lede b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.w-sec{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.w-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--cds-gap-sm)}
+.w-h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.w-sub{margin:0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.w-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.w-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-xs);min-width:0}
+.w-card-label{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.w-card-value{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;min-height:1.2em}
+.w-card-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);min-height:1.2em}
+.w-panel{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.w-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.w-scroll{overflow-x:auto}
+.w-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.w-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.w-table td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.w-table tr:last-child td{border-bottom:none}
+.w-table .num{text-align:right}
+.w-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.w-chart{position:relative;min-height:300px;width:100%}
+.w-chart-sm{position:relative;min-height:220px;width:100%}
+.w-chart svg text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.w-chart-sm svg text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.w-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 9px;font-size:var(--cds-font-size-caption);color:var(--color-fg);white-space:nowrap;z-index:2}
+.w-tip .m{color:var(--cds-text-secondary)}
+.w-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
+.w-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
+.w-muted{color:var(--color-fg-muted)}
+.w-notes{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.6}
+.w-notes summary{cursor:pointer;color:var(--color-fg)}
+.w-notes ul{margin:var(--cds-gap-sm) 0 0;padding-left:18px}
+</style>
+
+<div class="w-page">
+
+<header id="top">
+  <h1 class="w-title">WOTD Scoreboard</h1>
+  <p class="w-lede" id="takeaway" data-draw="lede">—</p>
+</header>
+
+<section class="w-sec" id="week">
+  <div class="w-head">
+    <div>
+      <h2 class="w-h2">Week standings</h2>
+      <p class="w-sub">Weeks run Saturday to Friday. Points include bonuses.</p>
+    </div>
+    <select class="dash-select" data-draw="weekSel" aria-label="Week" data-source="weekly"></select>
+  </div>
+  <div class="w-cards" id="week-cards">
+    <div class="w-card" id="card-leader"><span class="w-card-label">Leader</span><span class="w-card-value dash-skeleton" data-draw="kLeader">—</span><span class="w-card-note" data-draw="kLeaderNote"></span></div>
+    <div class="w-card" id="card-scores"><span class="w-card-label">Scores sent</span><span class="w-card-value dash-skeleton" data-draw="kScores">—</span><span class="w-card-note" data-draw="kScoresNote"></span></div>
+    <div class="w-card" id="card-wins"><span class="w-card-label">Most outright wins</span><span class="w-card-value dash-skeleton" data-draw="kWins">—</span><span class="w-card-note" data-draw="kWinsNote"></span></div>
+    <div class="w-card" id="card-eff"><span class="w-card-label">Best efficiency</span><span class="w-card-value dash-skeleton" data-draw="kEff">—</span><span class="w-card-note" data-draw="kEffNote"></span></div>
+  </div>
+  <div class="w-panel w-scroll" id="week-table" data-draw="board"></div>
+  <p class="w-sub">Efficiency is points per contested score sent (games with 2+ players), bonuses not included. Best efficiency needs 10+ contested scores.</p>
+</section>
+
+<section class="w-sec" id="trend">
+  <div class="w-head">
+    <div>
+      <h2 class="w-h2">Week over week</h2>
+      <p class="w-sub">Each player's weekly total. Hover or tap a point for the value.</p>
+    </div>
+    <select class="dash-select" id="trend-metric" aria-label="Metric">
+      <option value="points">Points</option>
+      <option value="efficiency">Efficiency</option>
+      <option value="wins">Outright wins</option>
+    </select>
+  </div>
+  <div class="w-panel">
+    <div class="w-chart" id="trend-chart" data-draw="trend" data-source="weekly"></div>
+  </div>
+</section>
+
+<section class="w-sec" id="day">
+  <div class="w-head">
+    <div>
+      <h2 class="w-h2">Day by day</h2>
+      <p class="w-sub">Who won each game, and the day's points.</p>
+    </div>
+    <select class="dash-select" data-draw="daySel" aria-label="Day" data-source="daily"></select>
+  </div>
+  <div class="w-grid2">
+    <div class="w-panel w-scroll" id="day-points">
+      <h3 class="w-h2">Daily points</h3>
+      <div data-draw="dayBoard"></div>
+    </div>
+    <div class="w-panel w-scroll" id="day-results">
+      <h3 class="w-h2">Winners</h3>
+      <div data-draw="dayResults"></div>
+    </div>
+  </div>
+</section>
+
+<section class="w-sec" id="game">
+  <div class="w-head">
+    <div>
+      <h2 class="w-h2">By game</h2>
+      <p class="w-sub">Outright wins in a game across every day it was contested.</p>
+    </div>
+    <select class="dash-select" data-draw="gameSel" aria-label="Game" data-source="results"></select>
+  </div>
+  <div class="w-grid2">
+    <div class="w-panel" id="game-wins">
+      <h3 class="w-h2">Wins by player</h3>
+      <div class="w-chart-sm" data-draw="gameChart" data-source="gameWins"></div>
+    </div>
+    <div class="w-panel w-scroll" id="game-recent">
+      <h3 class="w-h2">Recent results</h3>
+      <div data-draw="gameRecent"></div>
+    </div>
+  </div>
+</section>
+
+<section class="w-sec" id="player">
+  <div class="w-head">
+    <div>
+      <h2 class="w-h2">Player</h2>
+      <p class="w-sub">All-time numbers since 10/23.</p>
+    </div>
+    <select class="dash-select" data-draw="playerSel" aria-label="Player" data-source="players"></select>
+  </div>
+  <div class="w-cards" id="player-cards">
+    <div class="w-card" id="pcard-points"><span class="w-card-label">Total points</span><span class="w-card-value dash-skeleton" data-draw="pPoints">—</span><span class="w-card-note" data-draw="pPointsNote"></span></div>
+    <div class="w-card" id="pcard-wins"><span class="w-card-label">Outright wins</span><span class="w-card-value dash-skeleton" data-draw="pWins">—</span><span class="w-card-note" data-draw="pWinsNote"></span></div>
+    <div class="w-card" id="pcard-eff"><span class="w-card-label">Efficiency</span><span class="w-card-value dash-skeleton" data-draw="pEff">—</span><span class="w-card-note">points per contested score</span></div>
+    <div class="w-card" id="pcard-days"><span class="w-card-label">Days played</span><span class="w-card-value dash-skeleton" data-draw="pDays">—</span><span class="w-card-note" data-draw="pDaysNote"></span></div>
+  </div>
+  <div class="w-panel w-scroll" id="player-games">
+    <h3 class="w-h2">Wins by game</h3>
+    <div data-draw="playerGames"></div>
+  </div>
+</section>
+
+<details class="w-notes" id="notes">
+  <summary>How scoring works, and notes on the data</summary>
+  <ul>
+    <li>+1 for every score sent, plus +3 / +2 / +1 for 1st / 2nd / 3rd in each game. Ties split the bonus for the places they cover.</li>
+    <li>A solo game (only one score sent) earns the +1 only. Hints and reveals rank behind clean solves.</li>
+    <li>From week 6: Root Beer of the Day +4, Streak Killer +5, Lucky Draw +5, weekly trivia at double points, plus one-off awards. Personal Best (+5) ran 11/28–11/30 only.</li>
+    <li>An outright win is a game won with no tie for first. A day where everyone failed (often Framed) has no winner.</li>
+    <li>Week 2 (10/31–11/6) has points and places but no raw scores. Week 1 was re-read from blurry recordings, so a few totals differ slightly from the posted recap.</li>
+  </ul>
+</details>
+
+</div>
+
+<script>
+const num = (v) => (v == null || v === '' ? 0 : +v);
+const isFail = (r) => /fail|DNF|gave up/i.test(r.raw_score || '');
+
+dash.calc('weekly', {
+  title: 'Weekly standings',
+  description: 'Points, scores sent, outright wins and efficiency for each player in each week.',
+  inputs: ['scores'],
+  fn: (scores) => {
+    const wins = new Set();
+    const groups = d3.group(scores.filter((r) => r.type === 'contested'), (r) => r.date + '|' + r.game);
+    for (const [k, rows] of groups) {
+      const ones = rows.filter((r) => r.place === '1');
+      if (ones.length === 1 && !isFail(ones[0])) wins.add(k + '|' + ones[0].player);
+    }
+    const m = new Map();
+    for (const r of scores) {
+      const key = r.week + '|' + r.player;
+      let o = m.get(key);
+      if (!o) { o = {week: r.week, player: r.player, points: 0, scores: 0, contested: 0, cpts: 0, wins: 0, bonus: 0}; m.set(key, o); }
+      const p = num(r.points);
+      o.points += p;
+      if (r.type === 'bonus') { o.bonus += p; continue; }
+      o.scores += 1;
+      if (r.type === 'contested') {
+        o.contested += 1; o.cpts += p;
+        if (wins.has(r.date + '|' + r.game + '|' + r.player)) o.wins += 1;
+      }
+    }
+    return [...m.values()].map((o) => ({
+      week: o.week, player: o.player,
+      points: Math.round(o.points * 100) / 100,
+      scores: o.scores, contested: o.contested, wins: o.wins,
+      bonus: Math.round(o.bonus * 100) / 100,
+      efficiency: o.contested ? Math.round((o.cpts / o.contested) * 100) / 100 : null,
+    }));
+  },
+});
+
+dash.calc('weekTotals', {
+  title: 'Week totals',
+  description: 'Scores sent and players who posted in each week.',
+  inputs: ['scores'],
+  fn: (scores) => {
+    const m = d3.rollup(scores.filter((r) => r.type !== 'bonus'), (v) => ({scores: v.length, players: new Set(v.map((r) => r.player)).size, days: new Set(v.map((r) => r.date)).size}), (r) => r.week);
+    return [...m].map(([week, o]) => ({week, ...o}));
+  },
+});
+
+dash.calc('daily', {
+  title: 'Daily points',
+  description: 'Points, scores sent and outright wins for each player on each day.',
+  inputs: ['scores'],
+  fn: (scores) => {
+    const wins = new Set();
+    const groups = d3.group(scores.filter((r) => r.type === 'contested'), (r) => r.date + '|' + r.game);
+    for (const [k, rows] of groups) {
+      const ones = rows.filter((r) => r.place === '1');
+      if (ones.length === 1 && !isFail(ones[0])) wins.add(k + '|' + ones[0].player);
+    }
+    const m = new Map();
+    for (const r of scores) {
+      const key = r.date + '|' + r.player;
+      let o = m.get(key);
+      if (!o) { o = {date: r.date, week: r.week, player: r.player, points: 0, scores: 0, wins: 0, bonus: 0}; m.set(key, o); }
+      const p = num(r.points);
+      o.points += p;
+      if (r.type === 'bonus') { o.bonus += p; continue; }
+      o.scores += 1;
+      if (wins.has(r.date + '|' + r.game + '|' + r.player)) o.wins += 1;
+    }
+    return [...m.values()].map((o) => ({...o, points: Math.round(o.points * 100) / 100, bonus: Math.round(o.bonus * 100) / 100}));
+  },
+});
+
+dash.calc('results', {
+  title: 'Game results',
+  description: 'The winner of each game on each day, with the winning score and how many people played.',
+  inputs: ['scores'],
+  fn: (scores) => {
+    const groups = d3.group(scores.filter((r) => r.type !== 'bonus'), (r) => r.date + '|' + r.game);
+    const out = [];
+    for (const [, rows] of groups) {
+      const r0 = rows[0];
+      const ones = rows.filter((r) => r.place === '1').sort((a, b) => d3.ascending(a.player, b.player));
+      let winner, kind;
+      if (r0.type === 'solo') { winner = r0.player; kind = 'solo'; }
+      else if (ones.length && ones.every(isFail)) { winner = 'No winner'; kind = 'none'; }
+      else if (ones.length > 1) { winner = ones.map((r) => r.player).join(' · '); kind = 'tie'; }
+      else { winner = ones[0] ? ones[0].player : '—'; kind = 'win'; }
+      out.push({date: r0.date, week: r0.week, game: r0.game, winner, score: (ones[0] || r0).raw_score || '', field: rows.length, kind});
+    }
+    return out;
+  },
+});
+
+dash.calc('gameWins', {
+  title: 'Wins by game and player',
+  description: 'For each game and player: outright wins and how many times they played it contested.',
+  inputs: ['scores'],
+  fn: (scores) => {
+    const c = scores.filter((r) => r.type === 'contested');
+    const groups = d3.group(c, (r) => r.date + '|' + r.game);
+    const wins = new Set();
+    for (const [k, rows] of groups) {
+      const ones = rows.filter((r) => r.place === '1');
+      if (ones.length === 1 && !isFail(ones[0])) wins.add(k + '|' + ones[0].player);
+    }
+    const m = new Map();
+    for (const r of c) {
+      const key = r.game + '|' + r.player;
+      let o = m.get(key);
+      if (!o) { o = {game: r.game, player: r.player, wins: 0, played: 0}; m.set(key, o); }
+      o.played += 1;
+      if (wins.has(r.date + '|' + r.game + '|' + r.player)) o.wins += 1;
+    }
+    return [...m.values()].map((o) => ({...o, winRate: Math.round((o.wins / o.played) * 1000) / 10}));
+  },
+});
+
+dash.calc('players', {
+  title: 'All-time by player',
+  description: 'Total points, outright wins, efficiency and days played for each player since 10/23.',
+  inputs: ['scores'],
+  fn: (scores) => {
+    const groups = d3.group(scores.filter((r) => r.type === 'contested'), (r) => r.date + '|' + r.game);
+    const wins = new Set();
+    for (const [k, rows] of groups) {
+      const ones = rows.filter((r) => r.place === '1');
+      if (ones.length === 1 && !isFail(ones[0])) wins.add(k + '|' + ones[0].player);
+    }
+    const m = new Map();
+    for (const r of scores) {
+      let o = m.get(r.player);
+      if (!o) { o = {player: r.player, points: 0, scores: 0, contested: 0, cpts: 0, wins: 0, days: new Set()}; m.set(r.player, o); }
+      const p = num(r.points);
+      o.points += p;
+      if (r.type === 'bonus') continue;
+      o.scores += 1; o.days.add(r.date);
+      if (r.type === 'contested') {
+        o.contested += 1; o.cpts += p;
+        if (wins.has(r.date + '|' + r.game + '|' + r.player)) o.wins += 1;
+      }
+    }
+    return [...m.values()].map((o) => ({
+      player: o.player, points: Math.round(o.points * 100) / 100, scores: o.scores, contested: o.contested, wins: o.wins,
+      winRate: o.contested ? Math.round((o.wins / o.contested) * 1000) / 10 : 0,
+      efficiency: o.contested ? Math.round((o.cpts / o.contested) * 100) / 100 : null,
+      days: o.days.size,
+    }));
+  },
+});
+</script>
+
+<script>
+window.W = window.W || {state: {week: null, date: null, game: null, player: null, metric: 'points'}};
+const W = window.W;
+W.fmt = d3.format(',.4~f');
+W.f1 = d3.format(',.1f');
+W.f2 = d3.format('.2f');
+W.pct = (v) => d3.format('.0f')(v) + '%';
+W.parseDate = d3.utcParse('%Y-%m-%d');
+W.dayLabel = (s) => { const d = W.parseDate(s); return d ? d3.utcFormat('%a %b %-d')(d) : s; };
+W.weekNum = (w) => +String(w).replace(/\D/g, '') || 0;
+W.enc = (v) => encodeURIComponent(String(v));
+W.where = (obj) => Object.entries(obj).map(([k, v]) => W.enc(k) + '=' + W.enc(v)).join('&');
+W.status = (ids) => { for (const id of ids) { const s = dash.data(id).status; if (s !== 'ok') return s; } return 'ok'; };
+W.pending = (el, ids, skeleton) => {
+  const s = W.status(ids);
+  if (s === 'ok') { if (skeleton) el.classList.remove('dash-skeleton'); return false; }
+  if (s === 'loading') { el.replaceChildren(document.createTextNode('—')); return true; }
+  if (skeleton) el.classList.remove('dash-skeleton');
+  el.replaceChildren(document.createTextNode(s === 'error' ? "Couldn't load" : '—'));
+  return true;
+};
+W.colorMap = () => {
+  const p = dash.data('players');
+  const rows = p.status === 'ok' ? [...p.data].sort((a, b) => b.points - a.points) : [];
+  const m = new Map();
+  rows.forEach((r, i) => m.set(r.player, dash.colors[i % dash.colors.length]));
+  return (name) => m.get(name) || 'var(--cds-chart-muted)';
+};
+W.weeks = () => { const d = dash.data('weekly'); return d.status === 'ok' ? [...new Set(d.data.map((r) => r.week))].sort((a, b) => W.weekNum(a) - W.weekNum(b)) : []; };
+W.curWeek = () => { const ws = W.weeks(); return W.state.week && ws.includes(W.state.week) ? W.state.week : ws[ws.length - 1]; };
+W.dates = () => { const d = dash.data('daily'); return d.status === 'ok' ? [...new Set(d.data.map((r) => r.date))].sort() : []; };
+W.curDate = () => { const ds = W.dates(); return W.state.date && ds.includes(W.state.date) ? W.state.date : ds[ds.length - 1]; };
+W.redraw = (names) => names.forEach((n) => dash.draw(n));
+W.span = (text, attrs) => { const s = document.createElement('span'); s.textContent = text; for (const [k, v] of Object.entries(attrs || {})) s.setAttribute(k, v); return s; };
+W.b = (text, attrs) => { const s = document.createElement('b'); s.textContent = text; for (const [k, v] of Object.entries(attrs || {})) s.setAttribute(k, v); return s; };
+W.table = (source, key, cols, rows, rowKey, cellFn) => {
+  const t = document.createElement('table');
+  t.className = 'w-table'; t.setAttribute('data-source', source); t.setAttribute('data-row-key', key);
+  const thead = t.createTHead().insertRow();
+  for (const c of cols) {
+    const th = document.createElement('th'); th.textContent = c.label;
+    if (c.field) th.setAttribute('data-field', c.field);
+    if (c.source) th.setAttribute('data-source', c.source);
+    if (c.num) th.className = 'num';
+    thead.appendChild(th);
+  }
+  const tb = t.createTBody();
+  for (const r of rows) {
+    const tr = tb.insertRow();
+    if (rowKey) tr.setAttribute('data-key', rowKey(r));
+    for (const c of cols) {
+      const td = tr.insertCell();
+      if (c.num) td.className = 'num';
+      cellFn(td, c, r);
+    }
+  }
+  return t;
+};
+W.tip = (box) => {
+  let t = box.querySelector('.w-tip');
+  if (!t) { t = document.createElement('div'); t.className = 'w-tip'; t.hidden = true; box.appendChild(t); }
+  return t;
+};
+</script>
+
+<script>
+// ---- Takeaway sentence
+dash.draw('lede', (el) => {
+  if (W.pending(el, ['weekly', 'weekTotals'])) return;
+  const wk = W.curWeek();
+  const rows = dash.data('weekly').data.filter((r) => r.week === wk).sort((a, b) => b.points - a.points);
+  if (rows.length < 2) { el.replaceChildren(document.createTextNode('—')); return; }
+  const [a, b] = rows;
+  const tot = dash.data('weekTotals').data.find((r) => r.week === wk);
+  const latest = wk === W.weeks()[W.weeks().length - 1];
+  el.replaceChildren(
+    document.createTextNode((latest ? 'Week ' + W.weekNum(wk) + ' so far: ' : 'Week ' + W.weekNum(wk) + ': ')),
+    W.b(a.player, {'data-source': 'weekly', 'data-field': 'player', 'data-where': W.where({week: wk, player: a.player})}),
+    document.createTextNode(latest ? ' leads with ' : ' won with '),
+    W.b(W.fmt(a.points), {'data-source': 'weekly', 'data-field': 'points', 'data-where': W.where({week: wk, player: a.player})}),
+    document.createTextNode(' points, ahead of ' + b.player + ' on '),
+    W.b(W.fmt(b.points), {'data-source': 'weekly', 'data-field': 'points', 'data-where': W.where({week: wk, player: b.player})}),
+    document.createTextNode('. '),
+    W.b(tot ? W.fmt(tot.scores) : '—', {'data-source': 'weekTotals', 'data-field': 'scores', 'data-where': W.where({week: wk})}),
+    document.createTextNode(' scores sent by '),
+    W.b(tot ? String(tot.players) : '—', {'data-source': 'weekTotals', 'data-field': 'players', 'data-where': W.where({week: wk})}),
+    document.createTextNode(' players.'),
+  );
+});
+
+// ---- Week picker
+dash.draw('weekSel', (sel) => {
+  const ws = W.weeks();
+  const fromTo = (w) => {
+    const d = dash.data('daily');
+    if (d.status !== 'ok') return '';
+    const ds = d.data.filter((r) => r.week === w).map((r) => r.date).sort();
+    return ds.length ? ' · ' + d3.utcFormat('%b %-d')(W.parseDate(ds[0])) + '–' + d3.utcFormat('%b %-d')(W.parseDate(ds[ds.length - 1])) : '';
+  };
+  sel.replaceChildren(...[...ws].reverse().map((w) => new Option('Week ' + W.weekNum(w) + fromTo(w), w)));
+  sel.value = W.curWeek() || '';
+  sel.onchange = () => { W.state.week = sel.value; W.redraw(['lede', 'kLeader', 'kLeaderNote', 'kScores', 'kScoresNote', 'kWins', 'kWinsNote', 'kEff', 'kEffNote', 'board']); };
+});
+
+// ---- KPI cards
+const weekRows = () => dash.data('weekly').data.filter((r) => r.week === W.curWeek());
+const topBy = (rows, f, filt) => [...rows].filter(filt || (() => true)).sort((a, b) => (b[f] ?? -1) - (a[f] ?? -1))[0];
+dash.draw('kLeader', (el) => {
+  if (W.pending(el, ['weekly'], true)) return;
+  const t = topBy(weekRows(), 'points');
+  el.replaceChildren(t ? W.span(t.player, {'data-source': 'weekly', 'data-field': 'player', 'data-where': W.where({week: t.week, player: t.player})}) : document.createTextNode('—'));
+});
+dash.draw('kLeaderNote', (el) => {
+  if (dash.data('weekly').status !== 'ok') { el.replaceChildren(); return; }
+  const t = topBy(weekRows(), 'points');
+  el.replaceChildren(...(t ? [W.span(W.fmt(t.points), {'data-source': 'weekly', 'data-field': 'points', 'data-where': W.where({week: t.week, player: t.player})}), document.createTextNode(' points')] : []));
+});
+dash.draw('kScores', (el) => {
+  if (W.pending(el, ['weekTotals'], true)) return;
+  const wk = W.curWeek();
+  const t = dash.data('weekTotals').data.find((r) => r.week === wk);
+  el.replaceChildren(t ? W.span(W.fmt(t.scores), {'data-source': 'weekTotals', 'data-field': 'scores', 'data-where': W.where({week: wk})}) : document.createTextNode('—'));
+});
+dash.draw('kScoresNote', (el) => {
+  if (dash.data('weekTotals').status !== 'ok') { el.replaceChildren(); return; }
+  const wk = W.curWeek();
+  const t = dash.data('weekTotals').data.find((r) => r.week === wk);
+  el.replaceChildren(...(t ? [W.span(String(t.days), {'data-source': 'weekTotals', 'data-field': 'days', 'data-where': W.where({week: wk})}), document.createTextNode(t.days === 1 ? ' day' : ' days')] : []));
+});
+dash.draw('kWins', (el) => {
+  if (W.pending(el, ['weekly'], true)) return;
+  const t = topBy(weekRows(), 'wins');
+  el.replaceChildren(t ? W.span(t.player, {'data-source': 'weekly', 'data-field': 'player', 'data-where': W.where({week: t.week, player: t.player})}) : document.createTextNode('—'));
+});
+dash.draw('kWinsNote', (el) => {
+  if (dash.data('weekly').status !== 'ok') { el.replaceChildren(); return; }
+  const t = topBy(weekRows(), 'wins');
+  el.replaceChildren(...(t ? [W.span(String(t.wins), {'data-source': 'weekly', 'data-field': 'wins', 'data-where': W.where({week: t.week, player: t.player})}), document.createTextNode(' wins')] : []));
+});
+dash.draw('kEff', (el) => {
+  if (W.pending(el, ['weekly'], true)) return;
+  const t = topBy(weekRows(), 'efficiency', (r) => r.contested >= 10);
+  el.replaceChildren(t ? W.span(t.player, {'data-source': 'weekly', 'data-field': 'player', 'data-where': W.where({week: t.week, player: t.player})}) : document.createTextNode('—'));
+});
+dash.draw('kEffNote', (el) => {
+  if (dash.data('weekly').status !== 'ok') { el.replaceChildren(); return; }
+  const t = topBy(weekRows(), 'efficiency', (r) => r.contested >= 10);
+  el.replaceChildren(...(t ? [W.span(W.f2(t.efficiency), {'data-source': 'weekly', 'data-field': 'efficiency', 'data-where': W.where({week: t.week, player: t.player})}), document.createTextNode(' per contested score')] : []));
+});
+
+// ---- Week leaderboard
+dash.draw('board', (el) => {
+  if (W.pending(el, ['weekly', 'players'])) return;
+  const wk = W.curWeek();
+  const rows = weekRows().sort((a, b) => b.points - a.points);
+  const max = d3.max(rows, (r) => r.points) || 1;
+  const col = W.colorMap();
+  const cols = [
+    {label: '#', key: 'rank'},
+    {label: 'Player', field: 'player'},
+    {label: 'Points', field: 'points', num: true},
+    {label: 'Scores', field: 'scores', num: true},
+    {label: 'Wins', field: 'wins', num: true},
+    {label: 'Efficiency', field: 'efficiency', num: true},
+    {label: 'Bonus', field: 'bonus', num: true},
+  ];
+  el.replaceChildren(W.table('weekly', 'week,player', cols, rows, (r) => W.enc(r.week) + ',' + W.enc(r.player), (td, c, r) => {
+    if (c.key === 'rank') { td.textContent = String(rows.indexOf(r) + 1); td.className = 'w-muted'; return; }
+    if (c.field === 'player') { const d = W.span('', {class: 'w-dot'}); d.style.background = col(r.player); td.append(d, document.createTextNode(r.player)); return; }
+    if (c.field === 'points') {
+      td.textContent = W.fmt(r.points);
+      const pct = (r.points / max) * 100;
+      td.style.background = 'linear-gradient(to left, color-mix(in srgb, ' + col(r.player) + ' 22%, transparent) ' + pct + '%, transparent ' + pct + '%)';
+      return;
+    }
+    if (c.field === 'efficiency') { td.textContent = r.efficiency == null ? '—' : W.f2(r.efficiency); if (r.contested < 10) td.classList.add('w-muted'); return; }
+    if (c.field === 'bonus') { td.textContent = r.bonus ? W.fmt(r.bonus) : '0'; return; }
+    td.textContent = W.fmt(r[c.field]);
+  }));
+});
+</script>
+
+<script>
+// ---- Week over week chart
+dash.draw('trend', {
+  mount: (el) => {
+    const metric = document.getElementById('trend-metric');
+    if (metric) metric.addEventListener('change', () => { W.state.metric = metric.value; dash.draw('trend'); });
+    return {};
+  },
+  update: (el) => {
+    if (W.pending(el, ['weekly', 'players'])) return;
+    const metric = W.state.metric || 'points';
+    const ws = W.weeks();
+    const all = dash.data('weekly').data;
+    const tops = [...dash.data('players').data].filter((p) => p.contested >= 30).sort((a, b) => b.points - a.points).slice(0, 8).map((p) => p.player);
+    const series = tops.map((p) => ({player: p, values: ws.map((w) => {
+      const r = all.find((x) => x.week === w && x.player === p);
+      if (!r) return null;
+      if (metric === 'efficiency' && r.contested < 10) return null;
+      const v = r[metric];
+      return v == null ? null : {week: w, value: v};
+    })}));
+    const col = W.colorMap();
+    el.replaceChildren();
+    const width = Math.max(280, el.clientWidth);
+    const height = 300;
+    const m = {top: 12, right: 12, bottom: 28, left: 40};
+    const x = d3.scalePoint().domain(ws).range([m.left, width - m.right]).padding(0.2);
+    const vals = series.flatMap((s) => s.values.filter(Boolean).map((v) => v.value));
+    const lo = metric === 'efficiency' ? Math.floor((d3.min(vals) || 0) * 10) / 10 - 0.1 : 0;
+    const y = d3.scaleLinear().domain([lo, (d3.max(vals) || 1) * 1.05]).nice().range([height - m.bottom, m.top]);
+    const svg = d3.select(el).append('svg').attr('width', width).attr('height', height).attr('role', 'img')
+      .attr('aria-label', 'Weekly ' + metric + ' by player across ' + ws.length + ' weeks');
+    svg.append('g').attr('transform', 'translate(0,' + (height - m.bottom) + ')')
+      .call(d3.axisBottom(x).tickFormat((w) => 'Wk ' + W.weekNum(w)).tickSize(0).tickPadding(8))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', 'translate(' + m.left + ',0)')
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(width - m.left - m.right)).tickPadding(6).tickFormat(metric === 'efficiency' ? d3.format('.1f') : d3.format('~s')))
+      .call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'); });
+    const line = d3.line().defined((d) => d).x((d) => x(d.week)).y((d) => y(d.value));
+    for (const s of series) {
+      svg.append('path').attr('d', line(s.values)).attr('fill', 'none').style('stroke', col(s.player)).attr('stroke-width', 2.5).attr('stroke-linejoin', 'round');
+      svg.append('g').selectAll('circle').data(s.values.filter(Boolean)).join('circle')
+        .attr('cx', (d) => x(d.week)).attr('cy', (d) => y(d.value)).attr('r', 3.5).style('fill', col(s.player));
+    }
+    const legend = document.createElement('div'); legend.className = 'w-legend';
+    for (const s of series) { const it = document.createElement('span'); const d = W.span('', {class: 'w-dot'}); d.style.background = col(s.player); it.append(d, document.createTextNode(s.player)); legend.appendChild(it); }
+    el.appendChild(legend);
+    const tip = W.tip(el);
+    const fmtV = metric === 'efficiency' ? W.f2 : W.fmt;
+    svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', width - m.left - m.right).attr('height', height - m.top - m.bottom)
+      .attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const wk = ws.reduce((best, w) => (Math.abs(x(w) - px) < Math.abs(x(best) - px) ? w : best), ws[0]);
+        const rows = series.map((s) => ({p: s.player, v: s.values.find((v) => v && v.week === wk)})).filter((r) => r.v).sort((a, b) => b.v.value - a.v.value);
+        tip.replaceChildren(W.b('Week ' + W.weekNum(wk)));
+        for (const r of rows) { const line = document.createElement('div'); const d = W.span('', {class: 'w-dot'}); d.style.background = col(r.p); line.append(d, document.createTextNode(r.p + ' '), W.span(fmtV(r.v.value), {class: 'm'})); tip.appendChild(line); }
+        tip.hidden = false;
+        const left = Math.min(x(wk) + 12, width - 160);
+        tip.style.left = Math.max(0, left) + 'px'; tip.style.top = m.top + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  },
+});
+</script>
+
+<script>
+// ---- Day section
+dash.draw('daySel', (sel) => {
+  const ds = W.dates();
+  sel.replaceChildren(...[...ds].reverse().map((d) => new Option(W.dayLabel(d), d)));
+  sel.value = W.curDate() || '';
+  sel.onchange = () => { W.state.date = sel.value; W.redraw(['dayBoard', 'dayResults']); };
+});
+dash.draw('dayBoard', (el) => {
+  if (W.pending(el, ['daily', 'players'])) return;
+  const d = W.curDate();
+  const rows = dash.data('daily').data.filter((r) => r.date === d).sort((a, b) => b.points - a.points);
+  const max = d3.max(rows, (r) => r.points) || 1;
+  const col = W.colorMap();
+  const cols = [{label: 'Player', field: 'player'}, {label: 'Points', field: 'points', num: true}, {label: 'Scores', field: 'scores', num: true}, {label: 'Wins', field: 'wins', num: true}, {label: 'Bonus', field: 'bonus', num: true}];
+  el.replaceChildren(W.table('daily', 'date,player', cols, rows, (r) => W.enc(r.date) + ',' + W.enc(r.player), (td, c, r) => {
+    if (c.field === 'player') { const dd = W.span('', {class: 'w-dot'}); dd.style.background = col(r.player); td.append(dd, document.createTextNode(r.player)); return; }
+    if (c.field === 'points') { td.textContent = W.fmt(r.points); const pct = (r.points / max) * 100; td.style.background = 'linear-gradient(to left, color-mix(in srgb, ' + col(r.player) + ' 22%, transparent) ' + pct + '%, transparent ' + pct + '%)'; return; }
+    td.textContent = W.fmt(r[c.field]);
+  }));
+});
+dash.draw('dayResults', (el) => {
+  if (W.pending(el, ['results'])) return;
+  const d = W.curDate();
+  const order = {win: 0, tie: 1, none: 2, solo: 3};
+  const rows = dash.data('results').data.filter((r) => r.date === d).sort((a, b) => order[a.kind] - order[b.kind] || d3.ascending(a.game, b.game));
+  const cols = [{label: 'Game', field: 'game'}, {label: 'Winner', field: 'winner'}, {label: 'Score', field: 'score'}, {label: 'Played', field: 'field', num: true}];
+  el.replaceChildren(W.table('results', 'date,game', cols, rows, (r) => W.enc(r.date) + ',' + W.enc(r.game), (td, c, r) => {
+    td.textContent = c.field === 'field' ? String(r.field) : (r[c.field] || '—');
+    if ((r.kind === 'solo' || r.kind === 'none') && c.field !== 'game') td.classList.add('w-muted');
+  }));
+});
+
+// ---- Game section
+const gameList = () => {
+  const r = dash.data('results');
+  if (r.status !== 'ok') return [];
+  const c = d3.rollup(r.data.filter((x) => x.kind !== 'solo'), (v) => v.length, (x) => x.game);
+  return [...c].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1] || d3.ascending(a[0], b[0])).map(([g]) => g);
+};
+const curGame = () => { const gs = gameList(); return W.state.game && gs.includes(W.state.game) ? W.state.game : gs[0]; };
+dash.draw('gameSel', (sel) => {
+  const gs = gameList();
+  sel.replaceChildren(...gs.map((g) => new Option(g, g)));
+  sel.value = curGame() || '';
+  sel.onchange = () => { W.state.game = sel.value; W.redraw(['gameChart', 'gameRecent']); };
+});
+dash.draw('gameChart', (el) => {
+  if (W.pending(el, ['gameWins', 'players'])) return;
+  const g = curGame();
+  const rows = dash.data('gameWins').data.filter((r) => r.game === g && r.wins > 0).sort((a, b) => b.wins - a.wins || b.winRate - a.winRate);
+  el.replaceChildren();
+  if (!rows.length) { el.appendChild(W.span('No outright wins yet.', {class: 'w-muted'})); return; }
+  const col = W.colorMap();
+  const width = Math.max(260, el.clientWidth);
+  const bar = 26;
+  const height = rows.length * bar + 8;
+  const svg = d3.select(el).append('svg').attr('width', width).attr('height', height).attr('role', 'img').attr('aria-label', 'Outright wins in ' + g + ' by player');
+  const labels = svg.append('g').selectAll('text').data(rows).join('text').attr('x', 0).attr('y', (d, i) => i * bar + bar / 2 + 4).text((d) => d.player);
+  const lw = d3.max(labels.nodes(), (n) => n.getComputedTextLength()) || 60;
+  const right = 90;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.wins)]).range([0, Math.max(40, width - lw - 12 - right)]);
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', lw + 10).attr('y', (d, i) => i * bar + 5).attr('height', bar - 10).attr('rx', 3)
+    .attr('width', (d) => Math.max(2, x(d.wins))).style('fill', (d) => col(d.player));
+  svg.append('g').selectAll('text').data(rows).join('text')
+    .attr('x', (d) => lw + 16 + x(d.wins)).attr('y', (d, i) => i * bar + bar / 2 + 4)
+    .text((d) => d.wins + ' of ' + d.played + ' (' + W.pct(d.winRate) + ')');
+});
+dash.draw('gameRecent', (el) => {
+  if (W.pending(el, ['results'])) return;
+  const g = curGame();
+  const rows = dash.data('results').data.filter((r) => r.game === g).sort((a, b) => d3.descending(a.date, b.date)).slice(0, 14);
+  const cols = [{label: 'Day', field: 'date'}, {label: 'Winner', field: 'winner'}, {label: 'Score', field: 'score'}, {label: 'Played', field: 'field', num: true}];
+  el.replaceChildren(W.table('results', 'date,game', cols, rows, (r) => W.enc(r.date) + ',' + W.enc(r.game), (td, c, r) => {
+    if (c.field === 'date') { td.textContent = r.date; td.title = W.dayLabel(r.date); return; }
+    td.textContent = c.field === 'field' ? String(r.field) : (r[c.field] || '—');
+    if ((r.kind === 'solo' || r.kind === 'none') && c.field !== 'date') td.classList.add('w-muted');
+  }));
+});
+</script>
+
+<script>
+// ---- Player section
+const playerList = () => { const p = dash.data('players'); return p.status === 'ok' ? [...p.data].sort((a, b) => b.points - a.points).map((r) => r.player) : []; };
+const curPlayer = () => { const ps = playerList(); return W.state.player && ps.includes(W.state.player) ? W.state.player : (ps.includes('Parth') ? 'Parth' : ps[0]); };
+const pRow = () => dash.data('players').data.find((r) => r.player === curPlayer());
+dash.draw('playerSel', (sel) => {
+  const ps = playerList();
+  sel.replaceChildren(...ps.map((p) => new Option(p, p)));
+  sel.value = curPlayer() || '';
+  sel.onchange = () => { W.state.player = sel.value; W.redraw(['pPoints', 'pPointsNote', 'pWins', 'pWinsNote', 'pEff', 'pDays', 'pDaysNote', 'playerGames']); };
+});
+const pMark = (field) => ({'data-source': 'players', 'data-field': field, 'data-where': W.where({player: curPlayer()})});
+dash.draw('pPoints', (el) => { if (W.pending(el, ['players'], true)) return; const r = pRow(); el.replaceChildren(r ? W.span(W.fmt(r.points), pMark('points')) : document.createTextNode('—')); });
+dash.draw('pPointsNote', (el) => { if (dash.data('players').status !== 'ok') { el.replaceChildren(); return; } const r = pRow(); el.replaceChildren(...(r ? [W.span(W.fmt(r.scores), pMark('scores')), document.createTextNode(' scores sent')] : [])); });
+dash.draw('pWins', (el) => { if (W.pending(el, ['players'], true)) return; const r = pRow(); el.replaceChildren(r ? W.span(String(r.wins), pMark('wins')) : document.createTextNode('—')); });
+dash.draw('pWinsNote', (el) => { if (dash.data('players').status !== 'ok') { el.replaceChildren(); return; } const r = pRow(); el.replaceChildren(...(r ? [W.span(W.pct(r.winRate), pMark('winRate')), document.createTextNode(' of ' + r.contested + ' contested')] : [])); });
+dash.draw('pEff', (el) => { if (W.pending(el, ['players'], true)) return; const r = pRow(); el.replaceChildren(r && r.efficiency != null ? W.span(W.f2(r.efficiency), pMark('efficiency')) : document.createTextNode('—')); });
+dash.draw('pDays', (el) => { if (W.pending(el, ['players'], true)) return; const r = pRow(); el.replaceChildren(r ? W.span(String(r.days), pMark('days')) : document.createTextNode('—')); });
+dash.draw('pDaysNote', (el) => { if (dash.data('players').status !== 'ok') { el.replaceChildren(); return; } el.replaceChildren(document.createTextNode('since Oct 23')); });
+dash.draw('playerGames', (el) => {
+  if (W.pending(el, ['gameWins'])) return;
+  const p = curPlayer();
+  const rows = dash.data('gameWins').data.filter((r) => r.player === p && r.played >= 3).sort((a, b) => b.wins - a.wins || b.winRate - a.winRate);
+  const cols = [{label: 'Game', field: 'game'}, {label: 'Wins', field: 'wins', num: true}, {label: 'Played', field: 'played', num: true}, {label: 'Win rate', field: 'winRate', num: true}];
+  el.replaceChildren(W.table('gameWins', 'game,player', cols, rows, (r) => W.enc(r.game) + ',' + W.enc(r.player), (td, c, r) => {
+    td.textContent = c.field === 'winRate' ? W.pct(r.winRate) : (c.num ? String(r[c.field]) : r[c.field]);
+  }));
+});
+</script>
+<p class="w-updated" id="updated"></p>
+</div>
+<script>
+d3.csv('wotd_master_scores.csv?v=' + Date.now())
+  .then((rows) => {
+    const last = rows.reduce((m, r) => (r.date > m ? r.date : m), '');
+    document.getElementById('updated').textContent = last ? 'Scores through ' + d3.utcFormat('%a %b %-d, %Y')(d3.utcParse('%Y-%m-%d')(last)) + '.' : '';
+    dash._load(rows);
+  })
+  .catch((e) => { console.error(e); dash._fail(); });
+let rz;
+window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { dash.draw('trend'); dash.draw('gameChart'); }, 150); });
+</script>
+</body>
+</html>
