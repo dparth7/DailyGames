@@ -72,9 +72,10 @@ window.dash = (() => {
     data: (id) => store[id] || {status: 'missing', data: []},
     calc: (id, spec) => { calcs.push([id, spec]); store[id] = {status: 'loading', data: null}; },
     draw: (name, spec) => { if (spec !== undefined) { draws.set(name, spec); run(name); } else run(name); },
-    _load: (rows, rec) => {
+    _load: (rows, rec, legacy) => {
       store.scores = {status: 'ok', data: rows};
       store.records = rec ? {status: 'ok', data: rec} : {status: 'error', data: null};
+      store.legacy = {status: 'ok', data: legacy || []};
       for (const [id, spec] of calcs) {
         try { store[id] = {status: 'ok', data: spec.fn(...spec.inputs.map((i) => store[i].data))}; }
         catch (e) { console.error('calc ' + id, e); store[id] = {status: 'error', data: null}; }
@@ -271,7 +272,7 @@ window.dash = (() => {
   <div class="w-head">
     <div>
       <h2 class="w-h2">Fun stuff</h2>
-      <p class="w-sub">Bonus trophies collected since bonuses started on Nov 28.</p>
+      <p class="w-sub">Root Beers and Flat Mugs since Nov 17. Lucky Draws and Streak Kills since Nov 28.</p>
     </div>
   </div>
   <div class="w-fun">
@@ -416,17 +417,17 @@ dash.calc('streaks', {
 dash.calc('bonusCounts', {
   title: 'Bonus trophies by player',
   description: 'How many times each player won each bonus, and the points it earned them.',
-  inputs: ['scores'],
-  fn: (scores) => {
+  inputs: ['scores', 'legacy'],
+  fn: (scores, legacy) => {
     const m = new Map();
-    for (const r of scores) {
-      if (r.type !== 'bonus') continue;
-      const label = r.game.replace(/^Bonus:\s*/, '');
-      const k = label + '|' + r.player;
-      const o = m.get(k) || {bonus: label, player: r.player, count: 0, points: 0, last: ''};
-      o.count += 1; o.points += num(r.points); if (r.date > o.last) o.last = r.date;
+    const add = (label, player, date) => {
+      const k = label + '|' + player;
+      const o = m.get(k) || {bonus: label, player, count: 0, last: ''};
+      o.count += 1; if (date > o.last) o.last = date;
       m.set(k, o);
-    }
+    };
+    for (const r of scores) if (r.type === 'bonus') add(r.game.replace(/^Bonus:\s*/, ''), r.player, r.date);
+    for (const r of legacy || []) add(r.award, r.player, r.date);
     return [...m.values()];
   },
 });
@@ -641,7 +642,6 @@ const funBoard = (label, unit) => (el) => {
     const d = W.span('', {class: 'w-dot'}); d.style.background = col(r.player);
     const nm = W.span('', {class: 'nm'}); nm.append(d, document.createTextNode(r.player + (r.count === top ? ' 👑' : '')));
     const ct = W.span(r.count + ' ' + (r.count === 1 ? unit : unit + 's'), {class: 'ct'});
-    const sm = document.createElement('small'); sm.textContent = '+' + W.fmt(r.points) + ' pts'; ct.appendChild(sm);
     row.title = 'Last on ' + W.dayLabel(r.last);
     row.append(W.span(String(rank), {class: 'rk'}), nm, ct);
     return row;
@@ -946,14 +946,14 @@ dash.draw('playerGames', (el) => {
   }));
 });
 </script>
-<div class="w-foot"><span class="w-updated" id="updated"></span><a href="https://github.com/dparth7/DailyGames/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Version history (v1.7)</a></div>
+<div class="w-foot"><span class="w-updated" id="updated"></span><a href="https://github.com/dparth7/DailyGames/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Version history (v1.8)</a></div>
 </div>
 <script>
-Promise.all([d3.csv('wotd_master_scores.csv?v=' + Date.now()), d3.json('records.json?v=' + Date.now()).catch(() => null)])
-  .then(([rows, rec]) => {
+Promise.all([d3.csv('wotd_master_scores.csv?v=' + Date.now()), d3.json('records.json?v=' + Date.now()).catch(() => null), d3.csv('awards_history.csv?v=' + Date.now()).catch(() => [])])
+  .then(([rows, rec, legacy]) => {
     const last = rows.reduce((m, r) => (r.date > m ? r.date : m), '');
     document.getElementById('updated').textContent = last ? 'Scores through ' + d3.utcFormat('%a %b %-d, %Y')(d3.utcParse('%Y-%m-%d')(last)) + '.' : '';
-    dash._load(rows, rec);
+    dash._load(rows, rec, legacy);
   })
   .catch((e) => { console.error(e); dash._fail(); });
 // Section nav: highlight the section in view; keep the active pill visible on mobile

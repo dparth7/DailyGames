@@ -4,6 +4,9 @@ Live site: https://dparth7.github.io/DailyGames/
 
 Score data is refreshed separately after each nightly recap, and those updates aren't listed here. This file only tracks changes to the site's features and layout.
 
+## v1.8 — Dec 4, 2026
+- **Fun stuff:** added the Root Beers and the Flat Mug handed out from Nov 17 to Nov 27, before bonuses carried points. They're stored in `awards_history.csv`. The boards now show counts only, with no point values.
+
 ## v1.7 — Dec 4, 2026
 - **Fun stuff:** a new section ranking players by bonus trophies (🍺 Most Root Beers, 🫗 Most Flat Mugs, 🎟️ Most Lucky Draws, 🗡️ Most Streak Kills), with counts and the points each earned. 👑 marks the leader, and hovering a row shows when they last won it. It's also in the section navigation.
 
