@@ -22,7 +22,23 @@
   --cds-chart-axis:#55534c;--cds-chart-grid:#33322c;--cds-chart-muted:#6b6862;
 }}
 html,body{margin:0;background:var(--page-bg)}
-.site{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+.site{max-width:1320px;margin:0 auto;padding:28px 18px 60px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;align-items:start}
+.site > .w-foot{grid-column:2}
+.w-nav{position:sticky;top:24px;display:flex;flex-direction:column;gap:2px;font-family:var(--font-anthropic-sans);font-size:14px}
+.w-nav-title{font-family:var(--font-anthropic-serif);font-size:18px;color:var(--color-fg);margin:0 0 10px 10px}
+.w-nav a{color:var(--color-fg-muted);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:3px solid transparent;white-space:nowrap}
+.w-nav a:hover{color:var(--color-fg);background:var(--color-panel)}
+.w-nav a.active{color:var(--color-fg);background:var(--color-panel);border-left-color:#d97757;font-weight:600}
+.w-sec,.w-notes{scroll-margin-top:20px}
+@media (max-width: 860px){
+  .site{display:block;padding-top:0}
+  .w-nav{top:0;z-index:5;flex-direction:row;overflow-x:auto;gap:6px;margin:0 -18px 18px;padding:10px 18px;background:var(--page-bg);border-bottom:1px solid var(--color-border-line);scrollbar-width:none}
+  .w-nav::-webkit-scrollbar{display:none}
+  .w-nav-title{display:none}
+  .w-nav a{border-left:none;border:1px solid var(--color-border-line);border-radius:999px;padding:5px 12px;font-size:13px;background:var(--color-panel)}
+  .w-nav a.active{border-color:#d97757}
+  .w-sec,.w-notes{scroll-margin-top:64px}
+}
 .dash-select{font:inherit;font-size:14px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 10px;max-width:100%}
 .dash-skeleton{color:var(--color-fg-muted)}
 .w-updated{color:var(--color-fg-muted);font-size:12.5px;margin-top:4px}
@@ -116,6 +132,16 @@ window.dash = (() => {
 .w-notes ul{margin:var(--cds-gap-sm) 0 0;padding-left:18px}
 </style>
 
+<nav class="w-nav" id="nav" aria-label="Sections">
+  <div class="w-nav-title">Sections</div>
+  <a href="#day">📅 Day by day</a>
+  <a href="#streaks">🔥 Active streaks</a>
+  <a href="#week">🏆 Week standings</a>
+  <a href="#trend">📈 Week over week</a>
+  <a href="#game">🎮 By game</a>
+  <a href="#player">👤 Player</a>
+  <a href="#notes">ℹ️ How scoring works</a>
+</nav>
 <div class="w-page">
 
 <header id="top">
@@ -852,7 +878,7 @@ dash.draw('playerGames', (el) => {
   }));
 });
 </script>
-<div class="w-foot"><span class="w-updated" id="updated"></span><a href="https://github.com/dparth7/DailyGames/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Version history (v1.5)</a></div>
+<div class="w-foot"><span class="w-updated" id="updated"></span><a href="https://github.com/dparth7/DailyGames/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Version history (v1.6)</a></div>
 </div>
 <script>
 Promise.all([d3.csv('wotd_master_scores.csv?v=' + Date.now()), d3.json('records.json?v=' + Date.now()).catch(() => null)])
@@ -862,6 +888,32 @@ Promise.all([d3.csv('wotd_master_scores.csv?v=' + Date.now()), d3.json('records.
     dash._load(rows, rec);
   })
   .catch((e) => { console.error(e); dash._fail(); });
+// Section nav: highlight the section in view; keep the active pill visible on mobile
+(() => {
+  const links = [...document.querySelectorAll('.w-nav a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const mark = () => {
+    const y = window.innerHeight * 0.3;
+    let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top <= y) cur = s;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = secs[secs.length - 1];
+    links.forEach((a) => {
+      const on = a.getAttribute('href') === '#' + cur.id;
+      if (on && !a.classList.contains('active') && window.matchMedia('(max-width: 860px)').matches) a.scrollIntoView({block: 'nearest', inline: 'center'});
+      a.classList.toggle('active', on);
+    });
+  };
+  links.forEach((a) => a.addEventListener('click', (e) => {
+    const s = document.querySelector(a.getAttribute('href'));
+    if (!s) return;
+    e.preventDefault();
+    s.scrollIntoView({behavior: 'smooth', block: 'start'});
+    history.replaceState(null, '', a.getAttribute('href'));
+    if (s.tagName === 'DETAILS') s.open = true;
+  }));
+  window.addEventListener('scroll', mark, {passive: true});
+  mark();
+})();
 let rz;
 window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { dash.draw('trend'); dash.draw('gameChart'); }, 150); });
 </script>

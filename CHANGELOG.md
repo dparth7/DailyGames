@@ -4,6 +4,9 @@ Live site: https://dparth7.github.io/DailyGames/
 
 Score data is refreshed separately after each nightly recap, and those updates aren't listed here. This file only tracks changes to the site's features and layout.
 
+## v1.6 — Dec 4, 2026
+- **Section navigation:** a sidebar on the left for jumping to any section (Day by day, Active streaks, Week standings, Week over week, By game, Player, How scoring works). It stays in place as you scroll and highlights the section you're in. On phones it becomes a swipeable row of buttons pinned to the top.
+
 ## v1.5 — Dec 4, 2026
 - **Sortable columns:** click any table header to sort, and click again to reverse. Numbers sort high to low first and text sorts A to Z. A ▲/▼ arrow shows the current sort, and it sticks when you switch weeks, days, games or players. Headers also work with the keyboard (Tab, then Enter).
 - **Version history:** this file, with a link to it at the bottom of the page.
