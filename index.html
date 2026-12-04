@@ -113,7 +113,7 @@ window.dash = (() => {
 
 <header id="top">
   <h1 class="w-title">WOTD Scoreboard</h1>
-  <p class="w-lede" id="takeaway" data-draw="lede">—</p>
+  <p class="w-lede" id="takeaway">Daily Games Chat Winners, Losers, and Everything Else</p>
 </header>
 
 <section class="w-sec" id="day">
@@ -449,30 +449,6 @@ W.tip = (box) => {
 </script>
 
 <script>
-// ---- Takeaway sentence
-dash.draw('lede', (el) => {
-  if (W.pending(el, ['weekly', 'weekTotals'])) return;
-  const wk = W.curWeek();
-  const rows = dash.data('weekly').data.filter((r) => r.week === wk).sort((a, b) => b.points - a.points);
-  if (rows.length < 2) { el.replaceChildren(document.createTextNode('—')); return; }
-  const [a, b] = rows;
-  const tot = dash.data('weekTotals').data.find((r) => r.week === wk);
-  const latest = wk === W.weeks()[W.weeks().length - 1];
-  el.replaceChildren(
-    document.createTextNode((latest ? 'Week ' + W.weekNum(wk) + ' so far: ' : 'Week ' + W.weekNum(wk) + ': ')),
-    W.b(a.player, {'data-source': 'weekly', 'data-field': 'player', 'data-where': W.where({week: wk, player: a.player})}),
-    document.createTextNode(latest ? ' leads with ' : ' won with '),
-    W.b(W.fmt(a.points), {'data-source': 'weekly', 'data-field': 'points', 'data-where': W.where({week: wk, player: a.player})}),
-    document.createTextNode(' points, ahead of ' + b.player + ' on '),
-    W.b(W.fmt(b.points), {'data-source': 'weekly', 'data-field': 'points', 'data-where': W.where({week: wk, player: b.player})}),
-    document.createTextNode('. '),
-    W.b(tot ? W.fmt(tot.scores) : '—', {'data-source': 'weekTotals', 'data-field': 'scores', 'data-where': W.where({week: wk})}),
-    document.createTextNode(' scores sent by '),
-    W.b(tot ? String(tot.players) : '—', {'data-source': 'weekTotals', 'data-field': 'players', 'data-where': W.where({week: wk})}),
-    document.createTextNode(' players.'),
-  );
-});
-
 // ---- Week picker
 dash.draw('weekSel', (sel) => {
   const ws = W.weeks();
@@ -484,7 +460,7 @@ dash.draw('weekSel', (sel) => {
   };
   sel.replaceChildren(...[...ws].reverse().map((w) => new Option('Week ' + W.weekNum(w) + fromTo(w), w)));
   sel.value = W.curWeek() || '';
-  sel.onchange = () => { W.state.week = sel.value; W.redraw(['lede', 'kLeader', 'kLeaderNote', 'kScores', 'kScoresNote', 'kWins', 'kWinsNote', 'kEff', 'kEffNote', 'board']); };
+  sel.onchange = () => { W.state.week = sel.value; W.redraw(['kLeader', 'kLeaderNote', 'kScores', 'kScoresNote', 'kWins', 'kWinsNote', 'kEff', 'kEffNote', 'board']); };
 });
 
 // ---- KPI cards
