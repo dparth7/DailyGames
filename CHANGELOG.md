@@ -1,0 +1,32 @@
+# WOTD Scoreboard — Version history
+
+Live site: https://dparth7.github.io/DailyGames/
+
+Score data is refreshed separately after each nightly recap, and those updates aren't listed here. This file only tracks changes to the site's features and layout.
+
+## v1.5 — Dec 4, 2026
+- **Sortable columns:** click any table header to sort, and click again to reverse. Numbers sort high to low first and text sorts A to Z. A ▲/▼ arrow shows the current sort, and it sticks when you switch weeks, days, games or players. Headers also work with the keyboard (Tab, then Enter).
+- **Version history:** this file, with a link to it at the bottom of the page.
+
+## v1.4 — Dec 3, 2026
+- **Active streaks:** a new section above Week standings showing current outright-win streaks of 3+ days, with player, game, length and start date. 🔥 marks 5+ days.
+
+## v1.3 — Dec 3, 2026
+- Replaced the week-leader headline with the tagline "Daily Games Chat Winners, Losers, and Everything Else".
+
+## v1.2 — Dec 3, 2026
+- **By game:** an all-time best panel showing the record score, who set it, when, and whether higher or lower is better.
+- **Player → Wins by game:** a High score column with each player's personal best. 🏆 marks a best that holds or ties the all-time record.
+- Records count clean scores only (no hints, reveals or gave-ups) and leave out week 2, which has no raw scores.
+
+## v1.1 — Dec 3, 2026
+- Moved **Day by day** to the top of the page.
+
+## v1.0 — Dec 3, 2026
+- First release on GitHub Pages, with:
+  - **Week standings:** a week picker, leader / scores / wins / efficiency cards, and the full leaderboard.
+  - **Week over week:** a trend chart for points, efficiency or wins.
+  - **Day by day:** each day's points and every game's winner.
+  - **By game:** outright wins by player and recent results.
+  - **Player:** all-time points, wins, efficiency, days played and wins by game.
+- Works on phones and in light or dark mode.

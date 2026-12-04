@@ -92,6 +92,13 @@ window.dash = (() => {
 .w-table td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
 .w-table tr:last-child td{border-bottom:none}
 .w-table .num{text-align:right}
+.w-table th.w-sortable{cursor:pointer;user-select:none}
+.w-table th.w-sortable:hover,.w-table th.w-sortable:focus-visible{color:var(--color-fg);outline:none}
+.w-table th.w-sortable::after{content:'↕';margin-left:4px;opacity:.35;font-size:.9em}
+.w-table th.sort-asc::after{content:'▲';opacity:.9;font-size:.75em}
+.w-table th.sort-desc::after{content:'▼';opacity:.9;font-size:.75em}
+.w-foot{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--color-fg-muted);font-size:12.5px;margin-top:4px}
+.w-foot a{color:inherit}
 .w-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
 .w-chart{position:relative;min-height:300px;width:100%}
 .w-chart-sm{position:relative;min-height:220px;width:100%}
@@ -458,6 +465,7 @@ W.table = (source, key, cols, rows, rowKey, cellFn) => {
     if (c.field) th.setAttribute('data-field', c.field);
     if (c.source) th.setAttribute('data-source', c.source);
     if (c.num) th.className = 'num';
+    th.classList.add('w-sortable'); th.tabIndex = 0; th.setAttribute('role', 'button'); th.title = 'Sort by ' + c.label;
     thead.appendChild(th);
   }
   const tb = t.createTBody();
@@ -470,7 +478,56 @@ W.table = (source, key, cols, rows, rowKey, cellFn) => {
       cellFn(td, c, r);
     }
   }
+  const id = source + '|' + cols.map((c) => c.label).join(',');
+  const ths = [...thead.cells];
+  ths.forEach((th, i) => {
+    const go = () => {
+      const cur = W.state.sorts[id];
+      let dir;
+      if (cur && cur.col === i) dir = cur.dir === 'asc' ? 'desc' : 'asc';
+      else dir = W.sortKind(t, i) === 'num' ? 'desc' : 'asc';
+      W.state.sorts[id] = {col: i, dir};
+      W.applySort(t, i, dir);
+    };
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  const s = W.state.sorts[id];
+  if (s && s.col < cols.length) W.applySort(t, s.col, s.dir);
   return t;
+};
+W.state.sorts = W.state.sorts || {};
+W.sortVal = (td) => {
+  const raw = td.dataset.sort != null ? td.dataset.sort : td.textContent.trim();
+  if (raw === '' || raw === '—') return null;
+  const tm = raw.match(/^(\d+):(\d{2})$/);
+  if (tm) return +tm[1] * 60 + +tm[2];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const m = raw.replace(/^\$/, '').match(/^-?[\d,]*\.?\d+/);
+  if (m) return parseFloat(m[0].replace(/,/g, ''));
+  return raw.toLowerCase();
+};
+W.sortKind = (t, i) => {
+  for (const tr of t.tBodies[0].rows) { const v = W.sortVal(tr.cells[i]); if (v != null) return typeof v === 'number' ? 'num' : 'str'; }
+  return 'str';
+};
+W.applySort = (t, i, dir) => {
+  const tb = t.tBodies[0];
+  const rows = [...tb.rows].map((tr, k) => ({tr, k, v: W.sortVal(tr.cells[i])}));
+  rows.sort((a, b) => {
+    if (a.v == null && b.v == null) return a.k - b.k;
+    if (a.v == null) return 1;
+    if (b.v == null) return -1;
+    if (typeof a.v !== typeof b.v) return typeof a.v === 'number' ? -1 : 1;
+    const c = typeof a.v === 'number' && typeof b.v === 'number' ? a.v - b.v : String(a.v).localeCompare(String(b.v), undefined, {numeric: true});
+    return (dir === 'asc' ? c : -c) || a.k - b.k;
+  });
+  rows.forEach((r) => tb.appendChild(r.tr));
+  [...t.tHead.rows[0].cells].forEach((th, k) => {
+    th.classList.toggle('sort-asc', k === i && dir === 'asc');
+    th.classList.toggle('sort-desc', k === i && dir === 'desc');
+    th.setAttribute('aria-sort', k === i ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
+  });
 };
 W.tip = (box) => {
   let t = box.querySelector('.w-tip');
@@ -496,7 +553,7 @@ dash.draw('streaks', (el) => {
       td.style.background = 'linear-gradient(to left, color-mix(in srgb, ' + col(r.player) + ' 22%, transparent) ' + pct + '%, transparent ' + pct + '%)';
       return;
     }
-    if (c.field === 'since') { td.textContent = W.dayLabel(r.since); td.className = 'w-muted'; return; }
+    if (c.field === 'since') { td.textContent = W.dayLabel(r.since); td.dataset.sort = r.since; td.className = 'w-muted'; return; }
     td.textContent = r[c.field];
   }));
 });
@@ -795,7 +852,7 @@ dash.draw('playerGames', (el) => {
   }));
 });
 </script>
-<p class="w-updated" id="updated"></p>
+<div class="w-foot"><span class="w-updated" id="updated"></span><a href="https://github.com/dparth7/DailyGames/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Version history (v1.5)</a></div>
 </div>
 <script>
 Promise.all([d3.csv('wotd_master_scores.csv?v=' + Date.now()), d3.json('records.json?v=' + Date.now()).catch(() => null)])
