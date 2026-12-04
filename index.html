@@ -33,7 +33,7 @@ html,body{margin:0;background:var(--page-bg)}
 <script>
 // Minimal stand-in for the Claude dashboard runtime: loads the CSV, runs calcs, fills drawings.
 window.dash = (() => {
-  const store = {scores: {status: 'loading', data: []}};
+  const store = {scores: {status: 'loading', data: []}, records: {status: 'loading', data: null}};
   const calcs = [];
   const draws = new Map();
   const mounted = new Set();
@@ -56,8 +56,9 @@ window.dash = (() => {
     data: (id) => store[id] || {status: 'missing', data: []},
     calc: (id, spec) => { calcs.push([id, spec]); store[id] = {status: 'loading', data: null}; },
     draw: (name, spec) => { if (spec !== undefined) { draws.set(name, spec); run(name); } else run(name); },
-    _load: (rows) => {
+    _load: (rows, rec) => {
       store.scores = {status: 'ok', data: rows};
+      store.records = rec ? {status: 'ok', data: rec} : {status: 'error', data: null};
       for (const [id, spec] of calcs) {
         try { store[id] = {status: 'ok', data: spec.fn(...spec.inputs.map((i) => store[i].data))}; }
         catch (e) { console.error('calc ' + id, e); store[id] = {status: 'error', data: null}; }
@@ -101,6 +102,8 @@ window.dash = (() => {
 .w-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm)}
 .w-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
 .w-muted{color:var(--color-fg-muted)}
+.w-record{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.w-record-score{font-family:var(--font-anthropic-serif);font-size:26px;font-variant-numeric:tabular-nums}
 .w-notes{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.6}
 .w-notes summary{cursor:pointer;color:var(--color-fg)}
 .w-notes ul{margin:var(--cds-gap-sm) 0 0;padding-left:18px}
@@ -176,6 +179,10 @@ window.dash = (() => {
     </div>
     <select class="dash-select" data-draw="gameSel" aria-label="Game" data-source="results"></select>
   </div>
+  <div class="w-panel" id="game-record">
+    <span class="w-card-label">All-time best</span>
+    <div class="w-record" data-draw="gameRecord">—</div>
+  </div>
   <div class="w-grid2">
     <div class="w-panel" id="game-wins">
       <h3 class="w-h2">Wins by player</h3>
@@ -216,6 +223,7 @@ window.dash = (() => {
     <li>From week 6: Root Beer of the Day +4, Streak Killer +5, Lucky Draw +5, weekly trivia at double points, plus one-off awards. Personal Best (+5) ran 11/28–11/30 only.</li>
     <li>An outright win is a game won with no tie for first. A day where everyone failed (often Framed) has no winner.</li>
     <li>Week 2 (10/31–11/6) has points and places but no raw scores. Week 1 was re-read from blurry recordings, so a few totals differ slightly from the posted recap.</li>
+    <li>High scores count clean results only (no hints, reveals or gave-ups) and leave out week 2, which has no raw scores. 🏆 marks a player's best that holds or ties the all-time best.</li>
   </ul>
 </details>
 
@@ -668,7 +676,21 @@ dash.draw('gameSel', (sel) => {
   const gs = gameList();
   sel.replaceChildren(...gs.map((g) => new Option(g, g)));
   sel.value = curGame() || '';
-  sel.onchange = () => { W.state.game = sel.value; W.redraw(['gameChart', 'gameRecent']); };
+  sel.onchange = () => { W.state.game = sel.value; W.redraw(['gameRecord', 'gameChart', 'gameRecent']); };
+});
+dash.draw('gameRecord', (el) => {
+  if (W.pending(el, ['records'])) return;
+  const g = curGame();
+  const r = (dash.data('records').data.games || []).find((x) => x.game === g);
+  if (!r) { el.replaceChildren(W.span('No record yet.', {class: 'w-muted'})); return; }
+  const who = r.holders > 3 ? r.holders + ' players tied' : r.player;
+  el.replaceChildren(
+    W.span(r.score, {class: 'w-record-score'}),
+    W.span(who),
+    W.span((r.holders > 1 ? 'first set ' : '') + W.dayLabel(r.date), {class: 'w-muted'}),
+    W.span(r.direction + ' is better', {class: 'w-muted'}),
+  );
+  if (r.holders > 3) el.children[1].title = r.player;
 });
 dash.draw('gameChart', (el) => {
   if (W.pending(el, ['gameWins', 'players'])) return;
@@ -727,9 +749,20 @@ dash.draw('pDaysNote', (el) => { if (dash.data('players').status !== 'ok') { el.
 dash.draw('playerGames', (el) => {
   if (W.pending(el, ['gameWins'])) return;
   const p = curPlayer();
+  const rec = dash.data('records').status === 'ok' ? (dash.data('records').data.players || []) : [];
+  const allRec = dash.data('records').status === 'ok' ? (dash.data('records').data.games || []) : [];
+  const pb = (g) => rec.find((x) => x.player === p && x.game === g);
   const rows = dash.data('gameWins').data.filter((r) => r.player === p && r.played >= 3).sort((a, b) => b.wins - a.wins || b.winRate - a.winRate);
-  const cols = [{label: 'Game', field: 'game'}, {label: 'Wins', field: 'wins', num: true}, {label: 'Played', field: 'played', num: true}, {label: 'Win rate', field: 'winRate', num: true}];
+  const cols = [{label: 'Game', field: 'game'}, {label: 'Wins', field: 'wins', num: true}, {label: 'Played', field: 'played', num: true}, {label: 'Win rate', field: 'winRate', num: true}, {label: 'High score', key: 'best', num: true}];
   el.replaceChildren(W.table('gameWins', 'game,player', cols, rows, (r) => W.enc(r.game) + ',' + W.enc(r.player), (td, c, r) => {
+    if (c.key === 'best') {
+      const b = pb(r.game);
+      if (!b) { td.textContent = '—'; td.className = 'num w-muted'; return; }
+      const top = allRec.find((x) => x.game === r.game && x.value === b.value);
+      td.textContent = b.score + (top ? ' 🏆' : '');
+      td.title = W.dayLabel(b.date) + (top ? ' · ties or holds the all-time best' : '');
+      return;
+    }
     td.textContent = c.field === 'winRate' ? W.pct(r.winRate) : (c.num ? String(r[c.field]) : r[c.field]);
   }));
 });
@@ -737,11 +770,11 @@ dash.draw('playerGames', (el) => {
 <p class="w-updated" id="updated"></p>
 </div>
 <script>
-d3.csv('wotd_master_scores.csv?v=' + Date.now())
-  .then((rows) => {
+Promise.all([d3.csv('wotd_master_scores.csv?v=' + Date.now()), d3.json('records.json?v=' + Date.now()).catch(() => null)])
+  .then(([rows, rec]) => {
     const last = rows.reduce((m, r) => (r.date > m ? r.date : m), '');
     document.getElementById('updated').textContent = last ? 'Scores through ' + d3.utcFormat('%a %b %-d, %Y')(d3.utcParse('%Y-%m-%d')(last)) + '.' : '';
-    dash._load(rows);
+    dash._load(rows, rec);
   })
   .catch((e) => { console.error(e); dash._fail(); });
 let rz;

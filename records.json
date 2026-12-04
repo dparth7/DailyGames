@@ -1,0 +1,2250 @@
+{
+"games": [
+{
+"game": "Chainle",
+"value": 4650,
+"direction": "higher",
+"score": "4650",
+"player": "Parth",
+"date": "2026-12-02",
+"holders": 1
+},
+{
+"game": "Colors",
+"value": 45.67,
+"direction": "higher",
+"score": "45.67",
+"player": "MD Horner",
+"date": "2026-10-23",
+"holders": 1
+},
+{
+"game": "Connections",
+"value": 1,
+"direction": "lower",
+"score": "1",
+"player": "CaliSwag \u00b7 Kelley",
+"date": "2026-11-13",
+"holders": 2
+},
+{
+"game": "Contexto",
+"value": 5,
+"direction": "lower",
+"score": "5",
+"player": "AJ",
+"date": "2026-12-02",
+"holders": 1
+},
+{
+"game": "Costcodle",
+"value": 1,
+"direction": "lower",
+"score": "1/6",
+"player": "AJ \u00b7 Kelley \u00b7 Mong \u00b7 CBear",
+"date": "2026-11-12",
+"holders": 4
+},
+{
+"game": "Costcodle Checkout",
+"value": 4.49,
+"direction": "lower",
+"score": "$4.49 off",
+"player": "Kelley",
+"date": "2026-11-30",
+"holders": 1
+},
+{
+"game": "Crossclimb",
+"value": 18,
+"direction": "lower",
+"score": "18",
+"player": "CBear",
+"date": "2026-11-23",
+"holders": 1
+},
+{
+"game": "Crowdle",
+"value": 4,
+"direction": "lower",
+"score": "4",
+"player": "CBear \u00b7 Mig \u00b7 CaliSwag \u00b7 AJ \u00b7 Kelley \u00b7 Parth \u00b7 Naks \u00b7 Mong",
+"date": "2026-10-23",
+"holders": 8
+},
+{
+"game": "Farflung",
+"value": 410,
+"direction": "higher",
+"score": "410",
+"player": "CaliSwag",
+"date": "2026-11-23",
+"holders": 1
+},
+{
+"game": "Fermi",
+"value": 1.1,
+"direction": "lower",
+"score": "1.1x",
+"player": "Kelley",
+"date": "2026-11-09",
+"holders": 1
+},
+{
+"game": "Find Otto",
+"value": 2,
+"direction": "lower",
+"score": "2",
+"player": "Naks",
+"date": "2026-11-13",
+"holders": 1
+},
+{
+"game": "Framed",
+"value": 1,
+"direction": "lower",
+"score": "1",
+"player": "Sean \u00b7 Kelley \u00b7 DinoHop",
+"date": "2026-11-12",
+"holders": 3
+},
+{
+"game": "Globle",
+"value": 3,
+"direction": "lower",
+"score": "3",
+"player": "Parth",
+"date": "2026-10-24",
+"holders": 1
+},
+{
+"game": "Guess the Song",
+"value": 26587,
+"direction": "higher",
+"score": "26587",
+"player": "Ricky Bo",
+"date": "2026-11-14",
+"holders": 1
+},
+{
+"game": "Headcount",
+"value": 96,
+"direction": "higher",
+"score": "96",
+"player": "AJ \u00b7 Kelley",
+"date": "2026-11-26",
+"holders": 2
+},
+{
+"game": "Krillion",
+"value": 510,
+"direction": "higher",
+"score": "510",
+"player": "Parth",
+"date": "2026-11-20",
+"holders": 1
+},
+{
+"game": "Long Shot",
+"value": 490,
+"direction": "higher",
+"score": "490",
+"player": "Ricky Bo",
+"date": "2026-11-10",
+"holders": 1
+},
+{
+"game": "MapTap",
+"value": 973,
+"direction": "higher",
+"score": "973",
+"player": "AJ",
+"date": "2026-11-14",
+"holders": 1
+},
+{
+"game": "Middle Word",
+"value": 2,
+"direction": "lower",
+"score": "2",
+"player": "CBear",
+"date": "2026-11-23",
+"holders": 1
+},
+{
+"game": "Mini Easy",
+"value": 14,
+"direction": "lower",
+"score": "14s",
+"player": "Parth",
+"date": "2026-11-10",
+"holders": 1
+},
+{
+"game": "Mini Hard",
+"value": 20,
+"direction": "lower",
+"score": "20s",
+"player": "Parth",
+"date": "2026-10-28",
+"holders": 1
+},
+{
+"game": "Mini Sudoku",
+"value": 37,
+"direction": "lower",
+"score": "37s",
+"player": "CBear",
+"date": "2026-11-23",
+"holders": 1
+},
+{
+"game": "Minute Cryptic",
+"value": 0,
+"direction": "lower",
+"score": "0 hints",
+"player": "Parth \u00b7 CBear \u00b7 CaliSwag",
+"date": "2026-11-11",
+"holders": 3
+},
+{
+"game": "Narutodle",
+"value": 2,
+"direction": "lower",
+"score": "2",
+"player": "Mig",
+"date": "2026-11-14",
+"holders": 1
+},
+{
+"game": "Noillirk",
+"value": 14000,
+"direction": "higher",
+"score": "14000",
+"player": "AJ",
+"date": "2026-12-03",
+"holders": 1
+},
+{
+"game": "Originle",
+"value": 8500,
+"direction": "higher",
+"score": "8500",
+"player": "Parth",
+"date": "2026-10-29",
+"holders": 1
+},
+{
+"game": "Patches",
+"value": 8,
+"direction": "lower",
+"score": "8s",
+"player": "CBear",
+"date": "2026-11-24",
+"holders": 1
+},
+{
+"game": "Perceptle",
+"value": 96,
+"direction": "higher",
+"score": "96",
+"player": "CBear",
+"date": "2026-11-26",
+"holders": 1
+},
+{
+"game": "Pinpoint",
+"value": 1,
+"direction": "lower",
+"score": "1",
+"player": "Parth \u00b7 CBear \u00b7 CaliSwag \u00b7 Kelley",
+"date": "2026-11-10",
+"holders": 4
+},
+{
+"game": "Pokedle",
+"value": 1,
+"direction": "lower",
+"score": "1",
+"player": "MD Horner \u00b7 Parth",
+"date": "2026-11-15",
+"holders": 2
+},
+{
+"game": "Poople",
+"value": 5,
+"direction": "lower",
+"score": "5",
+"player": "AJ \u00b7 DinoHop \u00b7 Mong \u00b7 CBear",
+"date": "2026-10-27",
+"holders": 4
+},
+{
+"game": "Queens",
+"value": 6,
+"direction": "lower",
+"score": "6s",
+"player": "Mong",
+"date": "2026-11-10",
+"holders": 1
+},
+{
+"game": "Skillion",
+"value": 1071,
+"direction": "higher",
+"score": "1071",
+"player": "Kelley",
+"date": "2026-12-01",
+"holders": 1
+},
+{
+"game": "Smashdle",
+"value": 2,
+"direction": "lower",
+"score": "2",
+"player": "Parth",
+"date": "2026-11-22",
+"holders": 1
+},
+{
+"game": "Sumbreak",
+"value": 3,
+"direction": "lower",
+"score": "3s",
+"player": "CBear \u00b7 Parth",
+"date": "2026-11-20",
+"holders": 2
+},
+{
+"game": "Tango",
+"value": 22,
+"direction": "lower",
+"score": "22",
+"player": "CBear",
+"date": "2026-11-23",
+"holders": 1
+},
+{
+"game": "The Dozen",
+"value": 40,
+"direction": "higher",
+"score": "40",
+"player": "CBear",
+"date": "2026-11-27",
+"holders": 1
+},
+{
+"game": "TimeGuessr",
+"value": 43852,
+"direction": "higher",
+"score": "43852",
+"player": "AJ",
+"date": "2026-11-30",
+"holders": 1
+},
+{
+"game": "Travle",
+"value": 2,
+"direction": "lower",
+"score": "2",
+"player": "Parth",
+"date": "2026-10-28",
+"holders": 1
+},
+{
+"game": "TriviaV",
+"value": 5,
+"direction": "higher",
+"score": "5",
+"player": "Kelley \u00b7 Parth",
+"date": "2026-11-20",
+"holders": 2
+},
+{
+"game": "Unkrillion",
+"value": 370,
+"direction": "lower",
+"score": "370",
+"player": "Kelley",
+"date": "2026-11-30",
+"holders": 1
+},
+{
+"game": "Wend",
+"value": 12,
+"direction": "lower",
+"score": "12s",
+"player": "CaliSwag",
+"date": "2026-12-02",
+"holders": 1
+},
+{
+"game": "Wordle",
+"value": 2,
+"direction": "lower",
+"score": "2/6",
+"player": "CaliSwag",
+"date": "2026-11-20",
+"holders": 1
+},
+{
+"game": "Zip",
+"value": 5,
+"direction": "lower",
+"score": "5s",
+"player": "CBear",
+"date": "2026-11-23",
+"holders": 1
+}
+],
+"players": [
+{
+"player": "AJ",
+"game": "Chainle",
+"value": 4009,
+"score": "4009",
+"date": "2026-12-03"
+},
+{
+"player": "AJ",
+"game": "Colors",
+"value": 44.14,
+"score": "44.14",
+"date": "2026-10-23"
+},
+{
+"player": "AJ",
+"game": "Contexto",
+"value": 5,
+"score": "5",
+"date": "2026-12-02"
+},
+{
+"player": "AJ",
+"game": "Costcodle",
+"value": 1,
+"score": "1/6",
+"date": "2026-11-12"
+},
+{
+"player": "AJ",
+"game": "Costcodle Checkout",
+"value": 6.0,
+"score": "$6.00 off",
+"date": "2026-11-30"
+},
+{
+"player": "AJ",
+"game": "Crossclimb",
+"value": 54,
+"score": "54",
+"date": "2026-11-23"
+},
+{
+"player": "AJ",
+"game": "Crowdle",
+"value": 4,
+"score": "4",
+"date": "2026-11-11"
+},
+{
+"player": "AJ",
+"game": "Farflung",
+"value": 280,
+"score": "280",
+"date": "2026-12-03"
+},
+{
+"player": "AJ",
+"game": "Fermi",
+"value": 1.49,
+"score": "1.49x",
+"date": "2026-12-02"
+},
+{
+"player": "AJ",
+"game": "Headcount",
+"value": 96,
+"score": "96",
+"date": "2026-11-26"
+},
+{
+"player": "AJ",
+"game": "Krillion",
+"value": 360,
+"score": "360",
+"date": "2026-11-13"
+},
+{
+"player": "AJ",
+"game": "Long Shot",
+"value": 385,
+"score": "385",
+"date": "2026-11-10"
+},
+{
+"player": "AJ",
+"game": "MapTap",
+"value": 973,
+"score": "973",
+"date": "2026-11-14"
+},
+{
+"player": "AJ",
+"game": "Middle Word",
+"value": 3,
+"score": "3",
+"date": "2026-11-26"
+},
+{
+"player": "AJ",
+"game": "Mini Easy",
+"value": 26,
+"score": "26s",
+"date": "2026-11-10"
+},
+{
+"player": "AJ",
+"game": "Mini Hard",
+"value": 36,
+"score": "36s",
+"date": "2026-11-23"
+},
+{
+"player": "AJ",
+"game": "Mini Sudoku",
+"value": 46,
+"score": "46s",
+"date": "2026-11-23"
+},
+{
+"player": "AJ",
+"game": "Minute Cryptic",
+"value": 0.5,
+"score": "0 hints",
+"date": "2026-10-26"
+},
+{
+"player": "AJ",
+"game": "Noillirk",
+"value": 14000,
+"score": "14000",
+"date": "2026-12-03"
+},
+{
+"player": "AJ",
+"game": "Patches",
+"value": 9,
+"score": "9s",
+"date": "2026-12-03"
+},
+{
+"player": "AJ",
+"game": "Perceptle",
+"value": 95,
+"score": "95",
+"date": "2026-11-26"
+},
+{
+"player": "AJ",
+"game": "Pinpoint",
+"value": 3,
+"score": "3",
+"date": "2026-11-23"
+},
+{
+"player": "AJ",
+"game": "Poople",
+"value": 5,
+"score": "5",
+"date": "2026-10-27"
+},
+{
+"player": "AJ",
+"game": "Queens",
+"value": 20,
+"score": "20s",
+"date": "2026-11-23"
+},
+{
+"player": "AJ",
+"game": "Sumbreak",
+"value": 8,
+"score": "8s",
+"date": "2026-11-24"
+},
+{
+"player": "AJ",
+"game": "Tango",
+"value": 48,
+"score": "48",
+"date": "2026-11-23"
+},
+{
+"player": "AJ",
+"game": "TimeGuessr",
+"value": 43852,
+"score": "43852",
+"date": "2026-11-30"
+},
+{
+"player": "AJ",
+"game": "TriviaV",
+"value": 4,
+"score": "4",
+"date": "2026-11-27"
+},
+{
+"player": "AJ",
+"game": "Wend",
+"value": 18,
+"score": "18s",
+"date": "2026-11-23"
+},
+{
+"player": "AJ",
+"game": "Wordle",
+"value": 4,
+"score": "4/6",
+"date": "2026-11-20"
+},
+{
+"player": "AJ",
+"game": "Zip",
+"value": 12,
+"score": "12",
+"date": "2026-11-28"
+},
+{
+"player": "CBear",
+"game": "Chainle",
+"value": 4414,
+"score": "4414",
+"date": "2026-12-02"
+},
+{
+"player": "CBear",
+"game": "Contexto",
+"value": 12,
+"score": "12",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "Costcodle",
+"value": 1,
+"score": "1/6",
+"date": "2026-11-26"
+},
+{
+"player": "CBear",
+"game": "Costcodle Checkout",
+"value": 7.4,
+"score": "$7.40 off",
+"date": "2026-12-01"
+},
+{
+"player": "CBear",
+"game": "Crossclimb",
+"value": 18,
+"score": "18",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "Crowdle",
+"value": 4,
+"score": "4",
+"date": "2026-10-23"
+},
+{
+"player": "CBear",
+"game": "Farflung",
+"value": 295,
+"score": "295",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "Fermi",
+"value": 1.57,
+"score": "1.57x",
+"date": "2026-11-27"
+},
+{
+"player": "CBear",
+"game": "Framed",
+"value": 3,
+"score": "3",
+"date": "2026-11-19"
+},
+{
+"player": "CBear",
+"game": "Headcount",
+"value": 89,
+"score": "89",
+"date": "2026-11-20"
+},
+{
+"player": "CBear",
+"game": "Krillion",
+"value": 385,
+"score": "385",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "MapTap",
+"value": 886,
+"score": "886",
+"date": "2026-12-01"
+},
+{
+"player": "CBear",
+"game": "Middle Word",
+"value": 2,
+"score": "2",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "Mini Easy",
+"value": 21,
+"score": "21s",
+"date": "2026-11-19"
+},
+{
+"player": "CBear",
+"game": "Mini Hard",
+"value": 29,
+"score": "29s",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "Mini Sudoku",
+"value": 37,
+"score": "37s",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "Minute Cryptic",
+"value": 0,
+"score": "0 hints",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "Noillirk",
+"value": 9676,
+"score": "9676",
+"date": "2026-11-21"
+},
+{
+"player": "CBear",
+"game": "Patches",
+"value": 8,
+"score": "8s",
+"date": "2026-11-24"
+},
+{
+"player": "CBear",
+"game": "Perceptle",
+"value": 96,
+"score": "96",
+"date": "2026-11-26"
+},
+{
+"player": "CBear",
+"game": "Pinpoint",
+"value": 1,
+"score": "1",
+"date": "2026-11-24"
+},
+{
+"player": "CBear",
+"game": "Pokedle",
+"value": 7,
+"score": "7",
+"date": "2026-11-21"
+},
+{
+"player": "CBear",
+"game": "Poople",
+"value": 5,
+"score": "5",
+"date": "2026-10-29"
+},
+{
+"player": "CBear",
+"game": "Queens",
+"value": 13,
+"score": "13s",
+"date": "2026-12-02"
+},
+{
+"player": "CBear",
+"game": "Smashdle",
+"value": 4,
+"score": "4",
+"date": "2026-11-21"
+},
+{
+"player": "CBear",
+"game": "Sumbreak",
+"value": 3,
+"score": "3s",
+"date": "2026-11-20"
+},
+{
+"player": "CBear",
+"game": "Tango",
+"value": 22,
+"score": "22",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "The Dozen",
+"value": 40,
+"score": "40",
+"date": "2026-11-27"
+},
+{
+"player": "CBear",
+"game": "TimeGuessr",
+"value": 28911,
+"score": "28911",
+"date": "2026-11-23"
+},
+{
+"player": "CBear",
+"game": "TriviaV",
+"value": 4,
+"score": "4",
+"date": "2026-11-27"
+},
+{
+"player": "CBear",
+"game": "Wend",
+"value": 14,
+"score": "14s",
+"date": "2026-12-02"
+},
+{
+"player": "CBear",
+"game": "Wordle",
+"value": 3,
+"score": "3/6",
+"date": "2026-11-20"
+},
+{
+"player": "CBear",
+"game": "Zip",
+"value": 5,
+"score": "5s",
+"date": "2026-11-23"
+},
+{
+"player": "CaliSwag",
+"game": "Chainle",
+"value": 4063,
+"score": "4063",
+"date": "2026-12-03"
+},
+{
+"player": "CaliSwag",
+"game": "Colors",
+"value": 42.91,
+"score": "42.91",
+"date": "2026-10-23"
+},
+{
+"player": "CaliSwag",
+"game": "Connections",
+"value": 1,
+"score": "1",
+"date": "2026-11-13"
+},
+{
+"player": "CaliSwag",
+"game": "Contexto",
+"value": 6,
+"score": "6",
+"date": "2026-11-30"
+},
+{
+"player": "CaliSwag",
+"game": "Costcodle",
+"value": 2,
+"score": "2/6",
+"date": "2026-10-26"
+},
+{
+"player": "CaliSwag",
+"game": "Crossclimb",
+"value": 25,
+"score": "25",
+"date": "2026-11-23"
+},
+{
+"player": "CaliSwag",
+"game": "Crowdle",
+"value": 4,
+"score": "4",
+"date": "2026-11-07"
+},
+{
+"player": "CaliSwag",
+"game": "Farflung",
+"value": 410,
+"score": "410",
+"date": "2026-11-23"
+},
+{
+"player": "CaliSwag",
+"game": "Fermi",
+"value": 1.33,
+"score": "1.33x",
+"date": "2026-10-24"
+},
+{
+"player": "CaliSwag",
+"game": "Framed",
+"value": 2,
+"score": "2",
+"date": "2026-10-26"
+},
+{
+"player": "CaliSwag",
+"game": "Headcount",
+"value": 90,
+"score": "90",
+"date": "2026-11-07"
+},
+{
+"player": "CaliSwag",
+"game": "Krillion",
+"value": 440,
+"score": "440",
+"date": "2026-12-03"
+},
+{
+"player": "CaliSwag",
+"game": "Long Shot",
+"value": 440,
+"score": "440",
+"date": "2026-11-09"
+},
+{
+"player": "CaliSwag",
+"game": "MapTap",
+"value": 937,
+"score": "937",
+"date": "2026-10-27"
+},
+{
+"player": "CaliSwag",
+"game": "Middle Word",
+"value": 4,
+"score": "4",
+"date": "2026-12-03"
+},
+{
+"player": "CaliSwag",
+"game": "Minute Cryptic",
+"value": 0,
+"score": "0 hints",
+"date": "2026-12-03"
+},
+{
+"player": "CaliSwag",
+"game": "Noillirk",
+"value": 9394,
+"score": "9394",
+"date": "2026-11-16"
+},
+{
+"player": "CaliSwag",
+"game": "Originle",
+"value": 5250,
+"score": "5250",
+"date": "2026-10-27"
+},
+{
+"player": "CaliSwag",
+"game": "Patches",
+"value": 18,
+"score": "18s",
+"date": "2026-11-23"
+},
+{
+"player": "CaliSwag",
+"game": "Perceptle",
+"value": 74,
+"score": "74",
+"date": "2026-12-03"
+},
+{
+"player": "CaliSwag",
+"game": "Pinpoint",
+"value": 1,
+"score": "1",
+"date": "2026-12-01"
+},
+{
+"player": "CaliSwag",
+"game": "Pokedle",
+"value": 3,
+"score": "3",
+"date": "2026-11-12"
+},
+{
+"player": "CaliSwag",
+"game": "Queens",
+"value": 9,
+"score": "9s",
+"date": "2026-11-10"
+},
+{
+"player": "CaliSwag",
+"game": "Sumbreak",
+"value": 14,
+"score": "14s",
+"date": "2026-12-02"
+},
+{
+"player": "CaliSwag",
+"game": "Tango",
+"value": 33,
+"score": "33",
+"date": "2026-11-23"
+},
+{
+"player": "CaliSwag",
+"game": "TimeGuessr",
+"value": 38033,
+"score": "38033",
+"date": "2026-11-30"
+},
+{
+"player": "CaliSwag",
+"game": "TriviaV",
+"value": 4,
+"score": "4",
+"date": "2026-11-27"
+},
+{
+"player": "CaliSwag",
+"game": "Wend",
+"value": 12,
+"score": "12s",
+"date": "2026-12-02"
+},
+{
+"player": "CaliSwag",
+"game": "Wordle",
+"value": 2,
+"score": "2/6",
+"date": "2026-11-20"
+},
+{
+"player": "CaliSwag",
+"game": "Zip",
+"value": 11,
+"score": "11s",
+"date": "2026-11-23"
+},
+{
+"player": "DinoHop",
+"game": "Chainle",
+"value": 3768,
+"score": "3768",
+"date": "2026-12-02"
+},
+{
+"player": "DinoHop",
+"game": "Colors",
+"value": 43.92,
+"score": "43.92",
+"date": "2026-10-23"
+},
+{
+"player": "DinoHop",
+"game": "Crowdle",
+"value": 5,
+"score": "5",
+"date": "2026-11-30"
+},
+{
+"player": "DinoHop",
+"game": "Fermi",
+"value": 1.54,
+"score": "1.54x",
+"date": "2026-10-26"
+},
+{
+"player": "DinoHop",
+"game": "Framed",
+"value": 1,
+"score": "1",
+"date": "2026-11-19"
+},
+{
+"player": "DinoHop",
+"game": "Middle Word",
+"value": 4,
+"score": "4",
+"date": "2026-12-02"
+},
+{
+"player": "DinoHop",
+"game": "Mini Easy",
+"value": 22,
+"score": "22s",
+"date": "2026-11-10"
+},
+{
+"player": "DinoHop",
+"game": "Mini Hard",
+"value": 68,
+"score": "68s",
+"date": "2026-10-30"
+},
+{
+"player": "DinoHop",
+"game": "Mini Sudoku",
+"value": 84,
+"score": "84s",
+"date": "2026-11-12"
+},
+{
+"player": "DinoHop",
+"game": "Minute Cryptic",
+"value": 1.5,
+"score": "1 hints",
+"date": "2026-10-26"
+},
+{
+"player": "DinoHop",
+"game": "Noillirk",
+"value": 8688,
+"score": "8688",
+"date": "2026-11-12"
+},
+{
+"player": "DinoHop",
+"game": "Poople",
+"value": 5,
+"score": "5",
+"date": "2026-10-27"
+},
+{
+"player": "DinoHop",
+"game": "Queens",
+"value": 39,
+"score": "39s",
+"date": "2026-11-12"
+},
+{
+"player": "DinoHop",
+"game": "Wend",
+"value": 16,
+"score": "16s",
+"date": "2026-11-11"
+},
+{
+"player": "DinoHop",
+"game": "Zip",
+"value": 16,
+"score": "16s",
+"date": "2026-11-11"
+},
+{
+"player": "Kelley",
+"game": "Chainle",
+"value": 4213,
+"score": "4213",
+"date": "2026-11-12"
+},
+{
+"player": "Kelley",
+"game": "Connections",
+"value": 1,
+"score": "1",
+"date": "2026-11-13"
+},
+{
+"player": "Kelley",
+"game": "Contexto",
+"value": 6,
+"score": "6",
+"date": "2026-11-12"
+},
+{
+"player": "Kelley",
+"game": "Costcodle",
+"value": 1,
+"score": "1/6",
+"date": "2026-11-22"
+},
+{
+"player": "Kelley",
+"game": "Costcodle Checkout",
+"value": 4.49,
+"score": "$4.49 off",
+"date": "2026-11-30"
+},
+{
+"player": "Kelley",
+"game": "Crowdle",
+"value": 4,
+"score": "4",
+"date": "2026-11-13"
+},
+{
+"player": "Kelley",
+"game": "Farflung",
+"value": 290,
+"score": "290",
+"date": "2026-10-30"
+},
+{
+"player": "Kelley",
+"game": "Fermi",
+"value": 1.1,
+"score": "1.1x",
+"date": "2026-11-09"
+},
+{
+"player": "Kelley",
+"game": "Framed",
+"value": 1,
+"score": "1",
+"date": "2026-11-19"
+},
+{
+"player": "Kelley",
+"game": "Guess the Song",
+"value": 23518,
+"score": "23518",
+"date": "2026-11-13"
+},
+{
+"player": "Kelley",
+"game": "Headcount",
+"value": 96,
+"score": "96",
+"date": "2026-11-29"
+},
+{
+"player": "Kelley",
+"game": "Krillion",
+"value": 495,
+"score": "495",
+"date": "2026-11-12"
+},
+{
+"player": "Kelley",
+"game": "MapTap",
+"value": 953,
+"score": "953",
+"date": "2026-11-19"
+},
+{
+"player": "Kelley",
+"game": "Middle Word",
+"value": 3,
+"score": "3",
+"date": "2026-12-01"
+},
+{
+"player": "Kelley",
+"game": "Mini Easy",
+"value": 15,
+"score": "15s",
+"date": "2026-11-10"
+},
+{
+"player": "Kelley",
+"game": "Mini Hard",
+"value": 27,
+"score": "27s",
+"date": "2026-11-23"
+},
+{
+"player": "Kelley",
+"game": "Mini Sudoku",
+"value": 78,
+"score": "78s",
+"date": "2026-11-12"
+},
+{
+"player": "Kelley",
+"game": "Noillirk",
+"value": 9394,
+"score": "9394",
+"date": "2026-11-09"
+},
+{
+"player": "Kelley",
+"game": "Perceptle",
+"value": 79,
+"score": "79",
+"date": "2026-11-29"
+},
+{
+"player": "Kelley",
+"game": "Pinpoint",
+"value": 1,
+"score": "1",
+"date": "2026-12-01"
+},
+{
+"player": "Kelley",
+"game": "Pokedle",
+"value": 3,
+"score": "3",
+"date": "2026-11-15"
+},
+{
+"player": "Kelley",
+"game": "Poople",
+"value": 6,
+"score": "6",
+"date": "2026-10-24"
+},
+{
+"player": "Kelley",
+"game": "Queens",
+"value": 118,
+"score": "118s",
+"date": "2026-12-01"
+},
+{
+"player": "Kelley",
+"game": "Skillion",
+"value": 1071,
+"score": "1071",
+"date": "2026-12-01"
+},
+{
+"player": "Kelley",
+"game": "Smashdle",
+"value": 6,
+"score": "6",
+"date": "2026-11-15"
+},
+{
+"player": "Kelley",
+"game": "The Dozen",
+"value": 6,
+"score": "6",
+"date": "2026-11-20"
+},
+{
+"player": "Kelley",
+"game": "TimeGuessr",
+"value": 41877,
+"score": "41877",
+"date": "2026-12-03"
+},
+{
+"player": "Kelley",
+"game": "TriviaV",
+"value": 5,
+"score": "5",
+"date": "2026-11-20"
+},
+{
+"player": "Kelley",
+"game": "Unkrillion",
+"value": 370,
+"score": "370",
+"date": "2026-11-30"
+},
+{
+"player": "Kelley",
+"game": "Wend",
+"value": 18,
+"score": "18s",
+"date": "2026-12-02"
+},
+{
+"player": "Kelley",
+"game": "Wordle",
+"value": 4,
+"score": "4/6",
+"date": "2026-11-10"
+},
+{
+"player": "MD Horner",
+"game": "Colors",
+"value": 45.67,
+"score": "45.67",
+"date": "2026-10-23"
+},
+{
+"player": "MD Horner",
+"game": "Costcodle",
+"value": 6,
+"score": "6/6",
+"date": "2026-10-29"
+},
+{
+"player": "MD Horner",
+"game": "Crowdle",
+"value": 16,
+"score": "16",
+"date": "2026-10-29"
+},
+{
+"player": "MD Horner",
+"game": "Farflung",
+"value": 235,
+"score": "235",
+"date": "2026-10-29"
+},
+{
+"player": "MD Horner",
+"game": "Krillion",
+"value": 285,
+"score": "285",
+"date": "2026-10-29"
+},
+{
+"player": "MD Horner",
+"game": "Long Shot",
+"value": 370,
+"score": "370",
+"date": "2026-11-09"
+},
+{
+"player": "MD Horner",
+"game": "MapTap",
+"value": 912,
+"score": "912",
+"date": "2026-10-27"
+},
+{
+"player": "MD Horner",
+"game": "Noillirk",
+"value": 7063,
+"score": "7063",
+"date": "2026-11-10"
+},
+{
+"player": "MD Horner",
+"game": "Pokedle",
+"value": 1,
+"score": "1",
+"date": "2026-11-15"
+},
+{
+"player": "Mig",
+"game": "Chainle",
+"value": 3767,
+"score": "3767",
+"date": "2026-12-01"
+},
+{
+"player": "Mig",
+"game": "Colors",
+"value": 44.62,
+"score": "44.62",
+"date": "2026-10-23"
+},
+{
+"player": "Mig",
+"game": "Costcodle",
+"value": 2,
+"score": "2/6",
+"date": "2026-10-26"
+},
+{
+"player": "Mig",
+"game": "Crowdle",
+"value": 4,
+"score": "4",
+"date": "2026-10-23"
+},
+{
+"player": "Mig",
+"game": "Farflung",
+"value": 335,
+"score": "335",
+"date": "2026-11-18"
+},
+{
+"player": "Mig",
+"game": "Fermi",
+"value": 1.6,
+"score": "1.6x",
+"date": "2026-11-17"
+},
+{
+"player": "Mig",
+"game": "Framed",
+"value": 4,
+"score": "4",
+"date": "2026-10-26"
+},
+{
+"player": "Mig",
+"game": "Headcount",
+"value": 87,
+"score": "87",
+"date": "2026-11-20"
+},
+{
+"player": "Mig",
+"game": "Krillion",
+"value": 380,
+"score": "380",
+"date": "2026-11-13"
+},
+{
+"player": "Mig",
+"game": "Long Shot",
+"value": 295,
+"score": "295",
+"date": "2026-11-11"
+},
+{
+"player": "Mig",
+"game": "MapTap",
+"value": 432,
+"score": "432",
+"date": "2026-10-26"
+},
+{
+"player": "Mig",
+"game": "Narutodle",
+"value": 2,
+"score": "2",
+"date": "2026-11-14"
+},
+{
+"player": "Mig",
+"game": "Noillirk",
+"value": 8829,
+"score": "8829",
+"date": "2026-11-11"
+},
+{
+"player": "Mig",
+"game": "Perceptle",
+"value": 90,
+"score": "90",
+"date": "2026-12-03"
+},
+{
+"player": "Mig",
+"game": "Poople",
+"value": 6,
+"score": "6",
+"date": "2026-10-24"
+},
+{
+"player": "Mig",
+"game": "Smashdle",
+"value": 3,
+"score": "3",
+"date": "2026-11-20"
+},
+{
+"player": "Mong",
+"game": "Chainle",
+"value": 4520,
+"score": "4520",
+"date": "2026-12-01"
+},
+{
+"player": "Mong",
+"game": "Colors",
+"value": 32.35,
+"score": "32.35",
+"date": "2026-10-27"
+},
+{
+"player": "Mong",
+"game": "Costcodle",
+"value": 1,
+"score": "1/6",
+"date": "2026-11-22"
+},
+{
+"player": "Mong",
+"game": "Costcodle Checkout",
+"value": 11.47,
+"score": "$11.47 off",
+"date": "2026-11-18"
+},
+{
+"player": "Mong",
+"game": "Crowdle",
+"value": 4,
+"score": "4",
+"date": "2026-11-29"
+},
+{
+"player": "Mong",
+"game": "Farflung",
+"value": 350,
+"score": "350",
+"date": "2026-11-24"
+},
+{
+"player": "Mong",
+"game": "Fermi",
+"value": 1.24,
+"score": "1.24x",
+"date": "2026-10-23"
+},
+{
+"player": "Mong",
+"game": "Find Otto",
+"value": 27,
+"score": "27",
+"date": "2026-11-13"
+},
+{
+"player": "Mong",
+"game": "Framed",
+"value": 3,
+"score": "3",
+"date": "2026-11-26"
+},
+{
+"player": "Mong",
+"game": "Globle",
+"value": 8,
+"score": "8",
+"date": "2026-10-24"
+},
+{
+"player": "Mong",
+"game": "Guess the Song",
+"value": 18999,
+"score": "18999",
+"date": "2026-11-13"
+},
+{
+"player": "Mong",
+"game": "Headcount",
+"value": 91,
+"score": "91",
+"date": "2026-11-08"
+},
+{
+"player": "Mong",
+"game": "Krillion",
+"value": 445,
+"score": "445",
+"date": "2026-11-09"
+},
+{
+"player": "Mong",
+"game": "Long Shot",
+"value": 405,
+"score": "405",
+"date": "2026-11-10"
+},
+{
+"player": "Mong",
+"game": "MapTap",
+"value": 962,
+"score": "962",
+"date": "2026-11-11"
+},
+{
+"player": "Mong",
+"game": "Mini Easy",
+"value": 38,
+"score": "38s",
+"date": "2026-10-30"
+},
+{
+"player": "Mong",
+"game": "Mini Hard",
+"value": 60,
+"score": "60s",
+"date": "2026-11-12"
+},
+{
+"player": "Mong",
+"game": "Minute Cryptic",
+"value": 3,
+"score": "3 hints",
+"date": "2026-11-16"
+},
+{
+"player": "Mong",
+"game": "Noillirk",
+"value": 11000,
+"score": "11000",
+"date": "2026-11-10"
+},
+{
+"player": "Mong",
+"game": "Originle",
+"value": 4530,
+"score": "4530",
+"date": "2026-10-29"
+},
+{
+"player": "Mong",
+"game": "Perceptle",
+"value": 93,
+"score": "93",
+"date": "2026-12-03"
+},
+{
+"player": "Mong",
+"game": "Pinpoint",
+"value": 2,
+"score": "2",
+"date": "2026-11-10"
+},
+{
+"player": "Mong",
+"game": "Poople",
+"value": 5,
+"score": "5",
+"date": "2026-10-27"
+},
+{
+"player": "Mong",
+"game": "Queens",
+"value": 6,
+"score": "6s",
+"date": "2026-11-10"
+},
+{
+"player": "Mong",
+"game": "Sumbreak",
+"value": 4,
+"score": "4s",
+"date": "2026-12-03"
+},
+{
+"player": "Mong",
+"game": "The Dozen",
+"value": 20,
+"score": "20",
+"date": "2026-11-27"
+},
+{
+"player": "Mong",
+"game": "TimeGuessr",
+"value": 41715,
+"score": "41715",
+"date": "2026-12-03"
+},
+{
+"player": "Mong",
+"game": "Wordle",
+"value": 4,
+"score": "4/6",
+"date": "2026-11-10"
+},
+{
+"player": "Mong",
+"game": "Zip",
+"value": 11,
+"score": "11s",
+"date": "2026-11-10"
+},
+{
+"player": "Naks",
+"game": "Chainle",
+"value": 3542,
+"score": "3542",
+"date": "2026-11-15"
+},
+{
+"player": "Naks",
+"game": "Contexto",
+"value": 22,
+"score": "22",
+"date": "2026-11-14"
+},
+{
+"player": "Naks",
+"game": "Crowdle",
+"value": 4,
+"score": "4",
+"date": "2026-11-14"
+},
+{
+"player": "Naks",
+"game": "Farflung",
+"value": 380,
+"score": "380",
+"date": "2026-11-23"
+},
+{
+"player": "Naks",
+"game": "Fermi",
+"value": 2.87,
+"score": "2.87x",
+"date": "2026-11-22"
+},
+{
+"player": "Naks",
+"game": "Find Otto",
+"value": 2,
+"score": "2",
+"date": "2026-11-13"
+},
+{
+"player": "Naks",
+"game": "Headcount",
+"value": 88,
+"score": "88",
+"date": "2026-11-15"
+},
+{
+"player": "Naks",
+"game": "Krillion",
+"value": 440,
+"score": "440",
+"date": "2026-12-01"
+},
+{
+"player": "Naks",
+"game": "MapTap",
+"value": 967,
+"score": "967",
+"date": "2026-11-27"
+},
+{
+"player": "Naks",
+"game": "Noillirk",
+"value": 8971,
+"score": "8971",
+"date": "2026-12-03"
+},
+{
+"player": "Naks",
+"game": "Pokedle",
+"value": 4,
+"score": "4",
+"date": "2026-11-15"
+},
+{
+"player": "Naks",
+"game": "Smashdle",
+"value": 4,
+"score": "4",
+"date": "2026-11-15"
+},
+{
+"player": "Naks",
+"game": "TimeGuessr",
+"value": 40054,
+"score": "40054",
+"date": "2026-12-03"
+},
+{
+"player": "Naks",
+"game": "Travle",
+"value": 4,
+"score": "4",
+"date": "2026-11-26"
+},
+{
+"player": "Parth",
+"game": "Chainle",
+"value": 4650,
+"score": "4650",
+"date": "2026-12-02"
+},
+{
+"player": "Parth",
+"game": "Colors",
+"value": 44.73,
+"score": "44.73",
+"date": "2026-10-23"
+},
+{
+"player": "Parth",
+"game": "Contexto",
+"value": 9,
+"score": "9",
+"date": "2026-11-30"
+},
+{
+"player": "Parth",
+"game": "Costcodle",
+"value": 2,
+"score": "2/6",
+"date": "2026-10-26"
+},
+{
+"player": "Parth",
+"game": "Costcodle Checkout",
+"value": 5.51,
+"score": "$5.51 off",
+"date": "2026-11-30"
+},
+{
+"player": "Parth",
+"game": "Crowdle",
+"value": 4,
+"score": "4",
+"date": "2026-11-13"
+},
+{
+"player": "Parth",
+"game": "Farflung",
+"value": 350,
+"score": "350",
+"date": "2026-11-23"
+},
+{
+"player": "Parth",
+"game": "Fermi",
+"value": 1.17,
+"score": "1.17x",
+"date": "2026-10-27"
+},
+{
+"player": "Parth",
+"game": "Framed",
+"value": 5,
+"score": "5",
+"date": "2026-10-26"
+},
+{
+"player": "Parth",
+"game": "Globle",
+"value": 3,
+"score": "3",
+"date": "2026-10-24"
+},
+{
+"player": "Parth",
+"game": "Headcount",
+"value": 95,
+"score": "95",
+"date": "2026-11-22"
+},
+{
+"player": "Parth",
+"game": "Krillion",
+"value": 510,
+"score": "510",
+"date": "2026-11-20"
+},
+{
+"player": "Parth",
+"game": "Long Shot",
+"value": 489,
+"score": "489",
+"date": "2026-11-10"
+},
+{
+"player": "Parth",
+"game": "MapTap",
+"value": 965,
+"score": "965",
+"date": "2026-11-19"
+},
+{
+"player": "Parth",
+"game": "Middle Word",
+"value": 4,
+"score": "4",
+"date": "2026-11-25"
+},
+{
+"player": "Parth",
+"game": "Mini Easy",
+"value": 14,
+"score": "14s",
+"date": "2026-11-10"
+},
+{
+"player": "Parth",
+"game": "Mini Hard",
+"value": 20,
+"score": "20s",
+"date": "2026-10-28"
+},
+{
+"player": "Parth",
+"game": "Minute Cryptic",
+"value": 0,
+"score": "0 hints",
+"date": "2026-11-11"
+},
+{
+"player": "Parth",
+"game": "Noillirk",
+"value": 10000,
+"score": "10000",
+"date": "2026-11-17"
+},
+{
+"player": "Parth",
+"game": "Originle",
+"value": 8500,
+"score": "8500",
+"date": "2026-10-29"
+},
+{
+"player": "Parth",
+"game": "Patches",
+"value": 12,
+"score": "12s",
+"date": "2026-12-01"
+},
+{
+"player": "Parth",
+"game": "Perceptle",
+"value": 91,
+"score": "91",
+"date": "2026-12-03"
+},
+{
+"player": "Parth",
+"game": "Pinpoint",
+"value": 1,
+"score": "1",
+"date": "2026-11-10"
+},
+{
+"player": "Parth",
+"game": "Pokedle",
+"value": 1,
+"score": "1",
+"date": "2026-11-15"
+},
+{
+"player": "Parth",
+"game": "Poople",
+"value": 6,
+"score": "6",
+"date": "2026-10-24"
+},
+{
+"player": "Parth",
+"game": "Queens",
+"value": 7,
+"score": "7",
+"date": "2026-11-30"
+},
+{
+"player": "Parth",
+"game": "Skillion",
+"value": 764,
+"score": "764",
+"date": "2026-12-01"
+},
+{
+"player": "Parth",
+"game": "Smashdle",
+"value": 2,
+"score": "2",
+"date": "2026-11-22"
+},
+{
+"player": "Parth",
+"game": "Sumbreak",
+"value": 3,
+"score": "3s",
+"date": "2026-11-23"
+},
+{
+"player": "Parth",
+"game": "The Dozen",
+"value": 10,
+"score": "10",
+"date": "2026-11-20"
+},
+{
+"player": "Parth",
+"game": "TimeGuessr",
+"value": 39412,
+"score": "39412",
+"date": "2026-11-23"
+},
+{
+"player": "Parth",
+"game": "Travle",
+"value": 2,
+"score": "2",
+"date": "2026-10-28"
+},
+{
+"player": "Parth",
+"game": "TriviaV",
+"value": 5,
+"score": "5",
+"date": "2026-11-20"
+},
+{
+"player": "Parth",
+"game": "Wend",
+"value": 14,
+"score": "14s",
+"date": "2026-12-01"
+},
+{
+"player": "Parth",
+"game": "Wordle",
+"value": 3,
+"score": "3/6",
+"date": "2026-11-23"
+},
+{
+"player": "Parth",
+"game": "Zip",
+"value": 6,
+"score": "6s",
+"date": "2026-12-02"
+},
+{
+"player": "Paul",
+"game": "Colors",
+"value": 45.06,
+"score": "45.06",
+"date": "2026-10-23"
+},
+{
+"player": "Paul",
+"game": "Costcodle",
+"value": 4,
+"score": "4/6",
+"date": "2026-10-23"
+},
+{
+"player": "Paul",
+"game": "Crowdle",
+"value": 12,
+"score": "12",
+"date": "2026-10-23"
+},
+{
+"player": "Paul",
+"game": "Fermi",
+"value": 2.82,
+"score": "2.82x",
+"date": "2026-10-23"
+},
+{
+"player": "Paul",
+"game": "Framed",
+"value": 2,
+"score": "2",
+"date": "2026-10-28"
+},
+{
+"player": "Paul",
+"game": "Krillion",
+"value": 360,
+"score": "360",
+"date": "2026-10-23"
+},
+{
+"player": "Paul",
+"game": "MapTap",
+"value": 791,
+"score": "791",
+"date": "2026-10-23"
+},
+{
+"player": "Ricky Bo",
+"game": "Costcodle Checkout",
+"value": 26.71,
+"score": "$26.71 off",
+"date": "2026-11-17"
+},
+{
+"player": "Ricky Bo",
+"game": "Guess the Song",
+"value": 26587,
+"score": "26587",
+"date": "2026-11-14"
+},
+{
+"player": "Ricky Bo",
+"game": "Long Shot",
+"value": 490,
+"score": "490",
+"date": "2026-11-10"
+},
+{
+"player": "Ricky Bo",
+"game": "MapTap",
+"value": 939,
+"score": "939",
+"date": "2026-12-01"
+},
+{
+"player": "Ricky Bo",
+"game": "Noillirk",
+"value": 7813,
+"score": "7813",
+"date": "2026-11-11"
+},
+{
+"player": "Sean",
+"game": "Farflung",
+"value": 265,
+"score": "265",
+"date": "2026-11-10"
+},
+{
+"player": "Sean",
+"game": "Framed",
+"value": 1,
+"score": "1",
+"date": "2026-11-12"
+},
+{
+"player": "Sean",
+"game": "Headcount",
+"value": 89,
+"score": "89",
+"date": "2026-12-02"
+},
+{
+"player": "Sean",
+"game": "Krillion",
+"value": 310,
+"score": "310",
+"date": "2026-11-16"
+},
+{
+"player": "Sean",
+"game": "Mini Easy",
+"value": 26,
+"score": "26s",
+"date": "2026-11-10"
+},
+{
+"player": "Sean",
+"game": "Mini Hard",
+"value": 58,
+"score": "58s",
+"date": "2026-11-10"
+},
+{
+"player": "Sean",
+"game": "Noillirk",
+"value": 9394,
+"score": "9394",
+"date": "2026-11-16"
+},
+{
+"player": "Sean",
+"game": "Pokedle",
+"value": 5,
+"score": "5",
+"date": "2026-11-07"
+}
+]
+}
