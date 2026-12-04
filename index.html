@@ -113,6 +113,26 @@ window.dash = (() => {
   <p class="w-lede" id="takeaway" data-draw="lede">—</p>
 </header>
 
+<section class="w-sec" id="day">
+  <div class="w-head">
+    <div>
+      <h2 class="w-h2">Day by day</h2>
+      <p class="w-sub">Who won each game, and the day's points.</p>
+    </div>
+    <select class="dash-select" data-draw="daySel" aria-label="Day" data-source="daily"></select>
+  </div>
+  <div class="w-grid2">
+    <div class="w-panel w-scroll" id="day-points">
+      <h3 class="w-h2">Daily points</h3>
+      <div data-draw="dayBoard"></div>
+    </div>
+    <div class="w-panel w-scroll" id="day-results">
+      <h3 class="w-h2">Winners</h3>
+      <div data-draw="dayResults"></div>
+    </div>
+  </div>
+</section>
+
 <section class="w-sec" id="week">
   <div class="w-head">
     <div>
@@ -145,26 +165,6 @@ window.dash = (() => {
   </div>
   <div class="w-panel">
     <div class="w-chart" id="trend-chart" data-draw="trend" data-source="weekly"></div>
-  </div>
-</section>
-
-<section class="w-sec" id="day">
-  <div class="w-head">
-    <div>
-      <h2 class="w-h2">Day by day</h2>
-      <p class="w-sub">Who won each game, and the day's points.</p>
-    </div>
-    <select class="dash-select" data-draw="daySel" aria-label="Day" data-source="daily"></select>
-  </div>
-  <div class="w-grid2">
-    <div class="w-panel w-scroll" id="day-points">
-      <h3 class="w-h2">Daily points</h3>
-      <div data-draw="dayBoard"></div>
-    </div>
-    <div class="w-panel w-scroll" id="day-results">
-      <h3 class="w-h2">Winners</h3>
-      <div data-draw="dayResults"></div>
-    </div>
   </div>
 </section>
 
