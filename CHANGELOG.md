@@ -4,6 +4,9 @@ Live site: https://dparth7.github.io/DailyGames/
 
 Score data is refreshed separately after each nightly recap, and those updates aren't listed here. This file only tracks changes to the site's features and layout.
 
+## v1.7 — Dec 4, 2026
+- **Fun stuff:** a new section ranking players by bonus trophies (🍺 Most Root Beers, 🫗 Most Flat Mugs, 🎟️ Most Lucky Draws, 🗡️ Most Streak Kills), with counts and the points each earned. 👑 marks the leader, and hovering a row shows when they last won it. It's also in the section navigation.
+
 ## v1.6 — Dec 4, 2026
 - **Section navigation:** a sidebar on the left for jumping to any section (Day by day, Active streaks, Week standings, Week over week, By game, Player, How scoring works). It stays in place as you scroll and highlights the section you're in. On phones it becomes a swipeable row of buttons pinned to the top.
 

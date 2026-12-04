@@ -127,6 +127,14 @@ window.dash = (() => {
 .w-muted{color:var(--color-fg-muted)}
 .w-record{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
 .w-record-score{font-family:var(--font-anthropic-serif);font-size:26px;font-variant-numeric:tabular-nums}
+.w-fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cds-gap-md)}
+.w-fun .w-h2{margin-bottom:8px}
+.w-fun-row{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--color-border-line);font-size:14px}
+.w-fun-row:last-child{border-bottom:none}
+.w-fun-row .rk{color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.w-fun-row .ct{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.w-fun-row .ct small{font-weight:400;color:var(--color-fg-muted);margin-left:6px}
+.w-fun-row.top .nm{font-weight:600}
 .w-notes{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.6}
 .w-notes summary{cursor:pointer;color:var(--color-fg)}
 .w-notes ul{margin:var(--cds-gap-sm) 0 0;padding-left:18px}
@@ -140,6 +148,7 @@ window.dash = (() => {
   <a href="#trend">📈 Week over week</a>
   <a href="#game">🎮 By game</a>
   <a href="#player">👤 Player</a>
+  <a href="#fun">🍺 Fun stuff</a>
   <a href="#notes">ℹ️ How scoring works</a>
 </nav>
 <div class="w-page">
@@ -255,6 +264,21 @@ window.dash = (() => {
   <div class="w-panel w-scroll" id="player-games">
     <h3 class="w-h2">Wins by game</h3>
     <div data-draw="playerGames"></div>
+  </div>
+</section>
+
+<section class="w-sec" id="fun">
+  <div class="w-head">
+    <div>
+      <h2 class="w-h2">Fun stuff</h2>
+      <p class="w-sub">Bonus trophies collected since bonuses started on Nov 28.</p>
+    </div>
+  </div>
+  <div class="w-fun">
+    <div class="w-panel" id="fun-rootbeer"><h3 class="w-h2">🍺 Most Root Beers</h3><div data-draw="funRoot"></div></div>
+    <div class="w-panel" id="fun-flatmug"><h3 class="w-h2">🫗 Most Flat Mugs</h3><div data-draw="funFlat"></div></div>
+    <div class="w-panel" id="fun-lucky"><h3 class="w-h2">🎟️ Most Lucky Draws</h3><div data-draw="funLucky"></div></div>
+    <div class="w-panel" id="fun-kills"><h3 class="w-h2">🗡️ Most Streak Kills</h3><div data-draw="funKills"></div></div>
   </div>
 </section>
 
@@ -386,6 +410,24 @@ dash.calc('streaks', {
       if (n >= 3) out.push({player: who, game, days: n, since: rows[n - 1].date, last: rows[0].date});
     }
     return out.sort((a, b) => b.days - a.days || d3.ascending(a.player, b.player));
+  },
+});
+
+dash.calc('bonusCounts', {
+  title: 'Bonus trophies by player',
+  description: 'How many times each player won each bonus, and the points it earned them.',
+  inputs: ['scores'],
+  fn: (scores) => {
+    const m = new Map();
+    for (const r of scores) {
+      if (r.type !== 'bonus') continue;
+      const label = r.game.replace(/^Bonus:\s*/, '');
+      const k = label + '|' + r.player;
+      const o = m.get(k) || {bonus: label, player: r.player, count: 0, points: 0, last: ''};
+      o.count += 1; o.points += num(r.points); if (r.date > o.last) o.last = r.date;
+      m.set(k, o);
+    }
+    return [...m.values()];
   },
 });
 
@@ -583,6 +625,32 @@ dash.draw('streaks', (el) => {
     td.textContent = r[c.field];
   }));
 });
+
+// ---- Fun stuff
+const funBoard = (label, unit) => (el) => {
+  if (W.pending(el, ['bonusCounts', 'players'])) return;
+  const rows = dash.data('bonusCounts').data.filter((r) => r.bonus === label).sort((a, b) => b.count - a.count || d3.descending(a.last, b.last));
+  if (!rows.length) { el.replaceChildren(W.span('None yet.', {class: 'w-muted'})); return; }
+  const col = W.colorMap();
+  const top = rows[0].count;
+  let rank = 0, prev = null;
+  el.replaceChildren(...rows.map((r, i) => {
+    if (r.count !== prev) { rank = i + 1; prev = r.count; }
+    const row = document.createElement('div');
+    row.className = 'w-fun-row' + (r.count === top ? ' top' : '');
+    const d = W.span('', {class: 'w-dot'}); d.style.background = col(r.player);
+    const nm = W.span('', {class: 'nm'}); nm.append(d, document.createTextNode(r.player + (r.count === top ? ' 👑' : '')));
+    const ct = W.span(r.count + ' ' + (r.count === 1 ? unit : unit + 's'), {class: 'ct'});
+    const sm = document.createElement('small'); sm.textContent = '+' + W.fmt(r.points) + ' pts'; ct.appendChild(sm);
+    row.title = 'Last on ' + W.dayLabel(r.last);
+    row.append(W.span(String(rank), {class: 'rk'}), nm, ct);
+    return row;
+  }));
+};
+dash.draw('funRoot', funBoard('Root Beer of the Day', 'mug'));
+dash.draw('funFlat', funBoard('Flat Mug', 'mug'));
+dash.draw('funLucky', funBoard('Lucky Draw', 'win'));
+dash.draw('funKills', funBoard('Streak Killer', 'kill'));
 
 // ---- Week picker
 dash.draw('weekSel', (sel) => {
@@ -878,7 +946,7 @@ dash.draw('playerGames', (el) => {
   }));
 });
 </script>
-<div class="w-foot"><span class="w-updated" id="updated"></span><a href="https://github.com/dparth7/DailyGames/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Version history (v1.6)</a></div>
+<div class="w-foot"><span class="w-updated" id="updated"></span><a href="https://github.com/dparth7/DailyGames/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Version history (v1.7)</a></div>
 </div>
 <script>
 Promise.all([d3.csv('wotd_master_scores.csv?v=' + Date.now()), d3.json('records.json?v=' + Date.now()).catch(() => null)])
