@@ -136,6 +136,16 @@ window.dash = (() => {
   </div>
 </section>
 
+<section class="w-sec" id="streaks">
+  <div class="w-head">
+    <div>
+      <h2 class="w-h2">Active streaks</h2>
+      <p class="w-sub">Outright wins in a row in the same game, counting every day it was contested. 3+ days shown.</p>
+    </div>
+  </div>
+  <div class="w-panel w-scroll" data-draw="streaks"></div>
+</section>
+
 <section class="w-sec" id="week">
   <div class="w-head">
     <div>
@@ -325,6 +335,27 @@ dash.calc('results', {
   },
 });
 
+dash.calc('streaks', {
+  title: 'Active win streaks',
+  description: 'For each game still being played, the current run of consecutive outright wins by one player (3+ days).',
+  inputs: ['results'],
+  fn: (results) => {
+    const all = results.filter((r) => r.kind !== 'solo');
+    const latest = d3.max(all, (r) => r.date);
+    const cutoff = d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(d3.utcParse('%Y-%m-%d')(latest), -2));
+    const out = [];
+    for (const [game, rows] of d3.group(all, (r) => r.game)) {
+      rows.sort((a, b) => d3.descending(a.date, b.date));
+      if (rows[0].date < cutoff || rows[0].kind !== 'win') continue;
+      const who = rows[0].winner;
+      let n = 0;
+      for (const r of rows) { if (r.kind === 'win' && r.winner === who) n += 1; else break; }
+      if (n >= 3) out.push({player: who, game, days: n, since: rows[n - 1].date, last: rows[0].date});
+    }
+    return out.sort((a, b) => b.days - a.days || d3.ascending(a.player, b.player));
+  },
+});
+
 dash.calc('gameWins', {
   title: 'Wins by game and player',
   description: 'For each game and player: outright wins and how many times they played it contested.',
@@ -449,6 +480,27 @@ W.tip = (box) => {
 </script>
 
 <script>
+// ---- Active streaks
+dash.draw('streaks', (el) => {
+  if (W.pending(el, ['streaks', 'players'])) return;
+  const rows = dash.data('streaks').data;
+  if (!rows.length) { el.replaceChildren(W.span('No active streaks of 3+ days.', {class: 'w-muted'})); return; }
+  const col = W.colorMap();
+  const max = d3.max(rows, (r) => r.days) || 1;
+  const cols = [{label: 'Player', field: 'player'}, {label: 'Game', field: 'game'}, {label: 'Streak', field: 'days', num: true}, {label: 'Since', field: 'since'}];
+  el.replaceChildren(W.table('streaks', 'game', cols, rows, (r) => W.enc(r.game), (td, c, r) => {
+    if (c.field === 'player') { const d = W.span('', {class: 'w-dot'}); d.style.background = col(r.player); td.append(d, document.createTextNode(r.player)); return; }
+    if (c.field === 'days') {
+      td.textContent = r.days + ' days' + (r.days >= 5 ? ' 🔥' : '');
+      const pct = (r.days / max) * 100;
+      td.style.background = 'linear-gradient(to left, color-mix(in srgb, ' + col(r.player) + ' 22%, transparent) ' + pct + '%, transparent ' + pct + '%)';
+      return;
+    }
+    if (c.field === 'since') { td.textContent = W.dayLabel(r.since); td.className = 'w-muted'; return; }
+    td.textContent = r[c.field];
+  }));
+});
+
 // ---- Week picker
 dash.draw('weekSel', (sel) => {
   const ws = W.weeks();
