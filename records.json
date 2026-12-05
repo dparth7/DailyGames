@@ -257,9 +257,9 @@
 "value": 1,
 "direction": "lower",
 "score": "1",
-"player": "Parth \u00b7 CBear \u00b7 CaliSwag \u00b7 Kelley",
+"player": "Parth \u00b7 CBear \u00b7 CaliSwag \u00b7 Kelley \u00b7 AJ",
 "date": "2026-11-10",
-"holders": 4
+"holders": 5
 },
 {
 "game": "Pokedle",
@@ -326,11 +326,11 @@
 },
 {
 "game": "The Dozen",
-"value": 40,
-"direction": "higher",
-"score": "40",
-"player": "CBear",
-"date": "2026-11-27",
+"value": 15,
+"direction": "lower",
+"score": "15",
+"player": "Kelley",
+"date": "2026-12-04",
 "holders": 1
 },
 {
@@ -401,9 +401,9 @@
 {
 "player": "AJ",
 "game": "Chainle",
-"value": 4009,
-"score": "4009",
-"date": "2026-12-03"
+"value": 4039,
+"score": "4039",
+"date": "2026-12-04"
 },
 {
 "player": "AJ",
@@ -471,9 +471,9 @@
 {
 "player": "AJ",
 "game": "Krillion",
-"value": 360,
-"score": "360",
-"date": "2026-11-13"
+"value": 365,
+"score": "365",
+"date": "2026-12-04"
 },
 {
 "player": "AJ",
@@ -548,9 +548,9 @@
 {
 "player": "AJ",
 "game": "Pinpoint",
-"value": 3,
-"score": "3",
-"date": "2026-11-23"
+"value": 1,
+"score": "1",
+"date": "2026-12-04"
 },
 {
 "player": "AJ",
@@ -569,9 +569,9 @@
 {
 "player": "AJ",
 "game": "Sumbreak",
-"value": 8,
-"score": "8s",
-"date": "2026-11-24"
+"value": 7,
+"score": "7s",
+"date": "2026-12-04"
 },
 {
 "player": "AJ",
@@ -709,9 +709,9 @@
 {
 "player": "CBear",
 "game": "Mini Easy",
-"value": 21,
-"score": "21s",
-"date": "2026-11-19"
+"value": 20,
+"score": "20s",
+"date": "2026-12-03"
 },
 {
 "player": "CBear",
@@ -1135,6 +1135,13 @@
 },
 {
 "player": "DinoHop",
+"game": "Patches",
+"value": 57,
+"score": "57s",
+"date": "2026-12-04"
+},
+{
+"player": "DinoHop",
 "game": "Poople",
 "value": 5,
 "score": "5",
@@ -1143,9 +1150,16 @@
 {
 "player": "DinoHop",
 "game": "Queens",
-"value": 39,
-"score": "39s",
-"date": "2026-11-12"
+"value": 14,
+"score": "14s",
+"date": "2026-12-04"
+},
+{
+"player": "DinoHop",
+"game": "Sumbreak",
+"value": 7,
+"score": "7s",
+"date": "2026-12-04"
 },
 {
 "player": "DinoHop",
@@ -1552,6 +1566,13 @@
 "value": 3,
 "score": "3",
 "date": "2026-11-20"
+},
+{
+"player": "Mig",
+"game": "TriviaV",
+"value": 2,
+"score": "2",
+"date": "2026-12-04"
 },
 {
 "player": "Mong",
@@ -2067,9 +2088,9 @@
 {
 "player": "Parth",
 "game": "TimeGuessr",
-"value": 39412,
-"score": "39412",
-"date": "2026-11-23"
+"value": 41025,
+"score": "41025",
+"date": "2026-12-04"
 },
 {
 "player": "Parth",

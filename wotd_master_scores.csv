@@ -3015,12 +3015,14 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-03,W6,Middle Word,CaliSwag,4,4.0,1,contested,3
 2026-12-03,W6,Middle Word,AJ,5,2.5,2,contested,3
 2026-12-03,W6,Middle Word,Kelley,5,2.5,2,contested,3
-2026-12-03,W6,Mini Easy,Kelley,18s,4.0,1,contested,3
-2026-12-03,W6,Mini Easy,Parth,22s,3.0,2,contested,3
-2026-12-03,W6,Mini Easy,AJ,35s,2.0,3,contested,3
-2026-12-03,W6,Mini Hard,Parth,43s,4.0,1,contested,3
-2026-12-03,W6,Mini Hard,Kelley,50s,3.0,2,contested,3
-2026-12-03,W6,Mini Hard,AJ,53s,2.0,3,contested,3
+2026-12-03,W6,Mini Easy,Kelley,18s,4.0,1,contested,4
+2026-12-03,W6,Mini Easy,CBear,20s,3.0,2,contested,4
+2026-12-03,W6,Mini Easy,Parth,22s,2.0,3,contested,4
+2026-12-03,W6,Mini Easy,AJ,35s,1.0,4,contested,4
+2026-12-03,W6,Mini Hard,CBear,34s,4.0,1,contested,4
+2026-12-03,W6,Mini Hard,Parth,43s,3.0,2,contested,4
+2026-12-03,W6,Mini Hard,Kelley,50s,2.0,3,contested,4
+2026-12-03,W6,Mini Hard,AJ,53s,1.0,4,contested,4
 2026-12-03,W6,Mini Sudoku,CBear,44s,4.0,1,contested,3
 2026-12-03,W6,Mini Sudoku,AJ,63s,3.0,2,contested,3
 2026-12-03,W6,Mini Sudoku,Kelley,165s,2.0,3,contested,3
@@ -3069,3 +3071,118 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-03,W6,Zip,AJ,15s,2.0,2,contested,4
 2026-12-03,W6,Zip,Mong,15s,2.0,2,contested,4
 2026-12-03,W6,Zip,Parth,15s,2.0,2,contested,4
+2026-12-04,W6,Bonus: AN2SA Award,CaliSwag,"Ain't nothin to sneeze at: Contexto in 11, one guess off the win",6,,bonus,
+2026-12-04,W6,Bonus: Flat Mug,Mong,"Dared Claude for one more: Contexto give-up, Perceptle F (33), last in Chainle, Sumbreak streak gone",4,,bonus,
+2026-12-04,W6,Bonus: Lucky Draw,DinoHop,375.03 of 522.91 tickets (72%),5,,bonus,
+2026-12-04,W6,Bonus: Root Beer of the Day,DinoHop,,4,,bonus,
+2026-12-04,W6,Bonus: Streak Killer,AJ,Krillion: ended Parth's 9-day streak,5,,bonus,
+2026-12-04,W6,Bonus: Streak Killer,AJ,Mini Sudoku: ended CBear's 5-day streak,5,,bonus,
+2026-12-04,W6,Chainle,Parth,4282,4.0,1,contested,6
+2026-12-04,W6,Chainle,AJ,4039,3.0,2,contested,6
+2026-12-04,W6,Chainle,DinoHop,3609,2.0,3,contested,6
+2026-12-04,W6,Chainle,Kelley,3182,1.0,4,contested,6
+2026-12-04,W6,Chainle,CBear,2696,1.0,5,contested,6
+2026-12-04,W6,Chainle,Mong,2610,1.0,6,contested,6
+2026-12-04,W6,Contexto,Parth,10,4.0,1,contested,5
+2026-12-04,W6,Contexto,CaliSwag,11,3.0,2,contested,5
+2026-12-04,W6,Contexto,AJ,21,2.0,3,contested,5
+2026-12-04,W6,Contexto,Kelley,40,1.0,4,contested,5
+2026-12-04,W6,Contexto,Mong,gave up,1.0,5,contested,5
+2026-12-04,W6,Costcodle,Kelley,1/6,4.0,1,contested,3
+2026-12-04,W6,Costcodle,CBear,2/6,3.0,2,contested,3
+2026-12-04,W6,Costcodle,AJ,4/6,2.0,3,contested,3
+2026-12-04,W6,Costcodle Checkout,Kelley,$15.49 off,4.0,1,contested,5
+2026-12-04,W6,Costcodle Checkout,AJ,$20.49 off,3.0,2,contested,5
+2026-12-04,W6,Costcodle Checkout,Mong,$22.00 off,2.0,3,contested,5
+2026-12-04,W6,Costcodle Checkout,CBear,$26.50 off,1.0,4,contested,5
+2026-12-04,W6,Costcodle Checkout,Parth,$27.49 off,1.0,5,contested,5
+2026-12-04,W6,Crossclimb,CBear,,1,1,solo,1
+2026-12-04,W6,Crowdle,CBear,10023,4.0,1,contested,3
+2026-12-04,W6,Crowdle,AJ,99999,2.5,2,contested,3
+2026-12-04,W6,Crowdle,Parth,99999,2.5,2,contested,3
+2026-12-04,W6,Farflung,Parth,290,4.0,1,contested,4
+2026-12-04,W6,Farflung,Mong,240,3.0,2,contested,4
+2026-12-04,W6,Farflung,CBear,195,2.0,3,contested,4
+2026-12-04,W6,Farflung,AJ,125,1.0,4,contested,4
+2026-12-04,W6,Fermi,Parth,7.45x,4.0,1,contested,4
+2026-12-04,W6,Fermi,CBear,18.1x,3.0,2,contested,4
+2026-12-04,W6,Fermi,AJ,35.1x,2.0,3,contested,4
+2026-12-04,W6,Fermi,Kelley,37.3x,1.0,4,contested,4
+2026-12-04,W6,Framed,CBear,X/6 (fail),3.5,1,contested,2
+2026-12-04,W6,Framed,Mong,X/6 (fail),3.5,1,contested,2
+2026-12-04,W6,Krillion,AJ,365,4.0,1,contested,4
+2026-12-04,W6,Krillion,Parth,360,3.0,2,contested,4
+2026-12-04,W6,Krillion,Kelley,280,2.0,3,contested,4
+2026-12-04,W6,Krillion,CBear,215,1.0,4,contested,4
+2026-12-04,W6,MapTap,Mong,824,4.0,1,contested,6
+2026-12-04,W6,MapTap,Naks,689,3.0,2,contested,6
+2026-12-04,W6,MapTap,Kelley,660,2.0,3,contested,6
+2026-12-04,W6,MapTap,Parth,646,1.0,4,contested,6
+2026-12-04,W6,MapTap,CBear,642,1.0,5,contested,6
+2026-12-04,W6,MapTap,AJ,632,1.0,6,contested,6
+2026-12-04,W6,Middle Word,DinoHop,4,4.0,1,contested,4
+2026-12-04,W6,Middle Word,CBear,6,3.0,2,contested,4
+2026-12-04,W6,Middle Word,Kelley,7,2.0,3,contested,4
+2026-12-04,W6,Middle Word,AJ,8,1.0,4,contested,4
+2026-12-04,W6,Mini Easy,CBear,27s,4.0,1,contested,5
+2026-12-04,W6,Mini Easy,Parth,31s,3.0,2,contested,5
+2026-12-04,W6,Mini Easy,Kelley,34s,2.0,3,contested,5
+2026-12-04,W6,Mini Easy,AJ,40s,1.0,4,contested,5
+2026-12-04,W6,Mini Easy,DinoHop,73s,1.0,5,contested,5
+2026-12-04,W6,Mini Hard,Kelley,45s,4.0,1,contested,4
+2026-12-04,W6,Mini Hard,Parth,53s,3.0,2,contested,4
+2026-12-04,W6,Mini Hard,CBear,75s,2.0,3,contested,4
+2026-12-04,W6,Mini Hard,AJ,86s,1.0,4,contested,4
+2026-12-04,W6,Mini Sudoku,AJ,79s,4.0,1,contested,3
+2026-12-04,W6,Mini Sudoku,DinoHop,87s,3.0,2,contested,3
+2026-12-04,W6,Mini Sudoku,CBear,90s,2.0,3,contested,3
+2026-12-04,W6,Minute Cryptic,Parth,6 hints,4.0,1,contested,3
+2026-12-04,W6,Minute Cryptic,Mong,7 hints,3.0,2,contested,3
+2026-12-04,W6,Minute Cryptic,CBear,10 hints,2.0,3,contested,3
+2026-12-04,W6,Noillirk,Kelley,9041,4.0,1,contested,5
+2026-12-04,W6,Noillirk,AJ,8618,3.0,2,contested,5
+2026-12-04,W6,Noillirk,CBear,5713,2.0,3,contested,5
+2026-12-04,W6,Noillirk,Mong,4363,1.0,4,contested,5
+2026-12-04,W6,Noillirk,Parth,4363,1.0,4,contested,5
+2026-12-04,W6,Patches,DinoHop,57s,4.0,1,contested,3
+2026-12-04,W6,Patches,CBear,75s,3.0,2,contested,3
+2026-12-04,W6,Patches,AJ,78s,2.0,3,contested,3
+2026-12-04,W6,Perceptle,AJ,82,4.0,1,contested,5
+2026-12-04,W6,Perceptle,Parth,80,3.0,2,contested,5
+2026-12-04,W6,Perceptle,CBear,72,2.0,3,contested,5
+2026-12-04,W6,Perceptle,CaliSwag,46,1.0,4,contested,5
+2026-12-04,W6,Perceptle,Mong,33,1.0,5,contested,5
+2026-12-04,W6,Pinpoint,AJ,1,4.0,1,contested,4
+2026-12-04,W6,Pinpoint,Parth,2,3.0,2,contested,4
+2026-12-04,W6,Pinpoint,CBear,3,1.5,3,contested,4
+2026-12-04,W6,Pinpoint,Kelley,3,1.5,3,contested,4
+2026-12-04,W6,Queens,DinoHop,14s,4.0,1,contested,5
+2026-12-04,W6,Queens,CBear,15s,3.0,2,contested,5
+2026-12-04,W6,Queens,Mong,21s,2.0,3,contested,5
+2026-12-04,W6,Queens,Parth,30s,1.0,4,contested,5
+2026-12-04,W6,Queens,AJ,36s,1.0,5,contested,5
+2026-12-04,W6,Sumbreak,AJ,7s,3.0,1,contested,5
+2026-12-04,W6,Sumbreak,CBear,7s,3.0,1,contested,5
+2026-12-04,W6,Sumbreak,DinoHop,7s,3.0,1,contested,5
+2026-12-04,W6,Sumbreak,Parth,10s,1.0,4,contested,5
+2026-12-04,W6,Sumbreak,Mong,19s,1.0,5,contested,5
+2026-12-04,W6,Tango,CBear,,1,1,solo,1
+2026-12-04,W6,The Dozen (weekly),Kelley,,1,1,solo,1
+2026-12-04,W6,TimeGuessr,Parth,41025,4.0,1,contested,5
+2026-12-04,W6,TimeGuessr,Kelley,33721,3.0,2,contested,5
+2026-12-04,W6,TimeGuessr,AJ,31375,2.0,3,contested,5
+2026-12-04,W6,TimeGuessr,Mong,26906,1.0,4,contested,5
+2026-12-04,W6,TimeGuessr,CBear,19599,1.0,5,contested,5
+2026-12-04,W6,TriviaV (weekly),CaliSwag,4,7.0,1,contested,5
+2026-12-04,W6,TriviaV (weekly),Parth,4,7.0,1,contested,5
+2026-12-04,W6,TriviaV (weekly),Kelley,3,4.0,3,contested,5
+2026-12-04,W6,TriviaV (weekly),AJ,2,2.0,4,contested,5
+2026-12-04,W6,TriviaV (weekly),Mig,2,2.0,4,contested,5
+2026-12-04,W6,Wend,CBear,24s,4.0,1,contested,4
+2026-12-04,W6,Wend,AJ,30s,3.0,2,contested,4
+2026-12-04,W6,Wend,DinoHop,44s,2.0,3,contested,4
+2026-12-04,W6,Wend,Parth,49s,1.0,4,contested,4
+2026-12-04,W6,Zip,CBear,10s,4.0,1,contested,4
+2026-12-04,W6,Zip,AJ,20s,3.0,2,contested,4
+2026-12-04,W6,Zip,Parth,24s,2.0,3,contested,4
+2026-12-04,W6,Zip,DinoHop,28s,1.0,4,contested,4
