@@ -3073,7 +3073,7 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-03,W6,Zip,Parth,15s,2.0,2,contested,4
 2026-12-04,W6,Bonus: AN2SA Award,CaliSwag,"Ain't nothin to sneeze at: Contexto in 11, one guess off the win",6,,bonus,
 2026-12-04,W6,Bonus: Flat Mug,Mong,"Dared Claude for one more: Contexto give-up, Perceptle F (33), last in Chainle, Sumbreak streak gone",4,,bonus,
-2026-12-04,W6,Bonus: Lucky Draw,DinoHop,375.03 of 522.91 tickets (72%),5,,bonus,
+2026-12-04,W6,Bonus: Lucky Draw,DinoHop,375.03 of 530.77 tickets (71%),5,,bonus,
 2026-12-04,W6,Bonus: Root Beer of the Day,DinoHop,,4,,bonus,
 2026-12-04,W6,Bonus: Streak Killer,AJ,Krillion: ended Parth's 9-day streak,5,,bonus,
 2026-12-04,W6,Bonus: Streak Killer,AJ,Mini Sudoku: ended CBear's 5-day streak,5,,bonus,
@@ -3100,10 +3100,11 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-04,W6,Crowdle,CBear,10023,4.0,1,contested,3
 2026-12-04,W6,Crowdle,AJ,99999,2.5,2,contested,3
 2026-12-04,W6,Crowdle,Parth,99999,2.5,2,contested,3
-2026-12-04,W6,Farflung,Parth,290,4.0,1,contested,4
-2026-12-04,W6,Farflung,Mong,240,3.0,2,contested,4
-2026-12-04,W6,Farflung,CBear,195,2.0,3,contested,4
-2026-12-04,W6,Farflung,AJ,125,1.0,4,contested,4
+2026-12-04,W6,Farflung,Naks,335,4.0,1,contested,5
+2026-12-04,W6,Farflung,Parth,290,3.0,2,contested,5
+2026-12-04,W6,Farflung,Mong,240,2.0,3,contested,5
+2026-12-04,W6,Farflung,CBear,195,1.0,4,contested,5
+2026-12-04,W6,Farflung,AJ,125,1.0,5,contested,5
 2026-12-04,W6,Fermi,Parth,7.45x,4.0,1,contested,4
 2026-12-04,W6,Fermi,CBear,18.1x,3.0,2,contested,4
 2026-12-04,W6,Fermi,AJ,35.1x,2.0,3,contested,4
