@@ -2,11 +2,11 @@
 "games": [
 {
 "game": "Chainle",
-"value": 4650,
+"value": 4773,
 "direction": "higher",
-"score": "4650",
-"player": "Parth",
-"date": "2026-12-02",
+"score": "4773",
+"player": "Naks",
+"date": "2026-12-05",
 "holders": 1
 },
 {
@@ -155,11 +155,11 @@
 },
 {
 "game": "MapTap",
-"value": 973,
+"value": 980,
 "direction": "higher",
-"score": "973",
-"player": "AJ",
-"date": "2026-11-14",
+"score": "980",
+"player": "Mong",
+"date": "2026-12-05",
 "holders": 1
 },
 {
@@ -347,9 +347,9 @@
 "value": 2,
 "direction": "lower",
 "score": "2",
-"player": "Parth",
+"player": "Parth \u00b7 Naks",
 "date": "2026-10-28",
-"holders": 1
+"holders": 2
 },
 {
 "game": "TriviaV",
@@ -401,9 +401,9 @@
 {
 "player": "AJ",
 "game": "Chainle",
-"value": 4039,
-"score": "4039",
-"date": "2026-12-04"
+"value": 4510,
+"score": "4510",
+"date": "2026-12-05"
 },
 {
 "player": "AJ",
@@ -1178,9 +1178,9 @@
 {
 "player": "Kelley",
 "game": "Chainle",
-"value": 4213,
-"score": "4213",
-"date": "2026-11-12"
+"value": 4570,
+"score": "4570",
+"date": "2026-12-05"
 },
 {
 "player": "Kelley",
@@ -1220,9 +1220,9 @@
 {
 "player": "Kelley",
 "game": "Farflung",
-"value": 290,
-"score": "290",
-"date": "2026-10-30"
+"value": 305,
+"score": "305",
+"date": "2026-12-05"
 },
 {
 "player": "Kelley",
@@ -1675,9 +1675,9 @@
 {
 "player": "Mong",
 "game": "MapTap",
-"value": 962,
-"score": "962",
-"date": "2026-11-11"
+"value": 980,
+"score": "980",
+"date": "2026-12-05"
 },
 {
 "player": "Mong",
@@ -1780,9 +1780,9 @@
 {
 "player": "Naks",
 "game": "Chainle",
-"value": 3542,
-"score": "3542",
-"date": "2026-11-15"
+"value": 4773,
+"score": "4773",
+"date": "2026-12-05"
 },
 {
 "player": "Naks",
@@ -1871,9 +1871,9 @@
 {
 "player": "Naks",
 "game": "Travle",
-"value": 4,
-"score": "4",
-"date": "2026-11-26"
+"value": 2,
+"score": "2",
+"date": "2026-12-05"
 },
 {
 "player": "Parth",
