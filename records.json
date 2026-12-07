@@ -128,12 +128,12 @@
 },
 {
 "game": "Headcount",
-"value": 96,
-"direction": "higher",
-"score": "96",
-"player": "AJ \u00b7 Kelley",
-"date": "2026-11-26",
-"holders": 2
+"value": 61,
+"direction": "lower",
+"score": "61",
+"player": "Parth",
+"date": "2026-12-06",
+"holders": 1
 },
 {
 "game": "Krillion",
@@ -245,11 +245,11 @@
 },
 {
 "game": "Perceptle",
-"value": 96,
-"direction": "higher",
-"score": "96",
-"player": "CBear",
-"date": "2026-11-26",
+"value": 83,
+"direction": "lower",
+"score": "83",
+"player": "Parth",
+"date": "2026-12-06",
 "holders": 1
 },
 {
@@ -1948,9 +1948,9 @@
 {
 "player": "Parth",
 "game": "Headcount",
-"value": 95,
-"score": "95",
-"date": "2026-11-22"
+"value": 61,
+"score": "61",
+"date": "2026-12-06"
 },
 {
 "player": "Parth",
@@ -2025,9 +2025,9 @@
 {
 "player": "Parth",
 "game": "Perceptle",
-"value": 91,
-"score": "91",
-"date": "2026-12-03"
+"value": 83,
+"score": "83",
+"date": "2026-12-06"
 },
 {
 "player": "Parth",
