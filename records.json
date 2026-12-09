@@ -128,11 +128,11 @@
 },
 {
 "game": "Headcount",
-"value": 86,
+"value": 94,
 "direction": "higher",
-"score": "86",
+"score": "94",
 "player": "AJ",
-"date": "2026-12-07",
+"date": "2026-12-08",
 "holders": 1
 },
 {
@@ -471,9 +471,9 @@
 {
 "player": "AJ",
 "game": "Krillion",
-"value": 365,
-"score": "365",
-"date": "2026-12-04"
+"value": 385,
+"score": "385",
+"date": "2026-12-08"
 },
 {
 "player": "AJ",
@@ -975,9 +975,9 @@
 {
 "player": "CaliSwag",
 "game": "Patches",
-"value": 18,
-"score": "18s",
-"date": "2026-11-23"
+"value": 14,
+"score": "14",
+"date": "2026-12-08"
 },
 {
 "player": "CaliSwag",
@@ -1010,9 +1010,9 @@
 {
 "player": "CaliSwag",
 "game": "Sumbreak",
-"value": 14,
-"score": "14s",
-"date": "2026-12-02"
+"value": 5,
+"score": "5s",
+"date": "2026-12-08"
 },
 {
 "player": "CaliSwag",
@@ -1948,9 +1948,9 @@
 {
 "player": "Parth",
 "game": "Headcount",
-"value": 77,
-"score": "77",
-"date": "2026-12-07"
+"value": 78,
+"score": "78",
+"date": "2026-12-08"
 },
 {
 "player": "Parth",
@@ -2109,9 +2109,9 @@
 {
 "player": "Parth",
 "game": "Wend",
-"value": 14,
-"score": "14s",
-"date": "2026-12-01"
+"value": 13,
+"score": "13s",
+"date": "2026-12-08"
 },
 {
 "player": "Parth",
