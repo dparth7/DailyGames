@@ -73,6 +73,15 @@
 "holders": 8
 },
 {
+"game": "Dimes",
+"value": 205,
+"direction": "lower",
+"score": "205",
+"player": "Sean",
+"date": "2026-12-10",
+"holders": 1
+},
+{
 "game": "Farflung",
 "value": 410,
 "direction": "higher",
@@ -245,11 +254,11 @@
 },
 {
 "game": "Perceptle",
-"value": 95,
-"direction": "higher",
-"score": "95",
-"player": "Parth",
-"date": "2026-12-07",
+"value": 77,
+"direction": "lower",
+"score": "77",
+"player": "AJ",
+"date": "2026-12-10",
 "holders": 1
 },
 {
@@ -286,6 +295,15 @@
 "score": "6s",
 "player": "Mong",
 "date": "2026-11-10",
+"holders": 1
+},
+{
+"game": "Scorillion",
+"value": 395,
+"direction": "higher",
+"score": "395",
+"player": "AJ",
+"date": "2026-12-10",
 "holders": 1
 },
 {
@@ -499,9 +517,9 @@
 {
 "player": "AJ",
 "game": "Mini Easy",
-"value": 26,
-"score": "26s",
-"date": "2026-11-10"
+"value": 25,
+"score": "25s",
+"date": "2026-12-10"
 },
 {
 "player": "AJ",
@@ -541,9 +559,9 @@
 {
 "player": "AJ",
 "game": "Perceptle",
-"value": 95,
-"score": "95",
-"date": "2026-11-26"
+"value": 77,
+"score": "77",
+"date": "2026-12-10"
 },
 {
 "player": "AJ",
@@ -565,6 +583,13 @@
 "value": 20,
 "score": "20s",
 "date": "2026-11-23"
+},
+{
+"player": "AJ",
+"game": "Scorillion",
+"value": 395,
+"score": "395",
+"date": "2026-12-10"
 },
 {
 "player": "AJ",
@@ -1345,6 +1370,13 @@
 },
 {
 "player": "Kelley",
+"game": "Scorillion",
+"value": 215,
+"score": "215",
+"date": "2026-12-10"
+},
+{
+"player": "Kelley",
 "game": "Skillion",
 "value": 1071,
 "score": "1071",
@@ -1751,6 +1783,13 @@
 },
 {
 "player": "Mong",
+"game": "Scorillion",
+"value": 260,
+"score": "260",
+"date": "2026-12-10"
+},
+{
+"player": "Mong",
 "game": "Sumbreak",
 "value": 4,
 "score": "4s",
@@ -1846,6 +1885,13 @@
 "value": 967,
 "score": "967",
 "date": "2026-11-27"
+},
+{
+"player": "Naks",
+"game": "Middle Word",
+"value": 4,
+"score": "4",
+"date": "2026-12-10"
 },
 {
 "player": "Naks",
@@ -2066,6 +2112,13 @@
 },
 {
 "player": "Parth",
+"game": "Scorillion",
+"value": 325,
+"score": "325",
+"date": "2026-12-10"
+},
+{
+"player": "Parth",
 "game": "Skillion",
 "value": 764,
 "score": "764",
@@ -2220,6 +2273,13 @@
 },
 {
 "player": "Sean",
+"game": "Dimes",
+"value": 205,
+"score": "205",
+"date": "2026-12-10"
+},
+{
+"player": "Sean",
 "game": "Farflung",
 "value": 265,
 "score": "265",
@@ -2273,6 +2333,13 @@
 "value": 5,
 "score": "5",
 "date": "2026-11-07"
+},
+{
+"player": "Sean",
+"game": "Scorillion",
+"value": 190,
+"score": "190",
+"date": "2026-12-10"
 }
 ]
 }
