@@ -299,11 +299,11 @@
 },
 {
 "game": "Scorillion",
-"value": 395,
-"direction": "higher",
-"score": "395",
-"player": "AJ",
-"date": "2026-12-10",
+"value": 285,
+"direction": "lower",
+"score": "285",
+"player": "Mong",
+"date": "2026-12-11",
 "holders": 1
 },
 {
@@ -344,11 +344,11 @@
 },
 {
 "game": "The Dozen",
-"value": 15,
-"direction": "lower",
-"score": "15",
-"player": "Kelley",
-"date": "2026-12-04",
+"value": 60,
+"direction": "higher",
+"score": "60",
+"player": "AJ",
+"date": "2026-12-11",
 "holders": 1
 },
 {
@@ -604,6 +604,13 @@
 "value": 48,
 "score": "48",
 "date": "2026-11-23"
+},
+{
+"player": "AJ",
+"game": "The Dozen",
+"value": 60,
+"score": "60",
+"date": "2026-12-11"
 },
 {
 "player": "AJ",
@@ -1055,6 +1062,13 @@
 },
 {
 "player": "CaliSwag",
+"game": "The Dozen",
+"value": 20,
+"score": "20",
+"date": "2026-12-11"
+},
+{
+"player": "CaliSwag",
 "game": "TimeGuessr",
 "value": 38033,
 "score": "38033",
@@ -1192,6 +1206,13 @@
 "value": 7,
 "score": "7s",
 "date": "2026-12-04"
+},
+{
+"player": "DinoHop",
+"game": "TriviaV",
+"value": 4,
+"score": "4",
+"date": "2026-12-11"
 },
 {
 "player": "DinoHop",
@@ -1392,9 +1413,9 @@
 {
 "player": "Kelley",
 "game": "The Dozen",
-"value": 6,
-"score": "6",
-"date": "2026-11-20"
+"value": 10,
+"score": "10",
+"date": "2026-12-11"
 },
 {
 "player": "Kelley",
@@ -1609,9 +1630,9 @@
 {
 "player": "Mig",
 "game": "TriviaV",
-"value": 2,
-"score": "2",
-"date": "2026-12-04"
+"value": 4,
+"score": "4",
+"date": "2026-12-11"
 },
 {
 "player": "Mong",
@@ -1672,9 +1693,9 @@
 {
 "player": "Mong",
 "game": "Framed",
-"value": 3,
-"score": "3",
-"date": "2026-11-26"
+"value": 2,
+"score": "2",
+"date": "2026-12-11"
 },
 {
 "player": "Mong",
@@ -2340,6 +2361,13 @@
 "value": 190,
 "score": "190",
 "date": "2026-12-10"
+},
+{
+"player": "Sean",
+"game": "The Dozen",
+"value": 20,
+"score": "20",
+"date": "2026-12-11"
 }
 ]
 }
