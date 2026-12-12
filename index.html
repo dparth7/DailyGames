@@ -395,19 +395,20 @@ dash.calc('results', {
 
 dash.calc('streaks', {
   title: 'Active win streaks',
-  description: 'For each game still being played, the current run of consecutive outright wins by one player (3+ days).',
+  description: 'For each game still being played, the current run of consecutive days one player won it (3+ days). A solo play counts as a win; skipping a day someone else played ends the streak.',
   inputs: ['results'],
   fn: (results) => {
-    const all = results.filter((r) => r.kind !== 'solo');
+    const all = results;
+    const won = (r) => r.kind === 'win' || r.kind === 'solo';
     const latest = d3.max(all, (r) => r.date);
     const cutoff = d3.utcFormat('%Y-%m-%d')(d3.utcDay.offset(d3.utcParse('%Y-%m-%d')(latest), -2));
     const out = [];
     for (const [game, rows] of d3.group(all, (r) => r.game)) {
       rows.sort((a, b) => d3.descending(a.date, b.date));
-      if (rows[0].date < cutoff || rows[0].kind !== 'win') continue;
+      if (rows[0].date < cutoff || !won(rows[0])) continue;
       const who = rows[0].winner;
       let n = 0;
-      for (const r of rows) { if (r.kind === 'win' && r.winner === who) n += 1; else break; }
+      for (const r of rows) { if (won(r) && r.winner === who) n += 1; else break; }
       if (n >= 3) out.push({player: who, game, days: n, since: rows[n - 1].date, last: rows[0].date});
     }
     return out.sort((a, b) => b.days - a.days || d3.ascending(a.player, b.player));

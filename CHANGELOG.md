@@ -4,6 +4,9 @@ Live site: https://dparth7.github.io/DailyGames/
 
 Score data is refreshed separately after each nightly recap, and those updates aren't listed here. This file only tracks changes to the site's features and layout.
 
+## v1.9 — Dec 11, 2026
+- **Active streaks:** a solo play now counts as a win, and a streak ends if the holder skips a day someone else played the game. Only streaks of 3+ days are shown.
+
 ## v1.8 — Dec 4, 2026
 - **Fun stuff:** added the Root Beers and the Flat Mug handed out from Nov 17 to Nov 27, before bonuses carried points. They're stored in `awards_history.csv`. The boards now show counts only, with no point values.
 
