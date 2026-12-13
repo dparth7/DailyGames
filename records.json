@@ -113,9 +113,9 @@
 "value": 1,
 "direction": "lower",
 "score": "1",
-"player": "Sean \u00b7 Kelley \u00b7 DinoHop",
+"player": "Sean \u00b7 Kelley \u00b7 DinoHop \u00b7 Mong",
 "date": "2026-11-12",
-"holders": 3
+"holders": 4
 },
 {
 "game": "Globle",
@@ -287,6 +287,15 @@
 "player": "AJ \u00b7 DinoHop \u00b7 Mong \u00b7 CBear",
 "date": "2026-10-27",
 "holders": 4
+},
+{
+"game": "Puzzle Rush",
+"value": 20,
+"direction": "lower",
+"score": "20",
+"player": "Mong",
+"date": "2026-12-12",
+"holders": 1
 },
 {
 "game": "Queens",
@@ -1350,9 +1359,9 @@
 {
 "player": "Kelley",
 "game": "Noillirk",
-"value": 9394,
-"score": "9394",
-"date": "2026-11-09"
+"value": 9676,
+"score": "9676",
+"date": "2026-12-12"
 },
 {
 "player": "Kelley",
@@ -1693,9 +1702,9 @@
 {
 "player": "Mong",
 "game": "Framed",
-"value": 2,
-"score": "2",
-"date": "2026-12-11"
+"value": 1,
+"score": "1",
+"date": "2026-12-12"
 },
 {
 "player": "Mong",
@@ -1794,6 +1803,13 @@
 "value": 5,
 "score": "5",
 "date": "2026-10-27"
+},
+{
+"player": "Mong",
+"game": "Puzzle Rush",
+"value": 20,
+"score": "20",
+"date": "2026-12-12"
 },
 {
 "player": "Mong",
