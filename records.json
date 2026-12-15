@@ -254,11 +254,11 @@
 },
 {
 "game": "Perceptle",
-"value": 77,
-"direction": "lower",
-"score": "77",
-"player": "AJ",
-"date": "2026-12-10",
+"value": 86,
+"direction": "higher",
+"score": "86",
+"player": "Parth",
+"date": "2026-12-14",
 "holders": 1
 },
 {
@@ -463,9 +463,9 @@
 {
 "player": "AJ",
 "game": "Crossclimb",
-"value": 54,
-"score": "54",
-"date": "2026-11-23"
+"value": 43,
+"score": "43",
+"date": "2026-12-14"
 },
 {
 "player": "AJ",
@@ -540,9 +540,9 @@
 {
 "player": "AJ",
 "game": "Mini Sudoku",
-"value": 46,
-"score": "46s",
-"date": "2026-11-23"
+"value": 38,
+"score": "38s",
+"date": "2026-12-14"
 },
 {
 "player": "AJ",
@@ -589,9 +589,9 @@
 {
 "player": "AJ",
 "game": "Queens",
-"value": 20,
-"score": "20s",
-"date": "2026-11-23"
+"value": 13,
+"score": "13s",
+"date": "2026-12-14"
 },
 {
 "player": "AJ",
@@ -610,9 +610,9 @@
 {
 "player": "AJ",
 "game": "Tango",
-"value": 48,
-"score": "48",
-"date": "2026-11-23"
+"value": 28,
+"score": "28",
+"date": "2026-12-14"
 },
 {
 "player": "AJ",
@@ -1065,9 +1065,9 @@
 {
 "player": "CaliSwag",
 "game": "Tango",
-"value": 33,
-"score": "33",
-"date": "2026-11-23"
+"value": 27,
+"score": "27",
+"date": "2026-12-14"
 },
 {
 "player": "CaliSwag",
@@ -1107,9 +1107,9 @@
 {
 "player": "CaliSwag",
 "game": "Zip",
-"value": 11,
-"score": "11s",
-"date": "2026-11-23"
+"value": 10,
+"score": "10s",
+"date": "2026-12-14"
 },
 {
 "player": "DinoHop",
@@ -1170,9 +1170,9 @@
 {
 "player": "DinoHop",
 "game": "Mini Sudoku",
-"value": 57,
-"score": "57",
-"date": "2026-12-09"
+"value": 51,
+"score": "51s",
+"date": "2026-12-14"
 },
 {
 "player": "DinoHop",
@@ -1191,9 +1191,9 @@
 {
 "player": "DinoHop",
 "game": "Patches",
-"value": 14,
-"score": "14s",
-"date": "2026-12-07"
+"value": 10,
+"score": "10s",
+"date": "2026-12-14"
 },
 {
 "player": "DinoHop",
@@ -1205,9 +1205,9 @@
 {
 "player": "DinoHop",
 "game": "Queens",
-"value": 14,
-"score": "14s",
-"date": "2026-12-04"
+"value": 12,
+"score": "12s",
+"date": "2026-12-14"
 },
 {
 "player": "DinoHop",
@@ -1394,9 +1394,9 @@
 {
 "player": "Kelley",
 "game": "Queens",
-"value": 55,
-"score": "55s",
-"date": "2026-12-09"
+"value": 39,
+"score": "39s",
+"date": "2026-12-14"
 },
 {
 "player": "Kelley",
