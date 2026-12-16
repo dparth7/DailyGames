@@ -2,11 +2,11 @@
 "games": [
 {
 "game": "Chainle",
-"value": 4773,
-"direction": "higher",
-"score": "4773",
-"player": "Naks",
-"date": "2026-12-05",
+"value": 3579,
+"direction": "lower",
+"score": "3,579",
+"player": "Kelley",
+"date": "2026-12-15",
 "holders": 1
 },
 {
@@ -245,20 +245,20 @@
 },
 {
 "game": "Patches",
-"value": 8,
+"value": 6,
 "direction": "lower",
-"score": "8s",
-"player": "CBear \u00b7 Parth",
-"date": "2026-11-24",
-"holders": 2
+"score": "6s",
+"player": "AJ",
+"date": "2026-12-15",
+"holders": 1
 },
 {
 "game": "Perceptle",
-"value": 86,
+"value": 94,
 "direction": "higher",
-"score": "86",
-"player": "Parth",
-"date": "2026-12-14",
+"score": "94",
+"player": "AJ",
+"date": "2026-12-15",
 "holders": 1
 },
 {
@@ -477,9 +477,9 @@
 {
 "player": "AJ",
 "game": "Farflung",
-"value": 280,
-"score": "280",
-"date": "2026-12-03"
+"value": 294,
+"score": "294",
+"date": "2026-12-15"
 },
 {
 "player": "AJ",
@@ -561,16 +561,16 @@
 {
 "player": "AJ",
 "game": "Patches",
-"value": 9,
-"score": "9s",
-"date": "2026-12-03"
+"value": 6,
+"score": "6s",
+"date": "2026-12-15"
 },
 {
 "player": "AJ",
 "game": "Perceptle",
-"value": 77,
-"score": "77",
-"date": "2026-12-10"
+"value": 94,
+"score": "94",
+"date": "2026-12-15"
 },
 {
 "player": "AJ",
@@ -652,9 +652,9 @@
 {
 "player": "AJ",
 "game": "Zip",
-"value": 11,
-"score": "11s",
-"date": "2026-12-09"
+"value": 10,
+"score": "10s",
+"date": "2026-12-15"
 },
 {
 "player": "CBear",
@@ -1226,23 +1226,23 @@
 {
 "player": "DinoHop",
 "game": "Wend",
-"value": 16,
-"score": "16s",
-"date": "2026-11-11"
+"value": 15,
+"score": "15s",
+"date": "2026-12-15"
 },
 {
 "player": "DinoHop",
 "game": "Zip",
-"value": 12,
-"score": "12s",
-"date": "2026-12-09"
+"value": 8,
+"score": "8s",
+"date": "2026-12-15"
 },
 {
 "player": "Kelley",
 "game": "Chainle",
-"value": 4570,
-"score": "4570",
-"date": "2026-12-05"
+"value": 3579,
+"score": "3,579",
+"date": "2026-12-15"
 },
 {
 "player": "Kelley",
