@@ -3865,12 +3865,10 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-15,W8,Bonus: Root Beer of the Day,DinoHop,,8,,bonus,
 2026-12-15,W8,Bonus: Streak Killer,Kelley,TimeGuessr: ended AJ's 6-day streak,5,,bonus,
 2026-12-15,W8,Chainle,Kelley,,1,1,solo,1
-2026-12-15,W8,Costcodle,Kelley,1/6,4.0,1,contested,3
-2026-12-15,W8,Costcodle,AJ,2/6,2.5,2,contested,3
-2026-12-15,W8,Costcodle,Parth,2/6,2.5,2,contested,3
-2026-12-15,W8,Costcodle Checkout,Parth,$29.01 off,4.0,1,contested,3
-2026-12-15,W8,Costcodle Checkout,Kelley,$33.53 off,3.0,2,contested,3
-2026-12-15,W8,Costcodle Checkout,AJ,$45.99 off,2.0,3,contested,3
+2026-12-15,W8,Costcodle,Kelley,1/6,4.0,1,contested,2
+2026-12-15,W8,Costcodle,AJ,2/6,3.0,2,contested,2
+2026-12-15,W8,Costcodle Checkout,Kelley,$33.53 off,4.0,1,contested,2
+2026-12-15,W8,Costcodle Checkout,AJ,$45.99 off,3.0,2,contested,2
 2026-12-15,W8,Crowdle,Parth,10007,4.0,1,contested,2
 2026-12-15,W8,Crowdle,DinoHop,10009,3.0,2,contested,2
 2026-12-15,W8,Farflung,Parth,345,4.0,1,contested,3
