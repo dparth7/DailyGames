@@ -2,11 +2,11 @@
 "games": [
 {
 "game": "Chainle",
-"value": 3579,
-"direction": "lower",
-"score": "3,579",
-"player": "Kelley",
-"date": "2026-12-15",
+"value": 4164,
+"direction": "higher",
+"score": "4164",
+"player": "AJ",
+"date": "2026-12-16",
 "holders": 1
 },
 {
@@ -1240,9 +1240,9 @@
 {
 "player": "Kelley",
 "game": "Chainle",
-"value": 3579,
-"score": "3,579",
-"date": "2026-12-15"
+"value": 3943,
+"score": "3943",
+"date": "2026-12-16"
 },
 {
 "player": "Kelley",
