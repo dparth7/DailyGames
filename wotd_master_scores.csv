@@ -3983,3 +3983,65 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-16,W8,Zip,Parth,11s,4.0,1,contested,3
 2026-12-16,W8,Zip,AJ,12s,3.0,2,contested,3
 2026-12-16,W8,Zip,DinoHop,25s,2.0,3,contested,3
+2026-12-17,W8,TimeGuessr,Kelley,36804,4.0,1,contested,3
+2026-12-17,W8,TimeGuessr,Parth,36203,3.0,2,contested,3
+2026-12-17,W8,TimeGuessr,AJ,31038,2.0,3,contested,3
+2026-12-17,W8,Travle,Naks,+0,4.0,1,contested,3
+2026-12-17,W8,Travle,Kelley,+0.5,3.0,2,contested,3
+2026-12-17,W8,Travle,Parth,+1,2.0,3,contested,3
+2026-12-17,W8,Krillion,Parth,470,4.0,1,contested,3
+2026-12-17,W8,Krillion,Naks,360,3.0,2,contested,3
+2026-12-17,W8,Krillion,AJ,350,2.0,3,contested,3
+2026-12-17,W8,Farflung,Parth,402,4.0,1,contested,2
+2026-12-17,W8,Farflung,Naks,382,3.0,2,contested,2
+2026-12-17,W8,MapTap,Naks,909,4.0,1,contested,4
+2026-12-17,W8,MapTap,Kelley,868,3.0,2,contested,4
+2026-12-17,W8,MapTap,Parth,850,2.0,3,contested,4
+2026-12-17,W8,MapTap,Mong,774,1.0,4,contested,4
+2026-12-17,W8,Minute Cryptic,Parth,2 hints,4.0,1,contested,3
+2026-12-17,W8,Minute Cryptic,CaliSwag,2 hints,3.0,2,contested,3
+2026-12-17,W8,Minute Cryptic,Mong,7 hints,2.0,3,contested,3
+2026-12-17,W8,Contexto,CaliSwag,48,4.0,1,contested,4
+2026-12-17,W8,Contexto,Parth,50,3.0,2,contested,4
+2026-12-17,W8,Contexto,Kelley,56,2.0,3,contested,4
+2026-12-17,W8,Contexto,AJ,gave up,1.0,4,contested,4
+2026-12-17,W8,Chainle,Kelley,3968,4.0,1,contested,5
+2026-12-17,W8,Chainle,AJ,3647,3.0,2,contested,5
+2026-12-17,W8,Chainle,Parth,3513,2.0,3,contested,5
+2026-12-17,W8,Chainle,DinoHop,3458,1.0,4,contested,5
+2026-12-17,W8,Chainle,CaliSwag,3292,1.0,5,contested,5
+2026-12-17,W8,Mini Easy,Parth,40s,4.0,1,contested,3
+2026-12-17,W8,Mini Easy,AJ,43s,3.0,2,contested,3
+2026-12-17,W8,Mini Easy,Kelley,52s,2.0,3,contested,3
+2026-12-17,W8,Mini Hard,Parth,58s,4.0,1,contested,3
+2026-12-17,W8,Mini Hard,AJ,80s,3.0,2,contested,3
+2026-12-17,W8,Mini Hard,Kelley,104s,2.0,3,contested,3
+2026-12-17,W8,Middle Word,Kelley,7,3.5,1,contested,4
+2026-12-17,W8,Middle Word,AJ,7,3.5,1,contested,4
+2026-12-17,W8,Middle Word,CaliSwag,8,2.0,3,contested,4
+2026-12-17,W8,Middle Word,DinoHop,10,1.0,4,contested,4
+2026-12-17,W8,Crowdle,Kelley,4,3.5,1,contested,6
+2026-12-17,W8,Crowdle,Mig,4,3.5,1,contested,6
+2026-12-17,W8,Crowdle,Parth,5,2.0,3,contested,6
+2026-12-17,W8,Crowdle,CaliSwag,7,1.0,4,contested,6
+2026-12-17,W8,Crowdle,AJ,10007,1.0,5,contested,6
+2026-12-17,W8,Crowdle,DinoHop,10008,1.0,6,contested,6
+2026-12-17,W8,Queens,DinoHop,32s,4.0,1,contested,2
+2026-12-17,W8,Queens,Parth,34s,3.0,2,contested,2
+2026-12-17,W8,Zip,Parth,7s,3.5,1,contested,3
+2026-12-17,W8,Zip,DinoHop,7s,3.5,1,contested,3
+2026-12-17,W8,Zip,AJ,12s,2.0,3,contested,3
+2026-12-17,W8,Wend,Parth,22s,4.0,1,contested,3
+2026-12-17,W8,Wend,DinoHop,39s,3.0,2,contested,3
+2026-12-17,W8,Wend,AJ,54s,2.0,3,contested,3
+2026-12-17,W8,Sumbreak,Parth,13s,4.0,1,contested,3
+2026-12-17,W8,Sumbreak,AJ,14s,3.0,2,contested,3
+2026-12-17,W8,Sumbreak,DinoHop,32s,2.0,3,contested,3
+2026-12-17,W8,Patches,DinoHop,39s,4.0,1,contested,2
+2026-12-17,W8,Patches,AJ,51s,3.0,2,contested,2
+2026-12-17,W8,Noillirk,AJ,1548,1,1,solo,1
+2026-12-17,W8,Mini Sudoku,DinoHop,105s,1,1,solo,1
+2026-12-17,W8,Bonus: Root Beer of the Day,Kelley,"Won TimeGuessr (36,804) and Chainle (3,968, beat 96%), plus a perfect Crowdle and a share of Middle Word.",8,,bonus,
+2026-12-17,W8,Bonus: AN2SA Award,CaliSwag,"Won Contexto in 48. Matched Parth's 2 hints on Minute Cryptic but lost on time (2:21 vs 0:59), and was 1 back in Middle Word.",8,,bonus,
+2026-12-17,W8,Bonus: Flat Mug,AJ,"Gave up on Contexto after 57 guesses and 3 hints, and TimeGuessr 31,038 got his own 'Yikes'.",8,,bonus,
+2026-12-17,W8,Bonus: Lucky Draw,AJ,11.4 of 98.10 tickets (12%),8,,bonus,
