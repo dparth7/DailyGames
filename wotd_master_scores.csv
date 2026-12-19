@@ -4045,3 +4045,54 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-17,W8,Bonus: AN2SA Award,CaliSwag,"Won Contexto in 48. Matched Parth's 2 hints on Minute Cryptic but lost on time (2:21 vs 0:59), and was 1 back in Middle Word.",8,,bonus,
 2026-12-17,W8,Bonus: Flat Mug,AJ,"Gave up on Contexto after 57 guesses and 3 hints, and TimeGuessr 31,038 got his own 'Yikes'.",8,,bonus,
 2026-12-17,W8,Bonus: Lucky Draw,AJ,11.4 of 98.10 tickets (12%),8,,bonus,
+2026-12-18,W8,Mini Easy,Parth,22s,4.0,1,contested,2
+2026-12-18,W8,Mini Easy,AJ,35s,3.0,2,contested,2
+2026-12-18,W8,Mini Hard,AJ,65s,4.0,1,contested,2
+2026-12-18,W8,Mini Hard,Parth,98s,3.0,2,contested,2
+2026-12-18,W8,Contexto,Parth,33,4.0,1,contested,3
+2026-12-18,W8,Contexto,Kelley,81,3.0,2,contested,3
+2026-12-18,W8,Contexto,AJ,27 (hints),2.0,3,contested,3
+2026-12-18,W8,Krillion,Parth,370,4.0,1,contested,4
+2026-12-18,W8,Krillion,Naks,360,3.0,2,contested,4
+2026-12-18,W8,Krillion,Kelley,330,2.0,3,contested,4
+2026-12-18,W8,Krillion,AJ,290,1.0,4,contested,4
+2026-12-18,W8,TimeGuessr,AJ,41017,4.0,1,contested,3
+2026-12-18,W8,TimeGuessr,Parth,36390,3.0,2,contested,3
+2026-12-18,W8,TimeGuessr,Mong,25269,2.0,3,contested,3
+2026-12-18,W8,Minute Cryptic,Parth,1 hints,4.0,1,contested,3
+2026-12-18,W8,Minute Cryptic,CaliSwag,1 hints,3.0,2,contested,3
+2026-12-18,W8,Minute Cryptic,Mong,12 hints,2.0,3,contested,3
+2026-12-18,W8,MapTap,Parth,928,4.0,1,contested,4
+2026-12-18,W8,MapTap,Naks,920,3.0,2,contested,4
+2026-12-18,W8,MapTap,Mong,908,2.0,3,contested,4
+2026-12-18,W8,MapTap,Kelley,856,1.0,4,contested,4
+2026-12-18,W8,Farflung,Parth,383,3.5,1,contested,3
+2026-12-18,W8,Farflung,Naks,383,3.5,1,contested,3
+2026-12-18,W8,Farflung,Mong,132,2.0,3,contested,3
+2026-12-18,W8,Noillirk,AJ,7813,4.0,1,contested,3
+2026-12-18,W8,Noillirk,Naks,6463,3.0,2,contested,3
+2026-12-18,W8,Noillirk,Parth,2113,2.0,3,contested,3
+2026-12-18,W8,Middle Word,Kelley,9,4.0,1,contested,2
+2026-12-18,W8,Middle Word,AJ,gave up,3.0,2,contested,2
+2026-12-18,W8,Zip,Parth,12s,4.0,1,contested,2
+2026-12-18,W8,Zip,AJ,26s,3.0,2,contested,2
+2026-12-18,W8,Wend,Parth,48s,4.0,1,contested,2
+2026-12-18,W8,Wend,AJ,70s,3.0,2,contested,2
+2026-12-18,W8,Patches,AJ,24s,4.0,1,contested,2
+2026-12-18,W8,Patches,Parth,33s,3.0,2,contested,2
+2026-12-18,W8,Sumbreak,AJ,23s,4.0,1,contested,2
+2026-12-18,W8,Sumbreak,Parth,42s,3.0,2,contested,2
+2026-12-18,W8,The Dozen (weekly),Sean,20,8.0,1,contested,3
+2026-12-18,W8,The Dozen (weekly),Kelley,15,6.0,2,contested,3
+2026-12-18,W8,The Dozen (weekly),AJ,6,4.0,3,contested,3
+2026-12-18,W8,Costcodle,AJ,4/6,1,1,solo,1
+2026-12-18,W8,Costcodle Checkout,AJ,$13.50 off,1,1,solo,1
+2026-12-18,W8,Crowdle,AJ,11,1,1,solo,1
+2026-12-18,W8,Queens,Parth,80s,1,1,solo,1
+2026-12-18,W8,Pinpoint,Parth,3,1,1,solo,1
+2026-12-18,W8,Globle,Parth,10,1,1,solo,1
+2026-12-18,W8,Travle,Parth,1 away (DNF),1,1,solo,1
+2026-12-18,W8,Bonus: Root Beer of the Day,AJ,"TimeGuessr 41,017 (opened with an exact-year 9,965), won Noillirk No. 83 (7,813m), Mini Hard (1:05), Patches and Sumbreak.",8,,bonus,
+2026-12-18,W8,Bonus: AN2SA Award,Naks,"Tied Parth on Farflung (383), 10 back on Krillion (360), 8 back on MapTap (920) and 2nd on Noillirk (6,463m).",8,,bonus,
+2026-12-18,W8,Bonus: Flat Mug,Mong,"'My day is ruined': TimeGuessr 25,269, a 12-hint Minute Cryptic and Farflung 132. Blamed TwoNineSevenEight.",8,,bonus,
+2026-12-18,W8,Bonus: Lucky Draw,Kelley,7.05 of 52.51 tickets (13%),8,,bonus,
