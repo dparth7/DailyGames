@@ -4082,6 +4082,8 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-18,W8,Patches,Parth,33s,3.0,2,contested,2
 2026-12-18,W8,Sumbreak,AJ,23s,4.0,1,contested,2
 2026-12-18,W8,Sumbreak,Parth,42s,3.0,2,contested,2
+2026-12-18,W8,Travle,Naks,+0,4.0,1,contested,2
+2026-12-18,W8,Travle,Parth,gave up,3.0,2,contested,2
 2026-12-18,W8,The Dozen (weekly),Sean,20,8.0,1,contested,3
 2026-12-18,W8,The Dozen (weekly),Kelley,15,6.0,2,contested,3
 2026-12-18,W8,The Dozen (weekly),AJ,6,4.0,3,contested,3
@@ -4091,8 +4093,7 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-18,W8,Queens,Parth,80s,1,1,solo,1
 2026-12-18,W8,Pinpoint,Parth,3,1,1,solo,1
 2026-12-18,W8,Globle,Parth,10,1,1,solo,1
-2026-12-18,W8,Travle,Parth,1 away (DNF),1,1,solo,1
 2026-12-18,W8,Bonus: Root Beer of the Day,AJ,"TimeGuessr 41,017 (opened with an exact-year 9,965), won Noillirk No. 83 (7,813m), Mini Hard (1:05), Patches and Sumbreak.",8,,bonus,
 2026-12-18,W8,Bonus: AN2SA Award,Naks,"Tied Parth on Farflung (383), 10 back on Krillion (360), 8 back on MapTap (920) and 2nd on Noillirk (6,463m).",8,,bonus,
 2026-12-18,W8,Bonus: Flat Mug,Mong,"'My day is ruined': TimeGuessr 25,269, a 12-hint Minute Cryptic and Farflung 132. Blamed TwoNineSevenEight.",8,,bonus,
-2026-12-18,W8,Bonus: Lucky Draw,Kelley,7.05 of 52.51 tickets (13%),8,,bonus,
+2026-12-18,W8,Bonus: Lucky Draw,Mong,8.36 of 54.43 tickets (15%),8,,bonus,
