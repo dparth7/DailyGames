@@ -4121,9 +4121,45 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-19,W9,Perceptle,AJ,78,1,1,solo,1
 2026-12-19,W9,Wordle,Kelley,3/6,1,1,solo,1
 2026-12-19,W9,Mini Easy,Kelley,75s,1,1,solo,1
-2026-12-19,W9,Mini Hard,Kelley,,1,1,solo,1
+2026-12-19,W9,Mini Hard,Kelley,128s,1,1,solo,1
 2026-12-19,W9,Bonus: Streak Killer,Kelley,"Noillirk No. 84 (9,041m) ended AJ's 4-day streak",5,,bonus,
 2026-12-19,W9,Bonus: Root Beer of the Day,Kelley,"Won Chainle (3,863, beat 81%) and Noillirk No. 84 (9,041m), plus a no-reveal Mini Easy (1:15) and Wordle 3/6.",8,,bonus,
 2026-12-19,W9,Bonus: AN2SA Award,Naks,"MapTap 937 with two perfect 100s, 7 back of Parth's 944. Still won Travle (+2) and posted Farflung 388.",8,,bonus,
 2026-12-19,W9,Bonus: Flat Mug,Parth,"Chainle 3,079 (beat 38%), Travle +5 with 3 hints and an 18-backtrack Zip (1:03). The 254-day Zip streak lives on, somehow.",5,,bonus,
 2026-12-19,W9,Bonus: Lucky Draw,Naks,9.24 of 45.33 tickets (20%),8,,bonus,
+2026-12-20,W9,Mini Easy,Parth,69s,4.0,1,contested,3
+2026-12-20,W9,Mini Easy,Kelley,70s,3.0,2,contested,3
+2026-12-20,W9,Mini Easy,AJ,96s,2.0,3,contested,3
+2026-12-20,W9,Mini Hard,Parth,116s,4.0,1,contested,2
+2026-12-20,W9,Mini Hard,AJ,147s,3.0,2,contested,2
+2026-12-20,W9,Travle,Naks,+1,4.0,1,contested,2
+2026-12-20,W9,Travle,Parth,+1.5,3.0,2,contested,2
+2026-12-20,W9,TimeGuessr,Parth,33493,4.0,1,contested,3
+2026-12-20,W9,TimeGuessr,AJ,31034,3.0,2,contested,3
+2026-12-20,W9,TimeGuessr,Naks,29353,2.0,3,contested,3
+2026-12-20,W9,Krillion,Parth,545,4.0,1,contested,4
+2026-12-20,W9,Krillion,Naks,440,3.0,2,contested,4
+2026-12-20,W9,Krillion,AJ,295,2.0,3,contested,4
+2026-12-20,W9,Krillion,Kelley,255,1.0,4,contested,4
+2026-12-20,W9,MapTap,Mong,940,4.0,1,contested,4
+2026-12-20,W9,MapTap,Naks,905,3.0,2,contested,4
+2026-12-20,W9,MapTap,Parth,873,2.0,3,contested,4
+2026-12-20,W9,MapTap,Kelley,840,1.0,4,contested,4
+2026-12-20,W9,Noillirk,DinoHop,10000,4.0,1,contested,3
+2026-12-20,W9,Noillirk,Naks,9394,3.0,2,contested,3
+2026-12-20,W9,Noillirk,Parth,5263,2.0,3,contested,3
+2026-12-20,W9,Headcount,Naks,73,4.0,1,contested,2
+2026-12-20,W9,Headcount,Parth,63,3.0,2,contested,2
+2026-12-20,W9,Costcodle,AJ,3/6,1,1,solo,1
+2026-12-20,W9,Costcodle Checkout,AJ,24.99,1,1,solo,1
+2026-12-20,W9,Contexto,AJ,38,1,1,solo,1
+2026-12-20,W9,Wend,DinoHop,87s,1,1,solo,1
+2026-12-20,W9,Patches,DinoHop,15s,1,1,solo,1
+2026-12-20,W9,Zip,DinoHop,30s,1,1,solo,1
+2026-12-20,W9,Farflung,Naks,332,1,1,solo,1
+2026-12-20,W9,Framed,Mong,2/6,1,1,solo,1
+2026-12-20,W9,Minute Cryptic,Mong,9 hints,1,1,solo,1
+2026-12-20,W9,Bonus: Root Beer of the Day,Mong,"MapTap 940, ahead of all four (Naks 905, Parth 873, Kelley 840), and Framed in 2. 'Kelley I got him.' Lapped.",8,,bonus,
+2026-12-20,W9,Bonus: AN2SA Award,Kelley,"Mini Easy 1:10, one second behind Parth's 1:09. No reveals, still second.",8,,bonus,
+2026-12-20,W9,Bonus: Flat Mug,AJ,"'Absolutely murdered today': TimeGuessr 31,034 (2nd), Krillion 295 and a 2:27 Mini Hard, 31 seconds back.",5,,bonus,
+2026-12-20,W9,Bonus: Lucky Draw,Naks,21.56 of 67.85 tickets (32%),8,,bonus,
