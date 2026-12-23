@@ -4,6 +4,11 @@ Live site: https://dparth7.github.io/DailyGames/
 
 Score data is refreshed separately after each nightly recap, and those updates aren't listed here. This file only tracks changes to the site's features and layout.
 
+## v1.10 (Dec 22)
+- Season records and personal bests are now worked out live from the master CSV every time the page loads, so a new record shows up as soon as its score is in the CSV. records.json is now only a baseline for older scores whose raw values aren't in the CSV.
+- Fixed records the old file had missed: Chainle (Naks 4,773), Headcount (AJ and Kelley 96), Perceptle (CBear 96), Krillion (Parth 545), Zip (Parth 0:03), and several personal bests.
+- Scorillion now counts higher as better.
+
 ## v1.9 — Dec 11, 2026
 - **Active streaks:** a solo play now counts as a win, and a streak ends if the holder skips a day someone else played the game. Only streaks of 3+ days are shown.
 

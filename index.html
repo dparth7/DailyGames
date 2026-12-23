@@ -947,14 +947,59 @@ dash.draw('playerGames', (el) => {
   }));
 });
 </script>
-<div class="w-foot"><span class="w-updated" id="updated"></span><a href="https://github.com/dparth7/DailyGames/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Version history (v1.8)</a></div>
+<div class="w-foot"><span class="w-updated" id="updated"></span><a href="https://github.com/dparth7/DailyGames/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Version history (v1.10)</a></div>
 </div>
 <script>
+// Live records: the CSV is the source of truth; records.json is only a historical baseline (older scores whose raw values aren't in the CSV).
+function mergeRecords(rows, base) {
+  base = base || {games: [], players: []};
+  const dir = new Map(base.games.map((g) => [g.game, g.direction]));
+  const alias = {'The Dozen (weekly)': 'The Dozen', 'TriviaV (weekly)': 'TriviaV'};
+  const parse = (game, raw) => {
+    raw = String(raw || '').trim();
+    if (!raw) return null;
+    const lo = raw.toLowerCase();
+    if (game === 'Minute Cryptic') { const m = lo.match(/^(\d+) hints?$/); return m ? +m[1] : null; }
+    if (/hint|reveal|fail|dnf|gave|top|\(|x\/6/.test(lo)) return null;
+    let s = lo.replace(/[$,+]/g, '').replace(/ off$/, '').replace(/m$/, '');
+    if (/^\d+\/6$/.test(s)) s = s.split('/')[0];
+    s = s.replace(/s$/, '').replace(/x$/, '');
+    const v = +s;
+    if (game === 'Travle' && !Number.isInteger(v)) return null;
+    return Number.isFinite(v) && s !== '' ? v : null;
+  };
+  const better = (d, a, b) => (d === 'higher' ? a > b : a < b);
+  const cand = [];
+  for (const r of rows) {
+    if (r.type === 'bonus') continue;
+    const game = alias[r.game] || r.game;
+    const d = dir.get(game);
+    if (!d) continue;
+    const v = parse(game, r.raw_score);
+    if (v == null || (d === 'lower' && v >= 10000)) continue;
+    cand.push({game, player: r.player, value: v, score: r.raw_score, date: r.date});
+  }
+  const games = base.games.map((g) => {
+    let best = {...g, players: String(g.player).split(' · ')};
+    for (const c of cand.filter((c) => c.game === g.game)) {
+      if (better(g.direction, c.value, best.value)) best = {...best, value: c.value, score: c.score, date: c.date, players: [c.player]};
+      else if (c.value === best.value && !best.players.includes(c.player)) { best.players.push(c.player); if (c.date < best.date) best.date = c.date; }
+    }
+    return {game: g.game, value: best.value, direction: g.direction, score: best.score, player: best.players.join(' · '), date: best.date, holders: best.players.length};
+  });
+  const pb = new Map(base.players.map((p) => [p.player + '|' + p.game, {...p}]));
+  for (const c of cand) {
+    const k = c.player + '|' + c.game, e = pb.get(k);
+    if (!e || better(dir.get(c.game), c.value, e.value)) pb.set(k, {player: c.player, game: c.game, value: c.value, score: c.score, date: c.date});
+  }
+  return {games, players: [...pb.values()]};
+}
+
 Promise.all([d3.csv('wotd_master_scores.csv?v=' + Date.now()), d3.json('records.json?v=' + Date.now()).catch(() => null), d3.csv('awards_history.csv?v=' + Date.now()).catch(() => [])])
   .then(([rows, rec, legacy]) => {
     const last = rows.reduce((m, r) => (r.date > m ? r.date : m), '');
     document.getElementById('updated').textContent = last ? 'Scores through ' + d3.utcFormat('%a %b %-d, %Y')(d3.utcParse('%Y-%m-%d')(last)) + '.' : '';
-    dash._load(rows, rec, legacy);
+    dash._load(rows, mergeRecords(rows, rec), legacy);
   })
   .catch((e) => { console.error(e); dash._fail(); });
 // Section nav: highlight the section in view; keep the active pill visible on mobile
