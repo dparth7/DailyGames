@@ -4163,9 +4163,9 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-20,W9,Bonus: AN2SA Award,Mong,"MapTap 940, ahead of all four (Naks 905, Parth 873, Kelley 840), and Framed in 2. 'Kelley I got him.' Lapped.",8,,bonus,
 2026-12-20,W9,Bonus: Flat Mug,AJ,"'Absolutely murdered today': TimeGuessr 31,034 (2nd), Krillion 295 and a 2:27 Mini Hard, 31 seconds back.",5,,bonus,
 2026-12-20,W9,Bonus: Lucky Draw,Naks,21.56 of 67.85 tickets (32%),8,,bonus,
-2026-12-21,W9,TimeGuessr,AJ,36512,4.0,1,contested,3
-2026-12-21,W9,TimeGuessr,Parth,28598,3.0,2,contested,3
-2026-12-21,W9,TimeGuessr,Kelley,23103,2.0,3,contested,3
+2026-12-21,W9,TimeGuessr,AJ,36512,4.0,1,contested,4
+2026-12-21,W9,TimeGuessr,Parth,28598,3.0,2,contested,4
+2026-12-21,W9,TimeGuessr,Kelley,23103,2.0,3,contested,4
 2026-12-21,W9,Zip,Parth,3s,4.0,1,contested,3
 2026-12-21,W9,Zip,AJ,4s,3.0,2,contested,3
 2026-12-21,W9,Zip,DinoHop,6s,2.0,3,contested,3
@@ -4218,3 +4218,78 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-21,W9,Bonus: AN2SA Award,Kelley,"2nd in MapTap (947, 12 back), Krillion (385, 25 back) and Noillirk No. 86 (7,363m).",8,,bonus,
 2026-12-21,W9,Bonus: Flat Mug,Mong,"A 10-hint Minute Cryptic, then '@claude buff the points of the flat mug asap.' Self-nominated.",5,,bonus,
 2026-12-21,W9,Bonus: Lucky Draw,AJ,10 of 108.75 tickets (9%),8,,bonus,
+2026-12-21,W9,TimeGuessr,Naks,24579,1,4,contested,4
+2026-12-22,W9,MapTap,Naks,977,4.0,1,contested,4
+2026-12-22,W9,MapTap,Mong,966,3.0,2,contested,4
+2026-12-22,W9,MapTap,Parth,964,2.0,3,contested,4
+2026-12-22,W9,MapTap,Kelley,947,1.0,4,contested,4
+2026-12-22,W9,Farflung,Parth,392,4.0,1,contested,3
+2026-12-22,W9,Farflung,Mong,225,3.0,2,contested,3
+2026-12-22,W9,Farflung,Naks,157,2.0,3,contested,3
+2026-12-22,W9,Krillion,AJ,490,4.0,1,contested,3
+2026-12-22,W9,Krillion,Parth,445,3.0,2,contested,3
+2026-12-22,W9,Krillion,Naks,335,2.0,3,contested,3
+2026-12-22,W9,Mini Easy,CBear,28s,4.0,1,contested,5
+2026-12-22,W9,Mini Easy,Parth,33s,2.5,2,contested,5
+2026-12-22,W9,Mini Easy,Kelley,33s,2.5,2,contested,5
+2026-12-22,W9,Mini Easy,AJ,49s,1.0,4,contested,5
+2026-12-22,W9,Mini Easy,DinoHop,65s,1.0,5,contested,5
+2026-12-22,W9,Mini Hard,CBear,23s,4.0,1,contested,5
+2026-12-22,W9,Mini Hard,AJ,31s,3.0,2,contested,5
+2026-12-22,W9,Mini Hard,Kelley,37s,2.0,3,contested,5
+2026-12-22,W9,Mini Hard,Parth,38s,1.0,4,contested,5
+2026-12-22,W9,Mini Hard,DinoHop,55s,1.0,5,contested,5
+2026-12-22,W9,Crowdle,Kelley,10,4.0,1,contested,3
+2026-12-22,W9,Crowdle,Parth,10020,3.0,2,contested,3
+2026-12-22,W9,Crowdle,AJ,10050,2.0,3,contested,3
+2026-12-22,W9,Middle Word,AJ,3,4.0,1,contested,4
+2026-12-22,W9,Middle Word,Naks,4,3.0,2,contested,4
+2026-12-22,W9,Middle Word,Kelley,6,1.5,3,contested,4
+2026-12-22,W9,Middle Word,DinoHop,6,1.5,3,contested,4
+2026-12-22,W9,TimeGuessr,Parth,46980,4.0,1,contested,3
+2026-12-22,W9,TimeGuessr,AJ,43195,3.0,2,contested,3
+2026-12-22,W9,TimeGuessr,Kelley,39983,2.0,3,contested,3
+2026-12-22,W9,Pinpoint,Parth,3,3.5,1,contested,3
+2026-12-22,W9,Pinpoint,DinoHop,3,3.5,1,contested,3
+2026-12-22,W9,Pinpoint,CBear,4,2.0,3,contested,3
+2026-12-22,W9,Zip,DinoHop,6s,4.0,1,contested,4
+2026-12-22,W9,Zip,CBear,7s,2.5,2,contested,4
+2026-12-22,W9,Zip,AJ,7s,2.5,2,contested,4
+2026-12-22,W9,Zip,Parth,8s,1.0,4,contested,4
+2026-12-22,W9,Patches,CBear,10s,4.0,1,contested,4
+2026-12-22,W9,Patches,DinoHop,11s,3.0,2,contested,4
+2026-12-22,W9,Patches,Parth,14s,2.0,3,contested,4
+2026-12-22,W9,Patches,AJ,49s,1.0,4,contested,4
+2026-12-22,W9,Wend,CBear,7s,4.0,1,contested,4
+2026-12-22,W9,Wend,DinoHop,66s,3.0,2,contested,4
+2026-12-22,W9,Wend,Parth,79s,2.0,3,contested,4
+2026-12-22,W9,Wend,AJ,148s,1.0,4,contested,4
+2026-12-22,W9,Sumbreak,Parth,15s,4.0,1,contested,4
+2026-12-22,W9,Sumbreak,AJ,16s,3.0,2,contested,4
+2026-12-22,W9,Sumbreak,CBear,17s,2.0,3,contested,4
+2026-12-22,W9,Sumbreak,DinoHop,19s,1.0,4,contested,4
+2026-12-22,W9,Queens,CBear,8s,4.0,1,contested,4
+2026-12-22,W9,Queens,DinoHop,14s,3.0,2,contested,4
+2026-12-22,W9,Queens,Parth,19s,2.0,3,contested,4
+2026-12-22,W9,Queens,AJ,35s,1.0,4,contested,4
+2026-12-22,W9,Mini Sudoku,CBear,34s,4.0,1,contested,2
+2026-12-22,W9,Mini Sudoku,DinoHop,67s,3.0,2,contested,2
+2026-12-22,W9,Crossclimb,CBear,30s,4.0,1,contested,2
+2026-12-22,W9,Crossclimb,DinoHop,324s,3.0,2,contested,2
+2026-12-22,W9,Tango,CBear,25s,4.0,1,contested,3
+2026-12-22,W9,Tango,AJ,40s,3.0,2,contested,3
+2026-12-22,W9,Tango,DinoHop,148s,2.0,3,contested,3
+2026-12-22,W9,Travle,Naks,+0,1,1,solo,1
+2026-12-22,W9,Headcount,AJ,77,1,1,solo,1
+2026-12-22,W9,Costcodle,AJ,6/6,1,1,solo,1
+2026-12-22,W9,Costcodle Checkout,AJ,13.00,1,1,solo,1
+2026-12-22,W9,Contexto,AJ,gave up (34),1,1,solo,1
+2026-12-22,W9,Fermi,Parth,10.3x,1,1,solo,1
+2026-12-22,W9,Noillirk,AJ,5863,1,1,solo,1
+2026-12-22,W9,Bonus: Streak Killer,AJ,Krillion 490 ended Parth's 7-day streak,5,,bonus,
+2026-12-22,W9,Bonus: Streak Killer,Parth,Farflung 392 ended Naks's 3-day streak,5,,bonus,
+2026-12-22,W9,Bonus: Streak Killer,CBear,Mini Sudoku 0:34 ended DinoHop's 3-day streak,5,,bonus,
+2026-12-22,W9,Bonus: Root Beer of the Day,CBear,"'Linked in is restoring streaks for christmas. im back.' Then won Mini Easy (0:28), Mini Hard (0:23), Patches, Wend (0:07), Queens (0:08), Mini Sudoku, Crossclimb and Tango (0:25, flawless).",8,,bonus,
+2026-12-22,W9,Bonus: AN2SA Award,AJ,"TimeGuessr 43,195, only behind a new season record, and Sumbreak 0:16, one second back. Called Parth's TimeGuessr: 'I think you will score VERY WELL.'",8,,bonus,
+2026-12-22,W9,Bonus: Flat Mug,DinoHop,"Crossclimb 5:24 ('Just spammed hints') and a 2:28 Tango, mogged by CBear on his own birthday. Still won Zip (0:06).",5,,bonus,
+2026-12-22,W9,Bonus: Lucky Draw,CBear,100 of 189.62 tickets (53%),8,,bonus,
