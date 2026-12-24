@@ -4293,3 +4293,79 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-22,W9,Bonus: AN2SA Award,Parth,"TimeGuessr 46,980, a new season record (old best AJ 43,852). Also won Farflung (392) and Sumbreak (0:15).",8,,bonus,
 2026-12-22,W9,Bonus: Flat Mug,DinoHop,"Crossclimb 5:24 ('Just spammed hints') and a 2:28 Tango, mogged by CBear on his own birthday. Still won Zip (0:06).",5,,bonus,
 2026-12-22,W9,Bonus: Lucky Draw,CBear,100 of 189.62 tickets (53%),8,,bonus,
+2026-12-23,W9,MapTap,Parth,924,4.0,1,contested,4
+2026-12-23,W9,MapTap,Kelley,912,3.0,2,contested,4
+2026-12-23,W9,MapTap,Mong,906,2.0,3,contested,4
+2026-12-23,W9,MapTap,Naks,899,1.0,4,contested,4
+2026-12-23,W9,Farflung,Naks,294,4.0,1,contested,2
+2026-12-23,W9,Farflung,Parth,276,3.0,2,contested,2
+2026-12-23,W9,Krillion,Naks,475,4.0,1,contested,4
+2026-12-23,W9,Krillion,AJ,440,3.0,2,contested,4
+2026-12-23,W9,Krillion,Parth,425,2.0,3,contested,4
+2026-12-23,W9,Krillion,Kelley,390,1.0,4,contested,4
+2026-12-23,W9,Noillirk,Sean,8406,4.0,1,contested,5
+2026-12-23,W9,Noillirk,Kelley,7063,3.0,2,contested,5
+2026-12-23,W9,Noillirk,Naks,6763,2.0,3,contested,5
+2026-12-23,W9,Noillirk,AJ,5713,1.0,4,contested,5
+2026-12-23,W9,Noillirk,Parth,5713,1.0,4,contested,5
+2026-12-23,W9,Middle Word,AJ,3,4.0,1,contested,2
+2026-12-23,W9,Middle Word,Naks,6,3.0,2,contested,2
+2026-12-23,W9,Chainle,Naks,4114,4.0,1,contested,3
+2026-12-23,W9,Chainle,Kelley,3658,3.0,2,contested,3
+2026-12-23,W9,Chainle,Parth,3587,2.0,3,contested,3
+2026-12-23,W9,Mini Easy,Kelley,16s,4.0,1,contested,4
+2026-12-23,W9,Mini Easy,Parth,19s,3.0,2,contested,4
+2026-12-23,W9,Mini Easy,AJ,23s,2.0,3,contested,4
+2026-12-23,W9,Mini Easy,CBear,25s,1.0,4,contested,4
+2026-12-23,W9,Mini Hard,CBear,40s,4.0,1,contested,5
+2026-12-23,W9,Mini Hard,Kelley,41s,3.0,2,contested,5
+2026-12-23,W9,Mini Hard,Parth,53s,2.0,3,contested,5
+2026-12-23,W9,Mini Hard,Naks,85s,1.0,4,contested,5
+2026-12-23,W9,Mini Hard,AJ,167s,1.0,5,contested,5
+2026-12-23,W9,SmallUniverse,Kelley,984,4.0,1,contested,6
+2026-12-23,W9,SmallUniverse,Parth,973,3.0,2,contested,6
+2026-12-23,W9,SmallUniverse,Sean,965,2.0,3,contested,6
+2026-12-23,W9,SmallUniverse,Mong,963,1.0,4,contested,6
+2026-12-23,W9,SmallUniverse,AJ,932,1.0,5,contested,6
+2026-12-23,W9,SmallUniverse,Naks,865,1.0,6,contested,6
+2026-12-23,W9,Costcodle Checkout,AJ,12.01,4.0,1,contested,2
+2026-12-23,W9,Costcodle Checkout,Kelley,16.49,3.0,2,contested,2
+2026-12-23,W9,Queens,CBear,12s,4.0,1,contested,3
+2026-12-23,W9,Queens,Parth,17s,3.0,2,contested,3
+2026-12-23,W9,Queens,AJ,27s,2.0,3,contested,3
+2026-12-23,W9,Sumbreak,CBear,10s,4.0,1,contested,3
+2026-12-23,W9,Sumbreak,Parth,17s,3.0,2,contested,3
+2026-12-23,W9,Sumbreak,AJ,32s,2.0,3,contested,3
+2026-12-23,W9,Wend,CBear,12s,4.0,1,contested,2
+2026-12-23,W9,Wend,AJ,44s,3.0,2,contested,2
+2026-12-23,W9,Zip,CBear,5s,4.0,1,contested,3
+2026-12-23,W9,Zip,AJ,11s,3.0,2,contested,3
+2026-12-23,W9,Zip,Parth,12s,2.0,3,contested,3
+2026-12-23,W9,Patches,CBear,16s,4.0,1,contested,2
+2026-12-23,W9,Patches,AJ,31s,3.0,2,contested,2
+2026-12-23,W9,Tango,CBear,24s,4.0,1,contested,2
+2026-12-23,W9,Tango,AJ,38s,3.0,2,contested,2
+2026-12-23,W9,TimeGuessr,AJ,35326,4.0,1,contested,2
+2026-12-23,W9,TimeGuessr,Parth,34796,3.0,2,contested,2
+2026-12-23,W9,PaintSwirl,Naks,173,4.0,1,contested,3
+2026-12-23,W9,PaintSwirl,AJ,172,3.0,2,contested,3
+2026-12-23,W9,PaintSwirl,Mong,169,2.0,3,contested,3
+2026-12-23,W9,Jetish,AJ,3878,4.0,1,contested,3
+2026-12-23,W9,Jetish,Naks,3775,3.0,2,contested,3
+2026-12-23,W9,Jetish,Mong,2806,2.0,3,contested,3
+2026-12-23,W9,Kabloom,Mong,32,4.0,1,contested,2
+2026-12-23,W9,Kabloom,Naks,46,3.0,2,contested,2
+2026-12-23,W9,Travle,Naks,+0,1,1,solo,1
+2026-12-23,W9,Costcodle,AJ,2/6,1,1,solo,1
+2026-12-23,W9,Crowdle,AJ,3 hints,1,1,solo,1
+2026-12-23,W9,Mini Sudoku,CBear,38s,1,1,solo,1
+2026-12-23,W9,Crossclimb,CBear,33s,1,1,solo,1
+2026-12-23,W9,Pinpoint,CBear,3,1,1,solo,1
+2026-12-23,W9,Nerdle,Kelley,6/6,1,1,solo,1
+2026-12-23,W9,Dimes,Mong,15.2,1,1,solo,1
+2026-12-23,W9,Daily360,Mong,160,1,1,solo,1
+2026-12-23,W9,ball360,Mong,230,1,1,solo,1
+2026-12-23,W9,Bonus: Root Beer of the Day,Naks,"'Finally got the one in a krillion!' Won Krillion (475), Chainle (4,114, beat 97%), Farflung (294), PaintSwirl (173) and a perfect Travle.",8,,bonus,
+2026-12-23,W9,Bonus: AN2SA Award,Kelley,"Mini Hard 0:41, one second behind CBear's 0:40. 2nd in Noillirk (7,063m), Chainle and MapTap (912, 12 back). Won Mini Easy (0:16) and SmallUniverse (984).",8,,bonus,
+2026-12-23,W9,Bonus: Flat Mug,AJ,"A 2:47 Mini Hard, Crowdle with 3 hints and SmallUniverse 932. Still won TimeGuessr, Jetish and Middle Word.",5,,bonus,
+2026-12-23,W9,Bonus: Lucky Draw,Mong,29.2 of 216.08 tickets (14%),8,,bonus,
