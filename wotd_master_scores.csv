@@ -4369,3 +4369,48 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-23,W9,Bonus: AN2SA Award,Kelley,"Mini Hard 0:41, one second behind CBear's 0:40. 2nd in Noillirk (7,063m), Chainle and MapTap (912, 12 back). Won Mini Easy (0:16) and SmallUniverse (984).",8,,bonus,
 2026-12-23,W9,Bonus: Flat Mug,AJ,"A 2:47 Mini Hard, Crowdle with 3 hints and SmallUniverse 932. Still won TimeGuessr, Jetish and Middle Word.",5,,bonus,
 2026-12-23,W9,Bonus: Lucky Draw,Mong,29.2 of 216.08 tickets (14%),8,,bonus,
+2026-12-24,W9,Mini Easy,Parth,22s,4.0,1,contested,3
+2026-12-24,W9,Mini Easy,AJ,44s,3.0,2,contested,3
+2026-12-24,W9,Mini Easy,Kelley,54s,2.0,3,contested,3
+2026-12-24,W9,Mini Hard,Parth,37s,4.0,1,contested,3
+2026-12-24,W9,Mini Hard,AJ,54s,2.5,2,contested,3
+2026-12-24,W9,Mini Hard,Kelley,54s,2.5,2,contested,3
+2026-12-24,W9,Krillion,Parth,520,4.0,1,contested,3
+2026-12-24,W9,Krillion,Naks,440,3.0,2,contested,3
+2026-12-24,W9,Krillion,Kelley,330,2.0,3,contested,3
+2026-12-24,W9,Noillirk,Sean,6463,4.0,1,contested,3
+2026-12-24,W9,Noillirk,Naks,6163,3.0,2,contested,3
+2026-12-24,W9,Noillirk,Kelley,4213,2.0,3,contested,3
+2026-12-24,W9,Chainle,Kelley,3247,4.0,1,contested,2
+2026-12-24,W9,Chainle,Parth,3109,3.0,2,contested,2
+2026-12-24,W9,MapTap,Parth,919,4.0,1,contested,4
+2026-12-24,W9,MapTap,Mong,885,3.0,2,contested,4
+2026-12-24,W9,MapTap,Naks,875,2.0,3,contested,4
+2026-12-24,W9,MapTap,Kelley,855,1.0,4,contested,4
+2026-12-24,W9,Farflung,Naks,382,4.0,1,contested,2
+2026-12-24,W9,Farflung,Parth,338,3.0,2,contested,2
+2026-12-24,W9,TimeGuessr,AJ,36648,4.0,1,contested,2
+2026-12-24,W9,TimeGuessr,Parth,33856,3.0,2,contested,2
+2026-12-24,W9,PaintSwirl,Mong,205,4.0,1,contested,2
+2026-12-24,W9,PaintSwirl,Parth,203,3.0,2,contested,2
+2026-12-24,W9,SmallUniverse,Parth,972,4.0,1,contested,2
+2026-12-24,W9,SmallUniverse,Mong,839,3.0,2,contested,2
+2026-12-24,W9,Zip,Parth,12s,4.0,1,contested,2
+2026-12-24,W9,Zip,CBear,17s,3.0,2,contested,2
+2026-12-24,W9,Queens,CBear,28s,4.0,1,contested,2
+2026-12-24,W9,Queens,Parth,36s,3.0,2,contested,2
+2026-12-24,W9,Wend,CBear,18s,4.0,1,contested,2
+2026-12-24,W9,Wend,Parth,41s,3.0,2,contested,2
+2026-12-24,W9,Travle,Naks,+0,1,1,solo,1
+2026-12-24,W9,Pinpoint,CBear,3,1,1,solo,1
+2026-12-24,W9,Crossclimb,CBear,39s,1,1,solo,1
+2026-12-24,W9,Tango,CBear,26s,1,1,solo,1
+2026-12-24,W9,Mini Sudoku,CBear,68s,1,1,solo,1
+2026-12-24,W9,Patches,CBear,13s,1,1,solo,1
+2026-12-24,W9,Sumbreak,CBear,28s,1,1,solo,1
+2026-12-24,W9,Daily360,Mong,190,1,1,solo,1
+2026-12-24,W9,ball360,Mong,50,1,1,solo,1
+2026-12-24,W9,Bonus: Root Beer of the Day,CBear,"Eggnog: won Queens (0:28) and Wend (0:18), plus Pinpoint in 3, Crossclimb, a flawless Tango, Mini Sudoku, Patches and Sumbreak.",8,,bonus,
+2026-12-24,W9,Bonus: AN2SA Award,Naks,"Rudolph: 2nd in Krillion (440), Noillirk (6,163m, 300 back) and MapTap (875). Won Farflung (382) and Travle, 13 straight.",8,,bonus,
+2026-12-24,W9,Bonus: Flat Mug,AJ,"Lump of coal: sent a Miller Lite meant for the beer chat ('Wrong chat'), then '5 cooked me' on TimeGuessr. Still won it (36,648).",5,,bonus,
+2026-12-24,W9,Bonus: Lucky Draw,CBear,90 of 157.87 tickets (57%),8,,bonus,
