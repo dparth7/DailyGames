@@ -4522,3 +4522,79 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-27,W10,Bonus: AN2SA Award,Kelley,"Won the Mini Easy (53s, top 5%), then 2nd in Krillion (310) and Noillirk (6,163m), plus Contexto in 62.",8,,bonus,
 2026-12-27,W10,Bonus: Flat Mug,Naks,"Krillion 270, last of three. Still went perfect on Travle (16 straight) and posted MapTap 900.",5,,bonus,
 2026-12-27,W10,Bonus: Lucky Draw,Sean,8.33 of 50.86 tickets (16%),8,,bonus,
+2026-12-28,W10,MapTap,AJ,968,4.0,1,contested,4
+2026-12-28,W10,MapTap,Naks,955,3.0,2,contested,4
+2026-12-28,W10,MapTap,Parth,927,2.0,3,contested,4
+2026-12-28,W10,MapTap,Kelley,886,1.0,4,contested,4
+2026-12-28,W10,Travle,Naks,+2,4.0,1,contested,2
+2026-12-28,W10,Travle,Parth,+4,3.0,2,contested,2
+2026-12-28,W10,Krillion,Kelley,365,4.0,1,contested,2
+2026-12-28,W10,Krillion,AJ,330,3.0,2,contested,2
+2026-12-28,W10,Noillirk,AJ,9182,4.0,1,contested,3
+2026-12-28,W10,Noillirk,Kelley,8759,3.0,2,contested,3
+2026-12-28,W10,Noillirk,Naks,5713,2.0,3,contested,3
+2026-12-28,W10,Mini Easy,CBear,14s,4.0,1,contested,4
+2026-12-28,W10,Mini Easy,Parth,18s,3.0,2,contested,4
+2026-12-28,W10,Mini Easy,DinoHop,39s,2.0,3,contested,4
+2026-12-28,W10,Mini Easy,AJ,40s,1.0,4,contested,4
+2026-12-28,W10,Mini Hard,Parth,61s,4.0,1,contested,3
+2026-12-28,W10,Mini Hard,CBear,65s,3.0,2,contested,3
+2026-12-28,W10,Mini Hard,AJ,116s (reveal),2.0,3,contested,3
+2026-12-28,W10,Contexto,Kelley,25,4.0,1,contested,2
+2026-12-28,W10,Contexto,AJ,44,3.0,2,contested,2
+2026-12-28,W10,Chainle,Parth,4292,4.0,1,contested,4
+2026-12-28,W10,Chainle,AJ,3913,3.0,2,contested,4
+2026-12-28,W10,Chainle,DinoHop,3686,2.0,3,contested,4
+2026-12-28,W10,Chainle,Naks,3377,1.0,4,contested,4
+2026-12-28,W10,Middle Word,CaliSwag,3,4.0,1,contested,5
+2026-12-28,W10,Middle Word,AJ,4,3.0,2,contested,5
+2026-12-28,W10,Middle Word,DinoHop,5,2.0,3,contested,5
+2026-12-28,W10,Middle Word,Naks,7,1.0,4,contested,5
+2026-12-28,W10,Middle Word,Kelley,8,1.0,5,contested,5
+2026-12-28,W10,SmallUniverse,AJ,975,4.0,1,contested,3
+2026-12-28,W10,SmallUniverse,Naks,957,3.0,2,contested,3
+2026-12-28,W10,SmallUniverse,Kelley,953,2.0,3,contested,3
+2026-12-28,W10,PaintSwirl,Naks,249,4.0,1,contested,3
+2026-12-28,W10,PaintSwirl,AJ,244,3.0,2,contested,3
+2026-12-28,W10,PaintSwirl,Mong,217,2.0,3,contested,3
+2026-12-28,W10,Pinpoint,Parth,1,3.0,1,contested,4
+2026-12-28,W10,Pinpoint,CBear,1,3.0,1,contested,4
+2026-12-28,W10,Pinpoint,DinoHop,1,3.0,1,contested,4
+2026-12-28,W10,Pinpoint,AJ,2,1.0,4,contested,4
+2026-12-28,W10,Zip,CBear,7s,4.0,1,contested,4
+2026-12-28,W10,Zip,Parth,9s,3.0,2,contested,4
+2026-12-28,W10,Zip,DinoHop,12s,2.0,3,contested,4
+2026-12-28,W10,Zip,AJ,18s,1.0,4,contested,4
+2026-12-28,W10,Patches,CBear,6s,4.0,1,contested,4
+2026-12-28,W10,Patches,Parth,12s,3.0,2,contested,4
+2026-12-28,W10,Patches,AJ,23s,2.0,3,contested,4
+2026-12-28,W10,Patches,DinoHop,30s,1.0,4,contested,4
+2026-12-28,W10,Wend,CBear,8s,4.0,1,contested,4
+2026-12-28,W10,Wend,DinoHop,13s,3.0,2,contested,4
+2026-12-28,W10,Wend,Parth,19s,2.0,3,contested,4
+2026-12-28,W10,Wend,AJ,34s,1.0,4,contested,4
+2026-12-28,W10,Sumbreak,CBear,6s,4.0,1,contested,3
+2026-12-28,W10,Sumbreak,AJ,8s,2.5,2,contested,3
+2026-12-28,W10,Sumbreak,DinoHop,8s,2.5,2,contested,3
+2026-12-28,W10,Queens,CBear,9s,4.0,1,contested,3
+2026-12-28,W10,Queens,DinoHop,23s,3.0,2,contested,3
+2026-12-28,W10,Queens,AJ,26s,2.0,3,contested,3
+2026-12-28,W10,Tango,CBear,19s,4.0,1,contested,3
+2026-12-28,W10,Tango,AJ,28s,3.0,2,contested,3
+2026-12-28,W10,Tango,DinoHop,71s,2.0,3,contested,3
+2026-12-28,W10,Mini Sudoku,CBear,29s,4.0,1,contested,3
+2026-12-28,W10,Mini Sudoku,DinoHop,47s,3.0,2,contested,3
+2026-12-28,W10,Mini Sudoku,AJ,54s,2.0,3,contested,3
+2026-12-28,W10,Farflung,Naks,313,1,1,solo,1
+2026-12-28,W10,Daily360,Mong,220,1,1,solo,1
+2026-12-28,W10,TimeGuessr,AJ,37711,1,1,solo,1
+2026-12-28,W10,Crowdle,AJ,top 10%,1,1,solo,1
+2026-12-28,W10,Costcodle,AJ,2/6,1,1,solo,1
+2026-12-28,W10,Costcodle Checkout,AJ,15.49,1,1,solo,1
+2026-12-28,W10,Crossclimb,CBear,47s,1,1,solo,1
+2026-12-28,W10,Bonus: Streak Killer,AJ,MapTap 968 ended Naks's 3-day streak,5,,bonus,
+2026-12-28,W10,Bonus: Streak Killer,CaliSwag,Middle Word in 3 (top 1%) ended AJ's 4-day streak,5,,bonus,
+2026-12-28,W10,Bonus: Root Beer of the Day,CBear,"Swept LinkedIn: Zip (0:07), Patches (0:06), Wend (0:08), Sumbreak (0:06), Queens (0:09), Tango (0:19), Mini Sudoku (0:29), plus Mini Easy 14s (top 1%).",8,,bonus,
+2026-12-28,W10,Bonus: AN2SA Award,Naks,"MapTap 955, 13 behind AJ (and lost the streak). SmallUniverse 957, 18 behind AJ. Won PaintSwirl and Travle (17 straight).",8,,bonus,
+2026-12-28,W10,Bonus: Flat Mug,Mong,"Stopped SmallUniverse because 'rock' and Dwayne Johnson aren't connections. PaintSwirl 217, last of three.",5,,bonus,
+2026-12-28,W10,Bonus: Lucky Draw,DinoHop,30.8 of 106.16 tickets (29%),8,,bonus,
