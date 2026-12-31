@@ -4663,3 +4663,61 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-29,W10,Bonus: AN2SA Award,AJ,"Mini Hard 56s, 1 second behind CBear, and Mini Easy 2nd (38s). Won TimeGuessr (26,981) and PaintSwirl (260).",8,,bonus,
 2026-12-29,W10,Bonus: Flat Mug,Mong,"Daily360 40/360 (1 of 8), which ended his 6-day streak. Did win SmallUniverse (962).",5,,bonus,
 2026-12-29,W10,Bonus: Lucky Draw,Kelley,7.36 of 99.96 tickets (7%),8,,bonus,
+2026-12-30,W10,MapTap,Naks,920,4.0,1,contested,4
+2026-12-30,W10,MapTap,AJ,918,3.0,2,contested,4
+2026-12-30,W10,MapTap,Parth,910,2.0,3,contested,4
+2026-12-30,W10,MapTap,Kelley,881,1.0,4,contested,4
+2026-12-30,W10,Krillion,Naks,440,4.0,1,contested,3
+2026-12-30,W10,Krillion,AJ,370,3.0,2,contested,3
+2026-12-30,W10,Krillion,Parth,310,2.0,3,contested,3
+2026-12-30,W10,Mini Easy,CBear,27s,4.0,1,contested,5
+2026-12-30,W10,Mini Easy,Parth,29s,3.0,2,contested,5
+2026-12-30,W10,Mini Easy,Kelley,38s,2.0,3,contested,5
+2026-12-30,W10,Mini Easy,AJ,41s,1.0,4,contested,5
+2026-12-30,W10,Mini Easy,DinoHop,53s,1.0,5,contested,5
+2026-12-30,W10,Mini Hard,CBear,25s,4.0,1,contested,3
+2026-12-30,W10,Mini Hard,Parth,42s,3.0,2,contested,3
+2026-12-30,W10,Mini Hard,AJ,49s,2.0,3,contested,3
+2026-12-30,W10,Chainle,Naks,3439,4.0,1,contested,2
+2026-12-30,W10,Chainle,Parth,3074,3.0,2,contested,2
+2026-12-30,W10,Middle Word,Naks,3,4.0,1,contested,3
+2026-12-30,W10,Middle Word,Kelley,4,3.0,2,contested,3
+2026-12-30,W10,Middle Word,AJ,5,2.0,3,contested,3
+2026-12-30,W10,TimeGuessr,AJ,39392,4.0,1,contested,2
+2026-12-30,W10,TimeGuessr,Parth,38190,3.0,2,contested,2
+2026-12-30,W10,SmallUniverse,Naks,983,4.0,1,contested,2
+2026-12-30,W10,SmallUniverse,AJ,959,3.0,2,contested,2
+2026-12-30,W10,PaintSwirl,Naks,247,4.0,1,contested,2
+2026-12-30,W10,PaintSwirl,AJ,235,3.0,2,contested,2
+2026-12-30,W10,Pinpoint,Parth,2,3.5,1,contested,2
+2026-12-30,W10,Pinpoint,CBear,2,3.5,1,contested,2
+2026-12-30,W10,Zip,Parth,7s,4.0,1,contested,4
+2026-12-30,W10,Zip,DinoHop,8s,3.0,2,contested,4
+2026-12-30,W10,Zip,AJ,20s,2.0,3,contested,4
+2026-12-30,W10,Zip,CBear,22s,1.0,4,contested,4
+2026-12-30,W10,Sumbreak,CBear,7s,3.5,1,contested,4
+2026-12-30,W10,Sumbreak,AJ,7s,3.5,1,contested,4
+2026-12-30,W10,Sumbreak,DinoHop,9s,2.0,3,contested,4
+2026-12-30,W10,Sumbreak,Parth,18s,1.0,4,contested,4
+2026-12-30,W10,Queens,DinoHop,22s,4.0,1,contested,3
+2026-12-30,W10,Queens,CBear,28s,3.0,2,contested,3
+2026-12-30,W10,Queens,Parth,42s,2.0,3,contested,3
+2026-12-30,W10,Wend,CBear,20s,4.0,1,contested,3
+2026-12-30,W10,Wend,AJ,25s,3.0,2,contested,3
+2026-12-30,W10,Wend,DinoHop,46s,2.0,3,contested,3
+2026-12-30,W10,Patches,CBear,12s,4.0,1,contested,3
+2026-12-30,W10,Patches,DinoHop,16s,3.0,2,contested,3
+2026-12-30,W10,Patches,AJ,20s,2.0,3,contested,3
+2026-12-30,W10,Mini Sudoku,CBear,43s,4.0,1,contested,3
+2026-12-30,W10,Mini Sudoku,AJ,54s,3.0,2,contested,3
+2026-12-30,W10,Mini Sudoku,DinoHop,58s,2.0,3,contested,3
+2026-12-30,W10,Travle,Naks,+0,1,1,solo,1
+2026-12-30,W10,Farflung,Naks,238,1,1,solo,1
+2026-12-30,W10,Crowdle,AJ,solved,1,1,solo,1
+2026-12-30,W10,Wordle,AJ,3/6,1,1,solo,1
+2026-12-30,W10,Tango,CBear,50s,1,1,solo,1
+2026-12-30,W10,Crossclimb,CBear,26s,1,1,solo,1
+2026-12-30,W10,Bonus: Root Beer of the Day,Naks,"Won MapTap (920), Krillion (440), Chainle (3,439), Middle Word (3, top 1%), SmallUniverse (983) and PaintSwirl (247), plus Travle 19 straight.",8,,bonus,
+2026-12-30,W10,Bonus: AN2SA Award,AJ,"MapTap 918, 2 behind Naks. 2nd to Naks in Krillion, SmallUniverse and PaintSwirl. Won TimeGuessr (39,392).",8,,bonus,
+2026-12-30,W10,Bonus: Flat Mug,Parth,"Krillion 310, last of three: 'Bro I'm krilliwashed wtf. Letting actual bots beat my score.' Queens 0:42 and Sumbreak 0:18, both last.",5,,bonus,
+2026-12-30,W10,Bonus: Lucky Draw,Naks,10.96 of 76.84 tickets (14%),8,,bonus,
