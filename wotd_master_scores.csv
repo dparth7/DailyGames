@@ -4724,16 +4724,18 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-31,W10,MapTap,Naks,801,4.0,1,contested,3
 2026-12-31,W10,MapTap,Parth,786,3.0,2,contested,3
 2026-12-31,W10,MapTap,Kelley,691,2.0,3,contested,3
-2026-12-31,W10,Krillion,Parth,465,4.0,1,contested,3
-2026-12-31,W10,Krillion,AJ,440,3.0,2,contested,3
-2026-12-31,W10,Krillion,Naks,370,2.0,3,contested,3
+2026-12-31,W10,Krillion,Parth,465,4.0,1,contested,4
+2026-12-31,W10,Krillion,AJ,440,3.0,2,contested,4
+2026-12-31,W10,Krillion,Naks,370,2.0,3,contested,4
+2026-12-31,W10,Krillion,Kelley,355,1.0,4,contested,4
 2026-12-31,W10,Farflung,Parth,392,4.0,1,contested,2
 2026-12-31,W10,Farflung,Naks,332,3.0,2,contested,2
 2026-12-31,W10,Mini Easy,CBear,24s,4.0,1,contested,3
 2026-12-31,W10,Mini Easy,Parth,28s,3.0,2,contested,3
 2026-12-31,W10,Mini Easy,Kelley,43s,2.0,3,contested,3
-2026-12-31,W10,Mini Hard,CBear,53s,4.0,1,contested,2
-2026-12-31,W10,Mini Hard,Parth,71s,3.0,2,contested,2
+2026-12-31,W10,Mini Hard,CBear,53s,4.0,1,contested,3
+2026-12-31,W10,Mini Hard,Kelley,67s,3.0,2,contested,3
+2026-12-31,W10,Mini Hard,Parth,71s,2.0,3,contested,3
 2026-12-31,W10,Queens,DinoHop,33s,4.0,1,contested,3
 2026-12-31,W10,Queens,CBear,44s,3.0,2,contested,3
 2026-12-31,W10,Queens,AJ,55s,2.0,3,contested,3
@@ -4760,5 +4762,36 @@ date,week,game,player,raw_score,points,place,type,field_size
 2026-12-31,W10,Bonus: Streak Killer,Parth,Farflung 392 ended Naks's 8-day streak,5,,bonus,
 2026-12-31,W10,Bonus: Root Beer of the Day,CBear,"Won both Minis (24s top 1%, 53s), Zip (0:07), Tango (0:28, flawless), Patches, Wend, Crossclimb, Mini Sudoku and Pinpoint, and tied Sumbreak.",8,,bonus,
 2026-12-31,W10,Bonus: AN2SA Award,DinoHop,"2nd to CBear in Zip, Patches, Wend, Tango, Crossclimb and Mini Sudoku, tied him on Sumbreak (0:13), and won Queens (0:33).",8,,bonus,
-2026-12-31,W10,Bonus: Flat Mug,Naks,"Krillion 370, last of three, and lost his 8-day Farflung streak to Parth (392 vs 332). Did win MapTap (801).",5,,bonus,
-2026-12-31,W10,Bonus: Lucky Draw,Mong,2.78 of 65.33 tickets (4%),8,,bonus,
+2026-12-31,W10,Bonus: Flat Mug,Naks,"Krillion 370, 3rd of four, and lost his 8-day Farflung streak to Parth (392 vs 332). Did win MapTap (801).",5,,bonus,
+2026-12-31,W10,Bonus: Lucky Draw,Mong,2.78 of 69.01 tickets (4%),8,,bonus,
+2027-01-01,W10,MapTap,Naks,929,4.0,1,contested,3
+2027-01-01,W10,MapTap,Kelley,910,3.0,2,contested,3
+2027-01-01,W10,MapTap,Mong,906,2.0,3,contested,3
+2027-01-01,W10,Farflung,Naks,457,4.0,1,contested,2
+2027-01-01,W10,Farflung,Mong,337,3.0,2,contested,2
+2027-01-01,W10,PaintSwirl,Mong,236,4.0,1,contested,2
+2027-01-01,W10,PaintSwirl,Naks,211,3.0,2,contested,2
+2027-01-01,W10,SmallUniverse,Mong,977,4.0,1,contested,2
+2027-01-01,W10,SmallUniverse,Naks,966,3.0,2,contested,2
+2027-01-01,W10,Middle Word,Kelley,4,4.0,1,contested,2
+2027-01-01,W10,Middle Word,Naks,8,3.0,2,contested,2
+2027-01-01,W10,Travle,Naks,+2,1,1,solo,1
+2027-01-01,W10,Krillion,Naks,395,1,1,solo,1
+2027-01-01,W10,Chainle,Naks,3622,1,1,solo,1
+2027-01-01,W10,Minute Cryptic,Mong,8 hints,1,1,solo,1
+2027-01-01,W10,ball360,Mong,170,1,1,solo,1
+2027-01-01,W10,Mini Easy,CBear,29s,1,1,solo,1
+2027-01-01,W10,Mini Hard,CBear,52s,1,1,solo,1
+2027-01-01,W10,Pinpoint,CBear,1,1,1,solo,1
+2027-01-01,W10,Crossclimb,CBear,30s,1,1,solo,1
+2027-01-01,W10,Queens,CBear,34s,1,1,solo,1
+2027-01-01,W10,Tango,CBear,32s,1,1,solo,1
+2027-01-01,W10,Mini Sudoku,CBear,44s,1,1,solo,1
+2027-01-01,W10,Zip,CBear,24s,1,1,solo,1
+2027-01-01,W10,Patches,CBear,13s,1,1,solo,1
+2027-01-01,W10,Wend,CBear,74s,1,1,solo,1
+2027-01-01,W10,Sumbreak,CBear,104s,1,1,solo,1
+2027-01-01,W10,Bonus: Root Beer of the Day,Naks,"Won MapTap (929, 3 straight) and Farflung (457, 2 stars), plus Travle 21 straight, Krillion 395 and Chainle 3,622.",8,,bonus,
+2027-01-01,W10,Bonus: AN2SA Award,Kelley,"MapTap 910, 19 behind Naks and 4 ahead of Mong. Won Middle Word in 4 (top 5%).",8,,bonus,
+2027-01-01,W10,Bonus: Flat Mug,Mong,"'IM BACK', then Minute Cryptic with 8 hints (4 over par) and ball360 170/360. Did win SmallUniverse (977) and PaintSwirl (236).",5,,bonus,
+2027-01-01,W10,Bonus: Lucky Draw,CBear,18.1 of 49.42 tickets (37%),8,,bonus,
